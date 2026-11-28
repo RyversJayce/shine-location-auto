@@ -12,6 +12,8 @@
 <style>*{box-sizing:border-box}body{margin:0}</style>
 </head>
 <body>
+<script src="shine-config.js"></script>
+<script>(function(){var c=window.SHINE_CFG||{};if(!c.url||!c.key)return;window.claude={use:async function(n){if(n!=='db')return null;return{collection:function(col){return{doc:function(id){return{set:async function(d){var r=await fetch(c.url+'/rest/v1/shine_docs',{method:'POST',headers:{apikey:c.key,Authorization:'Bearer '+c.key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({col:col,id:String(id),data:d})});if(!r.ok)throw new Error('refus '+r.status);}};}};}};}};})();</script>
 <style>
 /* VOICE occasion: bold, sporty car rental brand site in daylight
    IDEA a racing livery: crisp white body, a wide red stripe, black lettering, like a rally car

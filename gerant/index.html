@@ -1,0 +1,1208 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#e3061b">
+<link rel="icon" href="logo.jpg">
+<title>Shine espace gérant</title>
+<meta name="description" content="Espace gérant SHINE LOCATION AUTO : réservations, caisse, trésorerie et entretien des véhicules, tout se recalcule en direct.">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:ital,wght@0,600;1,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}body{margin:0}#seed{display:none!important}</style>
+</head>
+<body>
+<style>
+:root{color-scheme:light;--bg:#f4f5f7;--panel:#ffffff;--panel2:#f8f9fb;--line:#e3e5ea;--ink:#15171c;--mute:#646876;--red:#e3061b;--red-soft:#fdeaec;--blue:#2a5bd7;--amber:#e0940b;--green:#1f9d55;--shadow:0 1px 2px rgba(20,23,28,.05),0 8px 24px -12px rgba(20,23,28,.18)}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f1115;--panel:#171a21;--panel2:#1d2129;--line:#272b35;--ink:#f1f2f5;--mute:#9a9fad;--red:#ff3b4e;--red-soft:#3a1419;--blue:#6f93ff;--amber:#f2b23a;--green:#3fc478;--shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px -12px rgba(0,0,0,.6)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.d{font-family:"Saira Condensed",Inter,sans-serif;font-style:italic;font-weight:800;letter-spacing:-.01em;text-transform:uppercase}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:inherit}
+.red{color:var(--red)}
+/* gate */
+#gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:var(--bg);padding:16px}
+#gate form{width:min(100%,380px);background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:34px 30px;box-shadow:var(--shadow);text-align:center}
+#gate img{height:120px;border-radius:20px}
+#gate h1{font-size:34px;margin:14px 0 2px;line-height:1}
+#gate p{color:var(--mute);margin:0 0 20px}
+#gate input{width:100%;text-align:center;font-size:26px;letter-spacing:.4em;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel2)}
+#gate button{width:100%;margin-top:12px;padding:13px;border-radius:12px;background:var(--red);color:#fff;font-weight:700;font-size:16px}
+#gate small{display:block;margin-top:14px;color:var(--mute)}
+/* layout */
+.app{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
+aside{background:var(--panel);border-right:1px solid var(--line);padding:22px 16px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:6px}
+aside .logo{display:flex;align-items:center;gap:10px;padding:4px 8px 18px}
+aside .logo img{height:52px;width:52px;border-radius:12px;background:#000}
+aside .logo b{font-size:19px;line-height:1}
+aside .logo b span{color:var(--red)}
+#nav button{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border-radius:12px;color:var(--mute);font-weight:600;text-align:left}
+#nav button svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#nav button[aria-current=page]{background:var(--red-soft);color:var(--red)}
+#nav button:hover{color:var(--ink)}
+#nav em:empty{display:none}
+#nav em{margin-left:auto;font-style:normal;font-size:12px;background:var(--red);color:#fff;border-radius:999px;padding:1px 8px}
+aside .foot{margin-top:auto;font-size:12.5px;color:var(--mute);padding:8px}
+.status{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:var(--mute)}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--amber)}
+.status.on i{background:var(--green)}
+main{padding:22px clamp(16px,3vw,36px) 90px;min-width:0}
+header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+header h1{font-size:34px;margin:0;line-height:1}
+header .date{color:var(--mute);font-size:14px}
+header .sp{flex:1}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:11px;font-weight:700;background:var(--red);color:#fff;white-space:nowrap}
+.btn.ghost{background:var(--panel);border:1px solid var(--line);color:var(--ink);font-weight:600}
+.btn:hover{filter:brightness(1.06)}
+.icon{width:40px;height:40px;border-radius:11px;border:1px solid var(--line);background:var(--panel);display:grid;place-items:center}
+.icon svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8}
+.view{display:none}.view.on{display:block}
+.grid{display:grid;gap:16px}
+.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+.kpis.k6{grid-template-columns:repeat(3,minmax(0,1fr))}
+.xl div{display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:13.5px;cursor:pointer}
+.xl div:first-child{border-top:0}.xl b.amt{margin-left:auto;color:var(--red);white-space:nowrap}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 20px;box-shadow:var(--shadow);min-width:0}
+.card h3{margin:0 0 4px;font-size:13.5px;font-weight:600;color:var(--mute)}
+.card .hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.card .hd h3{margin:0;font-size:15px;color:var(--ink);font-weight:700}
+.card .hd small{color:var(--mute)}
+.kpi .v{font-size:26px;line-height:1.1;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+.kpi .v small{font-size:14px;color:var(--mute);font-weight:600;margin-left:4px}
+.kpi .t{font-size:12.5px;color:var(--mute);margin-top:6px}
+.kpi .t b{color:var(--green)}.kpi .t b.down{color:var(--red)}
+.kpi canvas{display:block;width:100%;height:36px;margin-top:8px}
+.two{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+canvas.chart{display:block;width:100%;height:240px}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12.5px;color:var(--mute)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+/* planning */
+.plan{overflow-x:auto}
+.plan table{border-collapse:collapse;min-width:720px;width:100%;font-size:12px}
+.plan th{font-weight:500;color:var(--mute);padding:4px 0;text-align:center;width:calc(100%/31)}
+.plan th.we{color:var(--red)}
+.plan td{height:40px;border-top:1px solid var(--line);position:relative;padding:0}
+.plan td.car{width:120px;text-align:left;font-weight:600;font-size:13px;padding-right:8px;white-space:nowrap}
+.plan .day{position:relative}
+.plan .day.today{background:var(--red-soft)}
+.plan .bar{position:absolute;top:8px;height:24px;left:2px;border-radius:7px;color:#fff;font-weight:600;font-size:11.5px;line-height:24px;padding:0 8px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;cursor:pointer;z-index:1}
+.plan .bar.attente{background:repeating-linear-gradient(45deg,var(--amber),var(--amber) 6px,#c8830a 6px,#c8830a 12px)}
+/* lists */
+#cashList,#bookList,#docList{overflow-x:auto}
+table.list{width:100%;border-collapse:collapse;font-size:14px}
+table.list th{text-align:left;font-weight:600;color:var(--mute);font-size:12.5px;padding:8px 10px;border-bottom:1px solid var(--line)}
+table.list td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+table.list tr:last-child td{border-bottom:0}
+table.list .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);white-space:nowrap}
+.tag.attente{color:var(--amber);border-color:currentColor}.tag.confirmee{color:var(--blue);border-color:currentColor}.tag.livree{color:var(--red);border-color:currentColor}.tag.terminee{color:var(--green);border-color:currentColor}.tag.annulee{color:var(--mute)}
+.tag.dispo{color:var(--green);border-color:currentColor}.tag.loue{color:var(--red);border-color:currentColor}.tag.atelier{color:var(--amber);border-color:currentColor}
+.acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.acts button{font-size:12.5px;font-weight:600;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel)}
+.acts button.p{background:var(--red);color:#fff;border-color:var(--red)}
+.acts button:hover{filter:brightness(1.05)}
+.hero p.rot{min-height:3em;transition:opacity .35s,transform .35s}
+.hero p.rot.out{opacity:0;transform:translateY(8px)}
+.hero p.rot b{color:#fff}
+.hero .dots{display:flex;gap:6px;margin-top:8px}
+.hero .dots i{width:18px;height:3px;border-radius:2px;background:rgba(255,255,255,.22);transition:background .3s,width .3s}
+.hero .dots i.on{background:#ff3b4e;width:30px}
+.goal .big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:6px 0 12px}
+.goal .big b{color:var(--ink);font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.goal .big span{color:var(--mute);font-weight:600}
+.goal .bar{position:relative;height:18px;border-radius:9px;background:var(--line);overflow:hidden}
+.goal .bar i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:9px;background:linear-gradient(90deg,#e3061b,#ff5a6a);transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.goal .bar i::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);background-size:200% 100%;animation:shim 2.2s linear infinite}
+.goal .bar.done i{background:linear-gradient(90deg,#16a34a,#4ade80)}
+.goal .bar u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink);opacity:.55}
+@keyframes shim{from{background-position:200% 0}to{background-position:-200% 0}}
+.goal .meta{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--mute);margin-top:8px}
+.goal .tips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.goal .tips div{background:var(--bg2,rgba(127,127,127,.08));border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.goal .tips small{display:block;color:var(--mute);font-size:11.5px;font-weight:600}
+.goal .tips b{font-size:15px;font-variant-numeric:tabular-nums}
+.goal form{display:flex;gap:8px;margin-top:12px}
+.goal form input{flex:1;min-width:0;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:0 12px;font:600 15px Inter,sans-serif}
+.now>div{display:grid;grid-template-columns:auto 1fr auto;gap:4px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.now>div:last-child{border-bottom:0}
+.now .pd{width:12px;height:12px;border-radius:50%;position:relative}
+.now .pd::after{content:"";position:absolute;inset:0;border-radius:50%;background:inherit;animation:pd 1.6s infinite}
+@keyframes pd{from{transform:scale(1);opacity:.7}to{transform:scale(2.8);opacity:0}}
+.now b{font-size:14.5px}.now small{color:var(--mute);font-size:12.5px;display:block}
+.now .cd{font:700 15px Inter,sans-serif;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.now .cd small{font-weight:500;text-align:right}
+.now .pg{grid-column:1/-1;height:5px;border-radius:3px;background:var(--line);overflow:hidden}
+.now .pg i{display:block;height:100%;border-radius:3px;transition:width 1s linear;background-image:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.5) 50%,transparent 70%);background-size:200% 100%;animation:shim 2.2s linear infinite}
+@media(max-width:560px){.goal .tips{grid-template-columns:1fr 1fr}.goal .tips div:last-child{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){.goal .bar i::after,.now .pd::after,.now .pg i{animation:none}}
+.pbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:14px}
+.seg{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--panel);border:1px solid var(--line);overflow-x:auto;max-width:100%;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg button{flex:none;padding:8px 14px;border-radius:999px;border:0;background:none;font:600 13px Inter,sans-serif;color:var(--mute);cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--red);color:#fff;box-shadow:0 4px 12px rgba(227,6,27,.3)}
+.seg button i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.plive{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mute);white-space:nowrap}
+.plive i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 var(--green);animation:plive 1.8s infinite}
+@keyframes plive{0%{box-shadow:0 0 0 0 rgba(22,163,74,.5)}100%{box-shadow:0 0 0 9px rgba(22,163,74,0)}}
+#tip{position:fixed;z-index:90;pointer-events:none;background:#141414;color:#fff;border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.55;box-shadow:0 12px 30px rgba(0,0,0,.35);opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s;max-width:240px}
+#tip.on{opacity:1;transform:none}
+#tip b{display:block;font-size:13px;margin-bottom:2px}
+#tip i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+#tip span{display:flex;justify-content:space-between;gap:14px}#tip span span{display:inline-block;white-space:nowrap}
+#tip em{font-style:normal;color:#b9bcc4;display:block;margin-top:4px;font-size:11.5px}
+canvas.chart{cursor:pointer;touch-action:pan-y}
+.kpi[data-v]{cursor:pointer}
+#v-dash.sw .hero .figs b,#v-dash.sw .kpi .v{animation:sw .45s both}
+@keyframes sw{from{opacity:.2;transform:translateY(8px)}}
+@media(max-width:700px){.plive{display:none}.seg{width:100%}}
+@media(prefers-reduced-motion:reduce){.plive i,#v-dash.sw .hero .figs b,#v-dash.sw .kpi .v{animation:none}}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chips button{padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-size:13px;font-weight:600;color:var(--mute)}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.alerts div{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line);font-size:13.5px}
+.alerts div:first-child{border-top:0}
+.alerts i{flex:none;width:8px;height:8px;border-radius:50%;margin-top:7px;background:var(--amber)}
+.alerts i.hi{background:var(--red)}.alerts i.ok{background:var(--green)}
+.empty{text-align:center;color:var(--mute);padding:40px 20px}
+.empty b{display:block;color:var(--ink);font-size:17px;margin-bottom:6px}
+.empty .btn{margin-top:14px}
+/* fleet */
+.cars{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.car{padding:0;overflow:hidden}
+.car .ph{height:160px;background:var(--panel2) center/cover no-repeat;position:relative}
+.car .ph .tag{position:absolute;top:12px;left:12px;background:var(--panel)}
+.car .bd{padding:16px 18px}
+.car h4{margin:0;font-size:24px;line-height:1}
+.car h4 span{color:var(--red)}
+.car .meta{color:var(--mute);font-size:13px;margin:4px 0 12px}
+.car dl{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin:0 0 14px;font-size:13px}
+.car dt{color:var(--mute);font-size:12px}.car dd{margin:0;font-weight:600}
+.car dd.warn{color:var(--red)}
+.gauge{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:4px}
+.gauge i{display:block;height:100%;background:var(--green)}
+.gauge i.warn{background:var(--red)}
+.hist{font-size:13px;margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.hist div{display:flex;justify-content:space-between;gap:8px;padding:3px 0;color:var(--mute)}
+.hist div b{color:var(--ink)}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(10,12,16,.55);display:none;place-items:center;z-index:40;padding:16px;backdrop-filter:blur(3px)}
+.modal.on{display:grid}
+.modal form{width:min(100%,520px);max-height:92vh;overflow:auto;background:var(--panel);border-radius:20px;padding:24px;box-shadow:var(--shadow)}
+.modal h2{margin:0 0 16px;font-size:28px;line-height:1}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.f label{display:block;font-size:12.5px;font-weight:600;color:var(--mute)}
+.f label.w{grid-column:1/-1}
+.f input,.f select,.f textarea{width:100%;margin-top:4px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel2)}
+.f textarea{min-height:70px;resize:vertical}
+.total{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;background:var(--red-soft);color:var(--red);border-radius:12px;padding:12px 14px;font-weight:700}
+.total b{font-size:22px}
+.steps4{display:inline-flex;gap:4px;vertical-align:middle;margin-top:6px}
+.steps4 i{width:22px;height:6px;border-radius:3px;background:var(--line)}
+.steps4 i.ok{background:var(--green)}.steps4 i.cur{background:var(--amber);animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.35}}
+.fs{position:relative;padding:0 0 18px 46px}
+.fs::before{content:"";position:absolute;left:16px;top:34px;bottom:0;width:2px;background:var(--line)}
+.fs:last-child::before{display:none}.fs.ok::before{background:var(--green)}
+.fs>i{position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:14px;background:var(--line);color:var(--mute)}
+.fs.ok>i{background:var(--green);color:#fff}.fs.cur>i{background:var(--red);color:#fff;box-shadow:0 0 0 5px rgba(227,6,27,.16)}
+.fs h4{margin:0;font-size:15.5px;line-height:34px}
+.fs.wait h4{color:var(--mute)}
+.fs p{margin:0 0 8px;font-size:13px;color:var(--mute)}
+.fs .done{font-size:13px;color:var(--ink);background:rgba(22,163,74,.08);border:1px solid rgba(22,163,74,.25);border-radius:10px;padding:8px 12px}
+.fs .done small{display:block;color:var(--mute)}
+.fs .box{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--panel)}
+.fs .box .f{margin-bottom:12px}
+.fs .go{width:100%;min-height:46px;border-radius:12px;background:var(--red);color:#fff;font-weight:800;font-size:15px}
+.fs .undo{font-size:12.5px;color:var(--mute);text-decoration:underline;margin-top:6px}
+.mtc{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mtcar .top{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.mtcar .ring{width:66px;height:66px}.mtcar .ring b{font-size:15px}
+.mtcar h3{margin:0;font-size:17px}.mtcar .top small{color:var(--mute);font-size:12.5px;display:block}
+.mti{padding:9px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center}
+.mtd{border-top:1px solid var(--line);padding-top:8px}.mtd summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--mute);padding:4px 0}.mtd .mti:first-of-type{border-top:0}
+.mti b{font-size:13.5px}.mti small{color:var(--mute);font-size:12px;grid-column:1}
+.mti .gauge{grid-column:1/-1;margin-top:5px}
+.mti .gauge i{transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.mti .gauge i.w{background:var(--amber)}.mti .gauge i.b{background:var(--red)}.mti .gauge i.u{background:var(--mute);opacity:.4}
+.mti button{grid-row:1/3;grid-column:2;padding:6px 11px;border-radius:9px;border:1px solid var(--line);font-size:12.5px;font-weight:700}
+.mti .st{font-weight:700}.mti .st.w{color:var(--amber)}.mti .st.b{color:var(--red)}.mti .st.o{color:var(--green)}
+.hb{display:grid;grid-template-columns:110px 1fr auto;gap:10px;align-items:center;font-size:13px;padding:6px 0}
+.hb .gauge{height:10px;border-radius:5px;margin:0}.hb b{font-variant-numeric:tabular-nums}
+.prow{display:grid;grid-template-columns:1fr 92px 82px;gap:8px;align-items:center;padding:5px 0;font-size:13.5px}
+.prow input{height:36px;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:0 8px;font:500 14px Inter,sans-serif;width:100%}
+.prow.h{font-size:11.5px;color:var(--mute);font-weight:600}
+@media(max-width:1100px){.mtc{grid-template-columns:1fr}}
+.kc{border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.kc h4{margin:0 0 4px;font-size:14.5px;display:flex;align-items:center;gap:8px}
+.kc h4 i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--red);color:#fff;font-style:normal;font-size:12px;font-weight:700}
+.kc p{margin:0 0 10px;font-size:13px;color:var(--mute)}
+.kc .acts{justify-content:flex-start;flex-wrap:wrap}
+.kc .acts a,.kc .acts button,.kc .acts label{display:inline-flex;align-items:center;min-height:38px;padding:0 13px;border-radius:10px;border:1px solid var(--line);font-size:13px;font-weight:700;text-decoration:none;color:var(--ink);background:var(--panel);cursor:pointer}
+.kc .acts .p{background:var(--red);color:#fff;border-color:var(--red)}
+.kc .acts .w{background:#25d366;color:#fff;border-color:#25d366}
+.kc .recap{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:13px;margin:0}
+.kc .recap dt{color:var(--mute)}.kc .recap dd{margin:0;font-weight:600}
+.kc .copy{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.kc .copy img{width:64px;height:84px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.kc .copy .pdf{width:64px;height:84px;border-radius:8px;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px}
+.mbtn{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
+.mbtn button{padding:10px 16px;border-radius:10px;font-weight:700}
+.mbtn .ok{background:var(--red);color:#fff}
+.mbtn .no{border:1px solid var(--line)}
+.mbtn .del{margin-right:auto;color:var(--red)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(31,157,85,.5)}70%{box-shadow:0 0 0 7px rgba(31,157,85,0)}}
+@keyframes slidein{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+.view.on>*{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
+.view.on>*:nth-child(2){animation-delay:.08s}.view.on>*:nth-child(3){animation-delay:.16s}.view.on>*:nth-child(4){animation-delay:.24s}
+.kpis .card:nth-child(2){animation-delay:.06s}.kpis .card:nth-child(3){animation-delay:.12s}.kpis .card:nth-child(4){animation-delay:.18s}
+.card{transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(20,23,28,.06),0 18px 40px -16px rgba(20,23,28,.3)}
+.status.on i{animation:pulse 2s infinite}
+.btn,.acts button,.chips button{transition:transform .15s,filter .15s}
+.btn:active,.acts button:active{transform:scale(.96)}
+.plan .bar{animation:slidein .4s both}
+.alerts div{animation:slidein .4s both}
+.feed div{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:13.5px;animation:slidein .4s both}
+.feed div:first-child{border-top:0}
+.feed b.amt{margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums}
+.feed .av{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff}
+.ring{position:relative;width:84px;height:84px;flex:none}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:9;stroke-linecap:round}
+.ring .bg{stroke:var(--line)}.ring .fg{stroke:var(--blue);transition:stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1)}
+.ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:20px;white-space:nowrap}
+.ring b small{font-size:11px;color:var(--mute);margin-left:1px}
+.kpi.occ{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.kpi.occ>div{min-width:0;flex:1}
+.clock{font-variant-numeric:tabular-nums;color:var(--red);font-weight:700;margin-left:6px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.hero{position:relative;overflow:hidden;border-radius:24px;padding:28px clamp(20px,3vw,36px) 0;color:#fff;background:radial-gradient(120% 140% at 0% 0%,#3a0d14 0,#17181d 46%,#0d0e12 100%);box-shadow:0 24px 60px -24px rgba(227,6,27,.45),0 2px 6px rgba(0,0,0,.2);margin-bottom:16px;animation:rise .6s both}
+.hero::before{content:"";position:absolute;right:-6%;top:-30%;width:58%;height:160%;background:var(--ph) center/cover no-repeat;opacity:.32;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 70%);mask-image:linear-gradient(90deg,transparent 0,#000 70%)}
+.hero::after{content:"";position:absolute;left:-10%;top:-60%;width:50%;height:160%;background:radial-gradient(closest-side,rgba(255,45,70,.35),transparent);pointer-events:none}
+.hero>*{position:relative;z-index:1}
+.hero .hi{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#ff8c98}
+.hero h2{font-size:clamp(30px,3.4vw,44px);margin:6px 0 6px;line-height:1}
+.hero p{margin:0;color:#c9ccd6;max-width:44em}
+.hero .figs{display:flex;flex-wrap:wrap;gap:18px clamp(22px,3.4vw,52px);margin-top:22px;align-items:flex-end}
+.hero .fig b{display:block}
+.hero .fig small{display:block;font-size:12.5px;color:#aeb2bf;font-weight:600;margin-bottom:2px}
+.hero .fig b{font-size:clamp(24px,2.7vw,36px);letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.hero .fig em{font-style:normal;font-size:11.5px;font-weight:700;margin-left:8px;padding:2px 8px;border-radius:999px;background:rgba(63,196,120,.18);color:#5fe39a;white-space:nowrap}
+.hero .fig em.down{background:rgba(255,80,100,.18);color:#ff8c98}
+.hero .hacts{display:flex;gap:10px;margin-left:auto}
+.hero .hacts button{white-space:nowrap}
+.hero .hacts button{padding:10px 16px;border-radius:11px;font-weight:700;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(6px)}
+.hero .hacts button.p{background:var(--red);border-color:var(--red)}
+.hero canvas{display:block;width:calc(100% + 2*clamp(20px,3vw,36px));margin:10px calc(-1*clamp(20px,3vw,36px)) 0;height:86px}
+.ic{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;flex:none;margin-bottom:12px}
+.ic svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.kpi{position:relative;overflow:hidden}
+.kpi::after{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:var(--glow,transparent);opacity:.1}
+.fstrip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.fcard{position:relative;border-radius:18px;overflow:hidden;min-height:176px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;background:#111 center/cover no-repeat;box-shadow:var(--shadow);cursor:pointer;transition:transform .25s}
+.fcard:hover{transform:translateY(-3px)}
+.fcard::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,12,.05) 0,rgba(10,10,12,.55) 42%,rgba(10,10,12,.95) 100%)}
+.fcard h4{text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.fcard>*{position:relative}
+.fcard .tag{position:absolute;top:12px;left:12px;background:rgba(255,255,255,.94)}
+.fcard h4{margin:0;font-size:22px;line-height:1}
+.fcard .row{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:#d5d7de;margin-top:6px}
+.fcard .gauge{background:rgba(255,255,255,.22);margin-top:8px}
+.fcard .gauge i{transition:width 1s cubic-bezier(.2,.8,.2,1)}
+@media(max-width:860px){.fstrip{grid-template-columns:1fr}.hero .hacts{margin-left:0;width:100%}.hero::before{width:100%;opacity:.18}}
+.req{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;margin-bottom:12px;animation:slidein .45s both}
+.req.new{border-left:5px solid var(--red)}
+.req .av{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:16px}
+.req h4{margin:0;font-size:16px}
+.req .m{color:var(--mute);font-size:13.5px;margin-top:2px}
+.req .m b{color:var(--ink)}
+.req .r{text-align:right}
+.req .r b{display:block;font-size:20px;white-space:nowrap}
+.req .acts{margin-top:8px}
+.req .acts a{font-size:12.5px;font-weight:600;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);text-decoration:none}
+.req .acts a.wa{background:#25d366;border-color:#25d366;color:#fff}
+@media(max-width:700px){.req{grid-template-columns:auto 1fr}.req .r{grid-column:1/-1;text-align:left}.req .acts{justify-content:flex-start}}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:12px;font-weight:600;opacity:0;transition:.25s;z-index:60;pointer-events:none;max-width:90vw}
+#toast.on{opacity:1;transform:translateX(-50%)}
+.mobnav{display:none}
+@media(max-width:1100px){.kpis,.kpis.k6{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}}
+@media(max-width:860px){.app{grid-template-columns:1fr}aside{display:none}main{padding-bottom:96px}
+.mobnav{display:grid;grid-template-columns:repeat(8,1fr);position:fixed;left:0;right:0;bottom:0;background:var(--panel);border-top:1px solid var(--line);z-index:30;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.mobnav button{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;overflow:hidden;font-size:10px;font-weight:600;color:var(--mute);padding:6px 2px;border-radius:10px}
+.mobnav button[aria-current=page]{color:var(--red)}
+.mobnav svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+header h1{font-size:28px}.kpi .v{font-size:24px}
+table.list{font-size:13px}table.list .hide{display:none}.f{grid-template-columns:1fr}.f label.w{grid-column:auto}}
+@media(max-width:560px){.kpis,.kpis.k6{grid-template-columns:1fr 1fr}.btn .lbl{display:none}.btn{padding:10px 12px}}
+</style>
+
+<script src="../shine-config.js"></script>
+<script src="cloud.js"></script>
+<div id="gate"><form id="gform">
+  <img src="logo.jpg" alt="">
+  <h1 class="d">Espace <span class="red">gérant</span></h1>
+  <p>SHINE LOCATION AUTO, Port-Gentil</p>
+  <input id="gmail" type="email" placeholder="Adresse e-mail" autocomplete="username" required style="margin-bottom:10px">
+  <input id="gcode" type="password" placeholder="Mot de passe" autocomplete="current-password" required>
+  <button type="submit">Se connecter</button>
+  <small id="gmsg">Accès réservé au gérant.</small>
+</form></div>
+
+<div class="app" id="app" hidden>
+<aside>
+  <a class="logo" href="#"><img src="logo.jpg" alt=""><b class="d">Shine <span>gérant</span></b></a>
+  <nav id="nav"></nav>
+  <div class="foot"><span class="status" id="st1"><i></i><span>Connexion…</span></span><br>SHINE LOCATION AUTO<br>Quartier PG2, Port-Gentil</div>
+</aside>
+<main>
+  <header>
+    <div><h1 class="d" id="title">Tableau de bord</h1><div class="date" id="today"></div></div>
+    <div class="sp"></div>
+    <button class="icon" id="theme" title="Clair / sombre" aria-label="Changer le thème"><svg viewBox="0 0 24 24"><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/><circle cx="12" cy="12" r="4"/></svg></button>
+    <button class="btn ghost" id="seed" hidden>Charger un exemple</button>
+    <button class="btn" data-add="booking"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span class="lbl">Nouvelle réservation</span></button>
+  </header>
+
+  <!-- DASHBOARD -->
+  <section class="view on" id="v-dash">
+    <div class="pbar"><div class="seg" id="pRange"></div><div class="seg" id="pCar"></div><span class="plive"><i></i><span id="pLive"></span></span></div>
+    <div class="hero" id="hero"></div>
+    <div class="grid two" style="margin-bottom:16px">
+      <div class="card goal" id="goal"></div>
+      <div class="card"><div class="hd"><h3>En ce moment</h3><small><span class="status on"><i></i><span>en direct</span></span></small></div><div class="now" id="now"></div></div>
+    </div>
+    <div class="grid kpis" id="kpis"></div>
+    <div class="fstrip" id="fstrip"></div>
+    <div class="card" style="margin-top:16px"><div class="hd"><h3 id="hRev">Recettes et dépenses</h3><div class="seg sm" id="chMode"></div></div><div class="sv" id="cRev"></div><div class="legend" id="lRev"></div></div>
+    <div class="grid two" style="margin-top:16px">
+      <div class="card"><div class="hd"><h3 id="hCars">Performance par voiture</h3><small>cliquer pour filtrer</small></div><div class="sv" id="cCars"></div></div>
+      <div class="card"><div class="hd"><h3>À surveiller</h3><small id="nAl"></small></div><div class="alerts" id="alerts"></div></div>
+    </div>
+    <div class="card" style="margin-top:16px"><div class="hd"><h3>Planning des voitures, 31 jours</h3><small>Cliquer sur une réservation pour la modifier</small></div><div class="plan" id="plan"></div></div>
+    <div class="grid two" style="margin-top:16px">
+      <div class="card"><div class="hd"><h3>Trésorerie par mois</h3><small>cliquer sur un mois pour le détailler</small></div><div class="sv" id="cCash"></div><div class="legend"><span><i style="background:var(--green)"></i>Entrées</span><span><i style="background:var(--red)"></i>Sorties</span><span><i style="background:var(--ink);border-radius:50%"></i>Solde du mois</span></div></div>
+      <div class="card"><div class="hd"><h3 id="hExp">Dépenses</h3><div class="acts"><small id="expTot" style="align-self:center;color:var(--mute)"></small><button class="p" data-add="expense">+ Dépense</button></div></div><div class="sv" id="cExp"></div><div class="xl" id="expList" style="margin-top:10px"></div></div>
+    </div>
+    <div class="card" style="margin-top:16px"><div class="hd"><h3>Activité en direct</h3><small><span class="status on"><i></i><span>dernières opérations</span></span></small></div><div class="feed" id="feed"></div></div>
+  </section>
+
+  <!-- BOOKINGS -->
+  <section class="view" id="v-book">
+    <div class="chips" id="bfilter"></div>
+    <div class="card" style="padding:6px 8px"><div id="bookList"></div></div>
+  </section>
+
+  <section class="view" id="v-clients"></section>
+
+  <!-- CASH -->
+  <section class="view" id="v-cash">
+    <div class="grid kpis" id="cashKpis"></div>
+    <div class="card" style="margin-top:16px"><div class="hd"><h3>Journal de caisse</h3><div class="acts"><button class="p" data-add="cash">+ Entrée / sortie</button></div></div><div id="cashList"></div></div>
+  </section>
+
+  <!-- INBOX -->
+  <section class="view" id="v-inbox">
+    <div class="card" style="display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px;border-left:4px solid var(--red)"><div style="flex:1;min-width:220px"><b>Pour tester une réservation, passe par ce bouton.</b><div style="color:var(--mute);font-size:13px;margin-top:2px">Ce que le client valide sur le site arrive ici en quelques secondes.</div></div><a class="btn" style="text-decoration:none" href="../" target="_blank">Ouvrir le site client relié</a></div>
+    <div class="chips" id="rfilter"></div>
+    <div id="reqList"></div>
+    <p style="color:var(--mute);font-size:13px;margin:14px 4px 0">Chaque réservation validée par un client sur le site arrive ici. Accepter crée la réservation dans le planning, et un clic sur WhatsApp ouvre la conversation avec le client, message de confirmation déjà rédigé. <a href="../" target="_blank" style="color:var(--red);font-weight:700">Ouvrir le site client pour faire un essai</a></p>
+  </section>
+
+  <!-- DOCS -->
+  <section class="view" id="v-maint">
+    <div class="grid kpis" id="mtKpis"></div>
+    <div class="pbar" style="margin-top:16px"><div class="seg" id="mtCar"></div><div class="acts" style="margin-left:auto"><button data-mt="plan">Régler les intervalles</button><button class="p" data-mt="add">+ Intervention</button></div></div>
+    <div class="grid mtc" id="mtCards"></div>
+    <div class="grid two" style="margin-top:16px">
+      <div class="card"><div class="hd"><h3>Journal des interventions</h3><small id="mtN"></small></div><div id="mtList" style="overflow-x:auto"></div></div>
+      <div class="card"><div class="hd"><h3>Coût d'entretien, 12 mois</h3><small id="mtTot"></small></div><div id="mtCost"></div><div class="hd" style="margin-top:18px"><h3>Par type d'intervention</h3></div><div id="mtType"></div></div>
+    </div>
+  </section>
+  <section class="view" id="v-docs">
+    <div class="grid kpis" id="docKpis"></div>
+    <div class="card" style="margin-top:16px"><div class="hd"><h3>Suivi des documents</h3><div class="acts"><button class="p" data-add="doc">+ Document</button></div></div><div id="docList"></div></div>
+    <p style="color:var(--mute);font-size:13px;margin:14px 4px 0">Rappels automatiques : chaque document passe en orange à l'approche de l'échéance (délai réglable par document) et en rouge une fois expiré. Les alertes remontent aussi sur le tableau de bord.</p>
+  </section>
+
+  <!-- FLEET -->
+  <section class="view" id="v-fleet">
+    <div class="grid cars" id="cars"></div>
+  </section>
+</main>
+</div>
+<nav class="mobnav" id="mobnav"></nav>
+
+<!-- MODALS -->
+<div class="modal" id="mFiche"><form id="ficheForm" onsubmit="return false" style="width:min(100%,600px)">
+  <h2 class="d">Fiche de <span class="red">validation</span></h2>
+  <div id="fBody"></div>
+  <div class="mbtn"><button type="button" class="no" data-close>Fermer</button></div>
+</form></div>
+<div class="modal" id="mPlan"><form id="planForm">
+  <h2 class="d">Intervalles d'<span class="red">entretien</span></h2>
+  <p style="margin:-8px 0 12px;font-size:13px;color:var(--mute)">Valeurs courantes par défaut. Mets celles que conseille ton garagiste. Laisse vide pour ne pas suivre un critère.</p>
+  <div id="planBody"></div>
+  <div class="mbtn"><button type="button" class="no" data-close>Annuler</button><button class="ok">Enregistrer</button></div>
+</form></div>
+<div class="modal" id="mContrat"><form id="contratForm" onsubmit="return false">
+  <h2 class="d">Contrat de <span class="red">location</span></h2>
+  <div id="kBody"></div>
+  <div class="mbtn"><button type="button" class="no" data-close>Fermer</button></div>
+</form></div>
+<div class="modal" id="mBooking"><form id="bookingForm">
+  <h2 class="d" id="bTitle">Réservation</h2>
+  <div class="f">
+    <label class="w">Client<input name="client" required placeholder="Nom du client"></label>
+    <label>Téléphone<input name="tel" placeholder="07x xx xx xx"></label>
+    <label>E-mail (facultatif)<input name="email" type="email" placeholder="client@exemple.com"></label>
+    <label>Voiture<select name="carId" id="bCar"></select></label>
+    <label>Début<input type="date" name="start" required></label>
+    <label>Nombre de jours<input type="number" name="days" min="1" value="1" required></label>
+    <label class="w">Adresse de livraison<input name="adresse" placeholder="Quartier, repère"></label>
+    <label>Statut<select name="status"><option value="attente">En attente</option><option value="confirmee">Confirmée</option><option value="livree">Livrée (en cours)</option><option value="terminee">Terminée</option><option value="annulee">Annulée</option></select></label>
+    <label>Paiement<select name="paid"><option value="0">Non encaissé</option><option value="1">Encaissé</option></select></label>
+    <label id="bModeW">Encaissé par<select name="mode"><option value="airtel">Airtel Money</option><option value="especes">Espèces</option></select></label>
+    <div class="total"><span>Total à payer</span><b id="bTotal">0 FCFA</b></div>
+  </div>
+  <div class="mbtn"><button type="button" class="del" id="bDel" hidden>Supprimer</button><button type="button" class="no" data-close>Annuler</button><button class="ok">Enregistrer</button></div>
+</form></div>
+
+<div class="modal" id="mCash"><form id="cashForm">
+  <h2 class="d">Mouvement de caisse</h2>
+  <div class="f">
+    <label>Type<select name="type"><option value="entree">Entrée</option><option value="sortie">Sortie</option></select></label>
+    <label>Montant (FCFA)<input type="number" name="montant" min="0" step="500" required></label>
+    <label>Date<input type="date" name="date" required></label>
+    <label>Mode<select name="mode"><option value="airtel">Airtel Money</option><option value="especes">Espèces</option></select></label>
+    <label>Catégorie<select name="cat"><option value="location">Location</option><option value="carburant">Carburant</option><option value="entretien">Entretien</option><option value="assurance">Assurance</option><option value="lavage">Lavage</option><option value="autre">Autre</option></select></label>
+    <label>Voiture<select name="carId" id="cCar"><option value="">Aucune</option></select></label>
+    <label class="w">Note<input name="note" placeholder="Ex. plein K3, loyer parking…"></label>
+  </div>
+  <div class="mbtn"><button type="button" class="del" id="cDel" hidden>Supprimer</button><button type="button" class="no" data-close>Annuler</button><button class="ok">Enregistrer</button></div>
+</form></div>
+
+<div class="modal" id="mMaint"><form id="maintForm">
+  <h2 class="d">Intervention</h2>
+  <div class="f">
+    <label>Voiture<select name="carId" id="mCar"></select></label>
+    <label>Date<input type="date" name="date" required></label>
+    <label>Type<select name="type" id="mType"></select></label>
+    <label>Coût (FCFA)<input type="number" name="cout" min="0" step="500" value="0"></label>
+    <label>Kilométrage<input type="number" name="km" min="0" placeholder="km au compteur"></label>
+    <label>Sortie de caisse<select name="caisse"><option value="1">Oui, enregistrer la dépense</option><option value="0">Non</option></select></label>
+    <label>Garage ou prestataire<input name="garage" placeholder="Nom du garage"></label>
+    <label>Note<input name="note" placeholder="Pièces changées, remarques…"></label>
+  </div>
+  <div class="mbtn"><button type="button" class="no" data-close>Annuler</button><button class="ok">Enregistrer</button></div>
+</form></div>
+
+<div class="modal" id="mDoc"><form id="docForm">
+  <h2 class="d" id="dTitle">Document</h2>
+  <div class="f">
+    <label>Type<select name="type" id="dType"></select></label>
+    <label>Concerne<select name="carId" id="dCar"></select></label>
+    <label class="w" id="dCustomW" hidden>Nom du document<input name="custom" placeholder="Ex. carte de stationnement"></label>
+    <label>Numéro / référence<input name="numero" placeholder="N° police, n° de reçu…"></label>
+    <label>Coût (FCFA)<input type="number" name="cout" min="0" step="500" value="0"></label>
+    <label>Date d'établissement<input type="date" name="debut"></label>
+    <label>Date d'expiration<input type="date" name="fin"></label>
+    <label>Rappel avant expiration<select name="rappel"><option value="7">7 jours</option><option value="15">15 jours</option><option value="30" selected>30 jours</option><option value="60">60 jours</option></select></label>
+    <label>Sortie de caisse<select name="caisse"><option value="0">Non</option><option value="1">Oui, enregistrer la dépense</option></select></label>
+    <label class="w">Note<input name="note" placeholder="Assureur, agence, remarque…"></label>
+  </div>
+  <div class="mbtn"><button type="button" class="del" id="dDel" hidden>Supprimer</button><button type="button" class="no" data-close>Annuler</button><button class="ok">Enregistrer</button></div>
+</form></div>
+
+<div class="modal" id="mCar"><form id="carForm">
+  <h2 class="d" id="carTitle">Véhicule</h2>
+  <div class="f">
+    <label>Plaque<input name="plaque" placeholder="GA-000-AA"></label>
+    <label>Statut<select name="statut"><option value="dispo">Disponible</option><option value="loue">En location</option><option value="atelier">Au garage</option></select></label>
+    <label>Kilométrage actuel<input type="number" name="km" min="0"></label>
+    <label>Km dernière vidange<input type="number" name="vidangeKm" min="0"></label>
+    <label>Fin d'assurance<input type="date" name="assurance"></label>
+    <label>Fin visite technique<input type="date" name="visite"></label>
+    <label>Couleur<input name="couleur" placeholder="Blanc, gris…"></label>
+    <label>N° de châssis<input name="chassis"></label>
+    <label>Prix / jour<input type="number" name="jour" min="0" step="500"></label>
+    <label>Prix / jour dès 3 jours<input type="number" name="remise" min="0" step="500" placeholder="0 = même prix"></label>
+  </div>
+  <div class="mbtn"><button type="button" class="no" data-close>Annuler</button><button class="ok">Enregistrer</button></div>
+</form></div>
+
+<div id="toast"></div>
+
+<script>
+/* ---------- helpers ---------- */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Math.round(n||0).toLocaleString('fr-FR').replace(/ | /g,' ')+' FCFA';
+const short=n=>n>=1e6?(n/1e6).toFixed(1).replace('.',',')+' M':n>=1e3?Math.round(n/1e3)+' k':String(Math.round(n));
+const iso=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');};
+const addDays=(s,n)=>{const d=new Date(s+'T00:00:00');d.setDate(d.getDate()+n);return iso(d);};
+const today=iso(new Date());
+const MOIS_L=['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+const MOIS=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+const fdate=s=>{if(!s)return '—';const d=new Date(s+'T00:00:00');return d.getDate()+' '+MOIS[d.getMonth()]+(d.getFullYear()!==new Date().getFullYear()?' '+d.getFullYear():'');};
+const daysBetween=(a,b)=>Math.round((new Date(b+'T00:00:00')-new Date(a+'T00:00:00'))/864e5);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const STATUS={attente:'En attente',confirmee:'Confirmée',livree:'Livrée',terminee:'Terminée',annulee:'Annulée'};
+const CAT={location:'Location',carburant:'Carburant',entretien:'Entretien',assurance:'Assurance',lavage:'Lavage',autre:'Autre'};
+const ETAT={dispo:'Disponible',loue:'En location',atelier:'Au garage'};
+const price=(c,d)=>(c.remise&&d>=3?c.remise:c.jour)*d;
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2200);};
+
+/* ---------- theme ---------- */
+const root=document.documentElement;
+try{const th=localStorage.getItem('shine_theme');if(th)root.dataset.theme=th;else if(matchMedia('(prefers-color-scheme:dark)').matches)root.dataset.theme='dark';}catch(e){}
+$('theme').onclick=()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('shine_theme',root.dataset.theme)}catch(e){}render();};
+
+/* ---------- data ---------- */
+const DEFAULT_FLEET=[
+  {id:'k3',nom:'Kia K3',annee:2021,jour:40000,remise:0,photo:'../k3.jpg',color:'#d9203a',plaque:'',km:0,vidangeKm:0,assurance:'',visite:'',statut:'dispo'},
+  {id:'m17',nom:'Kia Morning',annee:2017,jour:30000,remise:25000,photo:'../m17.jpg',color:'#2a5bd7',plaque:'',km:0,vidangeKm:0,assurance:'',visite:'',statut:'dispo'},
+  {id:'m15',nom:'Kia Morning',annee:2015,jour:30000,remise:25000,photo:'../m15.jpg',color:'#e0940b',plaque:'',km:0,vidangeKm:0,assurance:'',visite:'',statut:'dispo'}
+];
+const S={bookings:[],cash:[],maint:[],fleet:[],docs:[],requests:[],plan:[],clients:[],tracks:[],settings:[]};
+const DOCTYPES=[
+  {k:'assurance',l:'Assurance automobile',mois:12,cat:'assurance',h:'Obligatoire, responsabilité civile au minimum (zone CIMA). Renouvellement annuel.'},
+  {k:'visite',l:'Visite technique',mois:6,cat:'autre',h:'Contrôle technique périodique ; pour un véhicule à usage commercial, prévoir tous les 6 mois.'},
+  {k:'cartegrise',l:'Carte grise',mois:0,cat:'autre',h:'Certificat d\'immatriculation, pas d\'expiration ; à refaire en cas de changement de propriétaire.'},
+  {k:'vignette',l:'Vignette / taxe de roulage',mois:12,cat:'autre',h:'Taxe annuelle sur le véhicule à payer en début d\'année.'},
+  {k:'transport',l:'Autorisation de transport / agrément',mois:12,cat:'autre',h:'Agrément de l\'activité de location délivré par le ministère des Transports ; à renouveler.'},
+  {k:'patente',l:'Patente (entreprise)',mois:12,cat:'autre',h:'Impôt annuel de l\'activité commerciale, pour l\'agence dans son ensemble.'},
+  {k:'extincteur',l:'Extincteur',mois:12,cat:'entretien',h:'Équipement obligatoire à bord, contrôlé lors des opérations de sécurité routière.'},
+  {k:'autre',l:'Autre document',mois:12,cat:'autre',h:''}];
+const dtype=k=>DOCTYPES.find(d=>d.k===k)||DOCTYPES[DOCTYPES.length-1];
+const docName=d=>d.type==='autre'&&d.custom?d.custom:dtype(d.type).l;
+const addMonths=(s,n)=>{const d=new Date(s+'T00:00:00');d.setMonth(d.getMonth()+n);return iso(d);};
+let DB=null,local=true;
+const LS='shine_admin_v1';
+function cars(){const map=Object.fromEntries(S.fleet.map(c=>[c.id,c]));return DEFAULT_FLEET.map(d=>({...d,...(map[d.id]||{})}));}
+const car=id=>cars().find(c=>c.id===id)||cars()[0];
+function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
+async function write(col,id,data){
+  const d={...data};delete d.id;
+  if(DB){try{await DB.collection(col).doc(id).set(d);}catch(e){toast('Enregistrement refusé : '+(e.code||e.message));throw e;}}
+  else{const i=S[col].findIndex(x=>x.id===id);if(i>=0)S[col][i]={id,...d};else S[col].push({id,...d});saveLocal();render();}
+}
+async function remove(col,id){
+  if(DB){try{await DB.collection(col).doc(id).delete();}catch(e){toast('Suppression refusée');throw e;}}
+  else{S[col]=S[col].filter(x=>x.id!==id);saveLocal();render();}
+}
+function setStatus(on,txt){const s=$('st1');s.classList.toggle('on',on);s.lastElementChild.textContent=txt;}
+async function connect(){
+  let db=null;
+  try{db=await Promise.race([window.claude?.use?.('db')??null,new Promise(r=>setTimeout(()=>r(null),10000))]);}catch(e){db=null;}
+  if(db){
+    DB=db;local=false;setStatus(true,'Données enregistrées en ligne');
+    for(const col of ['bookings','cash','maint','fleet','docs','requests','plan','clients','tracks','settings']){
+      db.collection(col).onSnapshot(snap=>{const before=col==='requests'&&S._rq?S.requests.length:null;S[col]=snap.docs.map(d=>({id:d.id,...d.data()}));if(col==='requests'){if(before!=null&&S.requests.length>before)newReq(S.requests.filter(r=>r.status==='nouvelle').sort((a,b)=>b.created.localeCompare(a.created))[0]);S._rq=true;}render();},err=>{setStatus(false,'Lecture impossible : '+(err.code||''));});
+    }
+  }else{
+    try{const raw=localStorage.getItem(LS);if(raw)Object.assign(S,JSON.parse(raw));}catch(e){}for(const k of ['clients','tracks','settings'])S[k]=S[k]||[];
+    setStatus(false,'Mode local sur cet appareil');render();
+  }
+  importQueue();addEventListener('storage',e=>{if(e.key===QK)importQueue();});setInterval(importQueue,4000);
+}
+/* demandes venues du site client (même navigateur) */
+const QK='shine_requests_queue';
+async function importQueue(){let q=[];try{q=JSON.parse(localStorage.getItem(QK)||'[]');}catch(e){}if(!q.length)return;try{localStorage.setItem(QK,'[]');}catch(e){}
+  for(const r of q){if(S.requests.some(x=>x.id===r.ref))continue;await write('requests',r.ref,{...r,status:'nouvelle'});if(!DB)newReq(r);}}
+function newReq(r){if(!r)return;toast('📩 Nouvelle demande : '+r.client+' · '+fmt(r.total));try{const a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.frequency.value=880;g.gain.setValueAtTime(.08,a.currentTime);g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+.5);o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+.5);}catch(e){}}
+
+/* ---------- derived ---------- */
+function derive(){
+  const C=cars();
+  const B=S.bookings.filter(b=>b.status!=='annulee');
+  const mS=o=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-o);return iso(d).slice(0,7);};
+  const pn=P.n==='y'?new Date().getMonth()+1:P.n,pe=P.e;
+  const pM=[];for(let i=pe+pn-1;i>=pe;i--)pM.push(mS(i));
+  const qM=[];for(let i=pe+2*pn-1;i>=pe+pn;i--)qM.push(mS(i));
+  const inP=d=>pM.includes(String(d).slice(0,7)),inQ=d=>qM.includes(String(d).slice(0,7));
+  const CF=P.car==='all'||!C.some(c=>c.id===P.car)?C:C.filter(c=>c.id===P.car);
+  const okCar=id=>CF.some(c=>c.id===id);
+  const cashCar=x=>CF.length===C.length||okCar(x.carId||(S.bookings.find(b=>b.id===x.bookingId)||{}).carId);
+  const pl=P.n==='y'?'cette année':pn===1?(pe===0?'ce mois':pe===1?'le mois dernier':MOIS_L[+pM[0].slice(5,7)-1].toLowerCase()+' '+pM[0].slice(0,4)):'les '+pn+' derniers mois';
+  const nM=Math.min(12,Math.max(6,pn+pe));
+  const months=[];for(let i=nM-1;i>=0;i--){const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-i);months.push(iso(d).slice(0,7));}
+  const rev={};months.forEach(m=>rev[m]=Object.fromEntries(C.map(c=>[c.id,0])));
+  B.forEach(b=>{const m=b.start.slice(0,7);if(rev[m]&&rev[m][b.carId]!=null)rev[m][b.carId]+=b.total||0;});
+  const cur=today.slice(0,7),prev=months[4];
+  const sum=o=>Object.values(o).reduce((a,v)=>a+v,0);
+  const sumM=m=>CF.reduce((a,c)=>a+((rev[m]||{})[c.id]||0),0);
+  const BP=B.filter(b=>okCar(b.carId)&&inP(b.start));
+  const caMonth=BP.reduce((a,b)=>a+(b.total||0),0),caPrev=B.filter(b=>okCar(b.carId)&&inQ(b.start)).reduce((a,b)=>a+(b.total||0),0);
+  const cashIn=S.cash.filter(x=>x.type==='entree'&&cashCar(x)),cashOut=S.cash.filter(x=>x.type==='sortie'&&cashCar(x));
+  const bal=m=>cashIn.filter(x=>!m||x.mode===m).reduce((a,x)=>a+x.montant,0)-cashOut.filter(x=>!m||x.mode===m).reduce((a,x)=>a+x.montant,0);
+  const inMonth=cashIn.filter(x=>inP(x.date)).reduce((a,x)=>a+x.montant,0);
+  const outMonth=cashOut.filter(x=>inP(x.date)).reduce((a,x)=>a+x.montant,0);
+  const flow=months.map(m=>({m,in:cashIn.filter(x=>x.date.startsWith(m)).reduce((a,x)=>a+x.montant,0),out:cashOut.filter(x=>x.date.startsWith(m)).reduce((a,x)=>a+x.montant,0)}));
+  const outPrev=cashOut.filter(x=>inQ(x.date)).reduce((a,x)=>a+x.montant,0);
+  const exp={};cashOut.filter(x=>inP(x.date)).forEach(x=>exp[x.cat||'autre']=(exp[x.cat||'autre']||0)+x.montant);
+  // occupancy this month
+  const dimOf=m=>new Date(+m.slice(0,4),+m.slice(5,7),0).getDate();
+  const dim=dimOf(cur),dimP=pM.reduce((a,m)=>a+dimOf(m),0);
+  const occP=CF.map(c=>{let n=0;B.filter(b=>b.carId===c.id).forEach(b=>{for(let i=0;i<(b.days||0);i++)if(inP(addDays(b.start,i)))n++;});return{c,n};});
+  const occ=Math.round(100*occP.reduce((a,o)=>a+o.n,0)/(CF.length*dimP));
+  const occByCar=C.map(c=>{let n=0;B.filter(b=>b.carId===c.id).forEach(b=>{for(let i=0;i<(b.days||0);i++)if(addDays(b.start,i).startsWith(cur))n++;});return{c,n};});
+  const pending=S.bookings.filter(b=>b.status==='attente');
+  const unpaid=B.filter(b=>!b.paid&&['livree','terminee','confirmee'].includes(b.status));
+  // alerts
+  const al=[];
+  C.forEach(c=>{
+    const n=c.nom+' '+c.annee;
+    const hasDoc=t=>S.docs.some(d=>d.carId===c.id&&d.type===t);
+    if(c.assurance&&!hasDoc('assurance')){const d=daysBetween(today,c.assurance);if(d<0)al.push({l:'hi',t:`${n} : assurance expirée depuis ${-d} j`});else if(d<=30)al.push({l:d<=7?'hi':'',t:`${n} : assurance à renouveler dans ${d} j (${fdate(c.assurance)})`});}
+    if(c.visite&&!hasDoc('visite')){const d=daysBetween(today,c.visite);if(d<0)al.push({l:'hi',t:`${n} : visite technique expirée depuis ${-d} j`});else if(d<=30)al.push({l:d<=7?'hi':'',t:`${n} : visite technique dans ${d} j (${fdate(c.visite)})`});}
+    mplan(c).filter(x=>x.st==='b'||x.st==='w').forEach(x=>al.push({l:x.st==='b'?'hi':'',t:`${n} : ${x.l.toLowerCase()}, ${x.txt}`,mt:1}));
+    if(c.statut==='atelier')al.push({l:'',t:`${n} est au garage, indisponible à la location`});
+  });
+  S.docs.forEach(d=>{if(!d.fin)return;const left=daysBetween(today,d.fin);const who=d.carId==='all'?'Agence':car(d.carId).nom+' '+car(d.carId).annee;
+    if(left<0)al.push({l:'hi',t:`${who} : ${docName(d)} expiré depuis ${-left} j`,doc:d.id});else if(left<=(d.rappel||30))al.push({l:left<=7?'hi':'',t:`${who} : ${docName(d)} expire dans ${left} j (${fdate(d.fin)})`,doc:d.id});});
+  S.requests.filter(r=>r.status==='nouvelle').forEach(r=>al.unshift({l:'hi',t:`Nouvelle demande du site : ${r.client}, ${fmt(r.total)}`,inbox:1}));
+  pending.forEach(b=>al.push({l:'',t:`Réservation de ${b.client} (${car(b.carId).nom}) en attente de confirmation`,b:b.id}));
+  unpaid.forEach(b=>al.push({l:'',t:`${fmt(b.total)} à encaisser : ${b.client}`,b:b.id}));
+  // today's moves
+  B.forEach(b=>{const end=addDays(b.start,b.days);if(b.start===today)al.unshift({l:'ok',t:`Livraison aujourd'hui : ${car(b.carId).nom} chez ${b.client}`,b:b.id});if(end===today)al.unshift({l:'ok',t:`Retour aujourd'hui : ${car(b.carId).nom} (${b.client})`,b:b.id});});
+  return{CF,BP,pM,pl,inP,sumM,occP,dimP,C,B,months,rev,caMonth,caPrev,bal,inMonth,outMonth,outPrev,cashOut,flow,exp,occ,occByCar,pending,unpaid,al,total6:months.reduce((a,m)=>a+sumM(m),0)};
+}
+
+/* ---------- animation ---------- */
+const ease=t=>1-Math.pow(1-t,3);
+let animRaf=0;
+function animate(fn,ms=700){cancelAnimationFrame(animRaf);const t0=performance.now();const step=now=>{const t=Math.min(1,(now-t0)/ms);fn(ease(t));if(t<1)animRaf=requestAnimationFrame(step);};animRaf=requestAnimationFrame(step);}
+const lastNum={};
+function countUp(){document.querySelectorAll('[data-count]').forEach(el=>{const to=+el.dataset.count,key=el.dataset.key,from=lastNum[key]??0,suf=el.dataset.suf||'';if(from===to){el.firstChild.textContent=fmtN(to,suf);return;}const t0=performance.now();const step=now=>{const t=ease(Math.min(1,(now-t0)/900));el.firstChild.textContent=fmtN(Math.round(from+(to-from)*t),suf);if(t<1)requestAnimationFrame(step);};requestAnimationFrame(step);lastNum[key]=to;});}
+const fmtN=(n,suf)=>suf==='FCFA'?fmt(n):n.toLocaleString('fr-FR');
+/* ---------- canvas ---------- */
+function cv(id,h){const c=$(id),r=devicePixelRatio||1,w=c.clientWidth||600,H=h||c.clientHeight||240;c.width=w*r;c.height=H*r;const x=c.getContext('2d');x.scale(r,r);x.clearRect(0,0,w,H);x.font='12px Inter,sans-serif';return{x,w,H};}
+function spark(id,vals,color){const{x,w,H}=cv(id,36);const mx=Math.max(...vals,1),n=vals.length;x.beginPath();vals.forEach((v,i)=>{const px=i*(w-4)/(n-1)+2,py=H-4-(v/mx)*(H-10);i?x.lineTo(px,py):x.moveTo(px,py);});x.strokeStyle=color;x.lineWidth=2;x.lineJoin='round';x.stroke();x.lineTo(w-2,H);x.lineTo(2,H);x.closePath();x.fillStyle=color+'22';x.fill();}
+function smooth(x,pts){x.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++){const [x0,y0]=pts[i-1],[x1,y1]=pts[i],mx=(x0+x1)/2;x.bezierCurveTo(mx,y0,mx,y1,x1,y1);}}
+function drawHero(rev,out,t=1){
+  const c=$('cHero');if(!c)return;const{x,w,H}=cv('cHero',86);const mx=Math.max(...rev,...out,1),n=rev.length;
+  const P=v=>v.map((y,i)=>[i*w/(n-1),H-6-(y*t/mx)*(H-20)]);
+  const a=P(rev);x.beginPath();smooth(x,a);x.lineTo(w,H);x.lineTo(0,H);x.closePath();const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(255,59,78,.55)');g.addColorStop(1,'rgba(255,59,78,0)');x.fillStyle=g;x.fill();
+  x.beginPath();smooth(x,a);x.strokeStyle='#ff5a6a';x.lineWidth=2.5;x.stroke();
+  const b=P(out);x.beginPath();smooth(x,b);x.strokeStyle='rgba(255,255,255,.55)';x.lineWidth=1.5;x.setLineDash([5,5]);x.stroke();x.setLineDash([]);
+  a.forEach(([px,py],i)=>{if(i===n-1){x.beginPath();x.arc(px-4,py,4.5,0,7);x.fillStyle='#fff';x.fill();}});
+}
+function drawRev(D,t=1){
+  const{x,w,H}=cv('cRev');const L=44,R=10,T=18,Bt=28,iw=w-L-R,ih=H-T-Bt;
+  const tot=D.months.map(D.sumM);const mx=Math.max(...tot,100000);HIT.cRev=[];
+  x.strokeStyle=css('--line');x.fillStyle=css('--mute');x.textAlign='right';
+  for(let i=0;i<=4;i++){const y=T+ih-ih*i/4;x.beginPath();x.moveTo(L,y);x.lineTo(w-R,y);x.stroke();x.fillText(short(mx*i/4),L-6,y+4);}
+  const gw=iw/D.months.length,bw=Math.min(46,gw*.5);
+  D.months.forEach((m,i)=>{const x0=L+gw*i+(gw-bw)/2;let y=T+ih;const cur=D.pM.includes(m);
+    if(cur){x.fillStyle=css('--ink');x.globalAlpha=.05;x.beginPath();x.roundRect(L+gw*i+3,T-8,gw-6,ih+8,8);x.fill();x.globalAlpha=1;}
+    HIT.cRev.push({x:L+gw*i,y:0,w:gw,h:H,m,html:`<b>${MOIS_L[+m.slice(5,7)-1]} ${m.slice(0,4)}</b>`+D.CF.map(c=>`<span><span><i style="background:${c.color}"></i>${esc(c.nom.replace('Kia ',''))} ${c.annee}</span><span>${fmt(D.rev[m][c.id]||0)}</span></span>`).join('')+`<span><span>Total</span><b>${fmt(tot[i])}</b></span><em>Cliquer pour voir ce mois</em>`});
+    D.CF.forEach((c,j)=>{const v=(D.rev[m][c.id]||0)*t,h=ih*v/mx;if(h<.5)return;const g=x.createLinearGradient(0,y-h,0,y);g.addColorStop(0,c.color);g.addColorStop(1,c.color+'b0');x.fillStyle=g;x.globalAlpha=cur?1:.82;x.beginPath();const last=D.CF.slice(j+1).every(k=>!(D.rev[m][k.id]>0));x.roundRect(x0,y-h+1.5,bw,h-1.5,last?[8,8,2,2]:2);x.fill();x.globalAlpha=1;y-=h;});
+    x.fillStyle=cur?css('--ink'):css('--mute');x.font=(cur?'700 ':'')+'12px Inter,sans-serif';x.textAlign='center';x.fillText(MOIS[+m.slice(5,7)-1],L+gw*i+gw/2,H-8);x.font='12px Inter,sans-serif';
+    if(tot[i]&&t>.95){x.fillStyle=css('--ink');x.font='700 11.5px Inter,sans-serif';x.fillText(short(tot[i]),L+gw*i+gw/2,T+ih-ih*tot[i]/mx-7);x.font='12px Inter,sans-serif';}
+  });
+  $('lRev').innerHTML=D.CF.map(c=>`<span><i style="background:${c.color}"></i>${esc(c.nom+' '+c.annee)}</span>`).join('');
+  $('rev6').textContent=fmt(D.total6)+' au total';
+}
+function drawCash(D,t=1){
+  const{x,w,H}=cv('cCash');const L=44,R=10,T=18,Bt=28,iw=w-L-R,ih=H-T-Bt;
+  const mx=Math.max(...D.flow.map(f=>Math.max(f.in,f.out)),100000);
+  x.strokeStyle=css('--line');x.fillStyle=css('--mute');x.textAlign='right';
+  for(let i=0;i<=4;i++){const y=T+ih-ih*i/4;x.beginPath();x.moveTo(L,y);x.lineTo(w-R,y);x.stroke();x.fillText(short(mx*i/4),L-6,y+4);}
+  const gw=iw/D.flow.length,bw=Math.min(26,gw/3.2);HIT.cCash=[];
+  D.flow.forEach((f,i)=>{const x0=L+gw*i+gw/2-bw;
+    if(D.pM.includes(f.m)){x.fillStyle=css('--ink');x.globalAlpha=.05;x.beginPath();x.roundRect(L+gw*i+3,T-8,gw-6,ih+8,8);x.fill();x.globalAlpha=1;}
+    HIT.cCash.push({x:L+gw*i,y:0,w:gw,h:H,m:f.m,html:`<b>${MOIS_L[+f.m.slice(5,7)-1]} ${f.m.slice(0,4)}</b><span><span><i style="background:${css('--green')}"></i>Entrées</span><span>${fmt(f.in)}</span></span><span><span><i style="background:${css('--red')}"></i>Sorties</span><span>${fmt(f.out)}</span></span><span><span>Solde</span><b>${fmt(f.in-f.out)}</b></span><em>Cliquer pour voir ce mois</em>`});
+    [[f.in,css('--green')],[f.out,css('--red')]].forEach(([v,col],j)=>{const h=ih*v*t/mx;x.fillStyle=col;x.beginPath();x.roundRect(x0+j*bw,T+ih-h,bw-3,h,[4,4,0,0]);x.fill();});
+    x.fillStyle=css('--mute');x.textAlign='center';x.fillText(MOIS[+f.m.slice(5,7)-1],L+gw*i+gw/2,H-8);});
+}
+function drawExp(D,t=1){
+  const{x,w,H}=cv('cExp');const ent=Object.entries(D.exp).sort((a,b)=>b[1]-a[1]);const tot=ent.reduce((a,e)=>a+e[1],0);
+  const cols={carburant:css('--amber'),entretien:css('--blue'),assurance:'#7c3aed',lavage:'#0e9f9f',autre:css('--mute'),location:css('--green')};
+  const cx=w/2,cy=H/2,r=Math.min(w,H)/2-12;
+  if(!tot){x.fillStyle=css('--mute');x.textAlign='center';HIT.cExp=[];x.fillText('Aucune dépense sur '+D.pl,cx,cy+4);$('lExp').innerHTML='';$('expTot').textContent='';return;}
+  HIT.cExp=[];let a=-Math.PI/2;ent.forEach(([k,v])=>{const s=2*Math.PI*v*t/tot;HIT.cExp.push({arc:1,cx,cy,r0:r*.62,r1:r,a0:a,a1:a+s,html:`<b>${CAT[k]||esc(k)}</b><span><span>Montant</span><span>${fmt(v)}</span></span><span><span>Part</span><span>${Math.round(100*v/tot)} %</span></span>`});x.beginPath();x.arc(cx,cy,r,a,a+s);x.arc(cx,cy,r*.62,a+s,a,true);x.closePath();x.fillStyle=cols[k]||css('--mute');x.fill();a+=s;});
+  x.fillStyle=css('--ink');x.textAlign='center';x.font='700 18px Inter,sans-serif';x.fillText(short(tot),cx,cy+2);x.font='12px Inter,sans-serif';x.fillStyle=css('--mute');x.fillText('FCFA',cx,cy+18);
+  $('lExp').innerHTML=ent.map(([k,v])=>`<span><i style="background:${cols[k]||css('--mute')}"></i>${CAT[k]||esc(k)} ${Math.round(100*v/tot)} %</span>`).join('');
+  $('expTot').textContent=fmt(tot);
+}
+function drawPlan(D){
+  const days=[];for(let i=0;i<31;i++)days.push(addDays(today,i));
+  let h='<table><tr><th></th>'+days.map(d=>{const dt=new Date(d+'T00:00:00'),we=dt.getDay()%6===0;return`<th class="${we?'we':''}">${dt.getDate()===1||d===today?'<b>'+MOIS[dt.getMonth()]+'</b><br>':''}${dt.getDate()}</th>`;}).join('')+'</tr>';
+  D.C.forEach(c=>{h+=`<tr><td class="car">${esc(c.nom)} <span style="color:${c.color}">${c.annee}</span></td>`;
+    days.forEach((d,i)=>{h+=`<td class="day ${d===today?'today':''}">`;
+      D.B.filter(b=>b.carId===c.id&&b.start===d||(i===0&&b.carId===c.id&&b.start<d&&addDays(b.start,b.days)>d)).forEach(b=>{const s=Math.max(0,daysBetween(d,b.start)),len=Math.min(b.days-(b.start<d?daysBetween(b.start,d):0),31-i);h+=`<div class="bar ${b.status}" data-b="${b.id}" style="width:calc(${len}00% - 4px);background:${b.status==='attente'?'':c.color}" title="${esc(b.client)}">${esc(b.client)}</div>`;});
+      h+='</td>';});
+    h+='</tr>';});
+  $('plan').innerHTML=h+'</table>';
+}
+
+/* ---------- render ---------- */
+let view='dash',bfilter='all',rfilter='all';
+const ROT={list:[],i:0};
+function rotShow(now){const el=$('rot');if(!el||!ROT.list.length)return;const set=()=>{el.innerHTML=ROT.list[ROT.i%ROT.list.length];el.classList.remove('out');$('rotDots').innerHTML=ROT.list.length>1?ROT.list.map((_,j)=>`<i class="${j===ROT.i%ROT.list.length?'on':''}"></i>`).join(''):'';};if(now)return set();el.classList.add('out');setTimeout(set,360);}
+setInterval(()=>{if(view!=='dash'||ROT.list.length<2||document.hidden)return;ROT.i++;rotShow();},4500);
+let GOAL=1000000;try{GOAL=+localStorage.getItem('shine_goal')||GOAL;}catch(e){}
+let goalEdit=false;
+function renderGoal(D){const cur=today.slice(0,7),ca=D.B.filter(b=>b.start.startsWith(cur)).reduce((a,b)=>a+(b.total||0),0);
+  const now=new Date(),dim=new Date(now.getFullYear(),now.getMonth()+1,0).getDate(),left=dim-now.getDate(),pct=Math.round(100*ca/GOAL),rest=Math.max(0,GOAL-ca);
+  $('goal').innerHTML=`<div class="hd"><h3>Objectif de ${MOIS_L[now.getMonth()].toLowerCase()}</h3><div class="acts"><button data-goal="edit">${goalEdit?'Annuler':'Modifier'}</button></div></div>
+    <div class="big"><b><span data-count="${ca}" data-key="goalca" data-suf="FCFA"><span>0</span></span></b><span>sur ${fmt(GOAL)}</span></div>
+    <div class="bar ${ca>=GOAL?'done':''}"><i id="goalBar"></i><u style="left:${Math.round(100*now.getDate()/dim)}%" title="Aujourd'hui"></u></div>
+    <div class="meta"><span><b style="color:var(--ink)">${pct} %</b> atteint</span><span>le trait marque aujourd'hui, ${left} jour${left>1?'s':''} restant${left>1?'s':''}</span></div>
+    ${goalEdit?`<form id="goalForm"><input type="number" name="g" min="10000" step="10000" value="${GOAL}" aria-label="Objectif en FCFA"><button class="btn">Valider</button></form>`:`<div class="tips">
+      <div><small>Reste à faire</small><b>${rest?fmt(rest):'Objectif atteint'}</b></div>
+      <div><small>Par jour d'ici la fin du mois</small><b>${rest&&left?fmt(Math.ceil(rest/left/1000)*1000):'—'}</b></div>
+      <div><small>Équivaut à</small><b>${rest?Math.ceil(rest/40000)+' j de K3 ou '+Math.ceil(rest/25000)+' j de Morning':'—'}</b></div></div>`}`;
+  requestAnimationFrame(()=>{const b=$('goalBar');if(b)b.style.width=Math.min(100,pct)+'%';});}
+document.addEventListener('click',e=>{if(e.target.closest('[data-goal]')){goalEdit=!goalEdit;render();}});
+document.addEventListener('submit',e=>{if(e.target.id!=='goalForm')return;e.preventDefault();const v=+e.target.g.value;if(v>=10000){GOAL=v;try{localStorage.setItem('shine_goal',v);}catch(x){}}goalEdit=false;render();toast('Objectif mis à jour');});
+function renderNow(D){$('now').innerHTML=D.C.map(c=>{const live=D.B.find(b=>b.carId===c.id&&b.start<=today&&addDays(b.start,b.days)>today);
+    const nx=D.B.filter(b=>b.carId===c.id&&b.start>today).sort((a,b)=>a.start.localeCompare(b.start))[0];const n=esc(c.nom)+' '+c.annee;
+    if(live){const end=addDays(live.start,live.days);return`<div data-b="${live.id}"><i class="pd" style="background:var(--red)"></i><span><b>${n}</b><small>En location chez ${esc(live.client)} · retour le ${fdate(end)}</small></span><span class="cd"><span data-cd="${end}"></span><small>avant le retour</small></span><span class="pg"><i data-pg="${live.start}|${end}" style="background-color:${c.color}"></i></span></div>`;}
+    if(c.statut==='atelier')return`<div data-v="fleet"><i class="pd" style="background:var(--amber)"></i><span><b>${n}</b><small>Au garage, indisponible</small></span><span class="cd"><small>à remettre en service</small></span></div>`;
+    if(nx)return`<div data-b="${nx.id}"><i class="pd" style="background:var(--green)"></i><span><b>${n}</b><small>Disponible · prochaine livraison chez ${esc(nx.client)} le ${fdate(nx.start)}</small></span><span class="cd"><span data-cd="${nx.start}"></span><small>avant la livraison</small></span></div>`;
+    return`<div data-add="booking"><i class="pd" style="background:var(--green)"></i><span><b>${n}</b><small>Disponible, aucune réservation à venir</small></span><span class="cd"><small>prête à louer</small></span></div>`;}).join('');liveTick();}
+function liveTick(){const now=Date.now();document.querySelectorAll('[data-cd]').forEach(el=>{let s=Math.max(0,Math.floor((new Date(el.dataset.cd+'T00:00:00')-now)/1000));const d=Math.floor(s/86400);s-=d*86400;const p=n=>String(n).padStart(2,'0');el.textContent=(d?d+' j ':'')+p(Math.floor(s/3600))+':'+p(Math.floor(s%3600/60))+':'+p(s%60);});
+  document.querySelectorAll('[data-pg]').forEach(el=>{const [a,b]=el.dataset.pg.split('|').map(x=>+new Date(x+'T00:00:00'));el.style.width=Math.min(100,Math.max(2,100*(now-a)/(b-a))).toFixed(2)+'%';});}
+setInterval(liveTick,1000);
+let lastD=null;const seen=new WeakMap();
+const vio=new IntersectionObserver(es=>es.forEach(e=>{const id=e.target.id;if(!e.isIntersecting){seen.set(e.target,false);return;}if(seen.get(e.target)||!lastD)return;seen.set(e.target,true);const fn={cRev:drawRev,cCash:drawCash,cExp:drawExp}[id];const t0=performance.now();const st=n=>{const t=Math.min(1,(n-t0)/800);fn(lastD,ease(t));if(t<1)requestAnimationFrame(st);};requestAnimationFrame(st);}),{threshold:.35});
+
+let P={n:1,e:0,car:'all'};try{const z=JSON.parse(localStorage.getItem('shine_dash_p'));if(z&&z.car)P=z;}catch(e){}
+const HIT={};
+function setP(o){Object.assign(P,o);try{localStorage.setItem('shine_dash_p',JSON.stringify(P));}catch(e){}render();const v=$('v-dash');v.classList.remove('sw');void v.offsetWidth;v.classList.add('sw');}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-pn]');if(a)return setP({n:a.dataset.pn==='y'?'y':+a.dataset.pn,e:+a.dataset.pe});const c=e.target.closest('[data-pc]');if(c)setP({car:c.dataset.pc});});
+{const tip=document.createElement('div');tip.id='tip';document.body.appendChild(tip);
+ const hit=(cv,ev)=>{const r=cv.getBoundingClientRect(),px=ev.clientX-r.left,py=ev.clientY-r.top;return(HIT[cv.id]||[]).find(h=>{if(h.arc){const dx=px-h.cx,dy=py-h.cy,d=Math.hypot(dx,dy);if(d<h.r0||d>h.r1)return false;let a=Math.atan2(dy,dx);if(a<-Math.PI/2)a+=2*Math.PI;return a>=h.a0&&a<=h.a1;}return px>=h.x&&px<=h.x+h.w&&py>=h.y&&py<=h.y+h.h;});};
+ const show=ev=>{if(ev.target.closest&&ev.target.closest('.sv'))return;const cv=ev.target.closest&&ev.target.closest('canvas.chart');const h=cv&&hit(cv,ev);if(!h){tip.classList.remove('on');return;}tip.innerHTML=h.html;tip.classList.add('on');const w=tip.offsetWidth,hh=tip.offsetHeight;let x=ev.clientX+14,y=ev.clientY-hh-12;if(x+w>innerWidth-8)x=ev.clientX-w-14;if(x<8)x=8;if(y<8)y=ev.clientY+16;tip.style.left=x+'px';tip.style.top=y+'px';};
+ document.addEventListener('pointermove',show);document.addEventListener('pointerdown',show);
+ document.addEventListener('scroll',()=>tip.classList.remove('on'),true);
+ document.addEventListener('click',ev=>{const cv=ev.target.closest('canvas.chart');const h=cv&&hit(cv,ev);if(h&&h.m){const now=new Date(),e=(now.getFullYear()-+h.m.slice(0,4))*12+now.getMonth()-(+h.m.slice(5,7)-1);if(ev.pointerType==='touch'&&!(P.n===1&&P.e===e)&&!cv._armed){cv._armed=h.m;setTimeout(()=>cv._armed=0,2500);return;}setP({n:1,e});}});}
+function render(){
+  const D=derive();lastD=D;
+  if($('mContrat').classList.contains('on'))renderContrat();
+  if($('mFiche').classList.contains('on')){const fb=S.bookings.find(x=>x.id===fId),sg=JSON.stringify([fb,(S.tracks.find(t=>t.id===fId)||{}).status,S.settings,S.cash.filter(q=>q.bookingId===fId).length]);if(sg!==renderFiche._sg)renderFiche();}
+  if(window.DOS)DOS.render(D);
+  if(window.CAISSE)CAISSE.render();if(window.ENT)ENT.render(D);if(window.DOCX)DOCX.render(D);
+  renderMaint(D);
+  $('seed').hidden=S.bookings.length>0||S.cash.length>0;
+  // kpis
+  const delta=D.caPrev?Math.round(100*(D.caMonth-D.caPrev)/D.caPrev):null;
+  const sparkRev=D.months.map(D.sumM);
+  const PR=[[1,0,'Ce mois'],[1,1,'Mois dernier'],[3,0,'3 mois'],[6,0,'6 mois'],['y',0,'Année']];
+  $('pRange').innerHTML=PR.map(([n,e,l])=>`<button data-pn="${n}" data-pe="${e}" aria-pressed="${P.n===n&&P.e===e}">${l}</button>`).join('')+(PR.some(([n,e])=>P.n===n&&P.e===e)?'':`<button aria-pressed="true">${D.pl.charAt(0).toUpperCase()+D.pl.slice(1)}</button>`);
+  $('pCar').innerHTML=`<button data-pc="all" aria-pressed="${D.CF.length===D.C.length}">Toutes les voitures</button>`+D.C.map(c=>`<button data-pc="${c.id}" aria-pressed="${D.CF.length===1&&D.CF[0].id===c.id}"><i style="background:${c.color}"></i>${esc(c.nom.replace('Kia ',''))} ${c.annee}</button>`).join('');
+  $('pLive').textContent='Données en direct · mis à jour à '+new Date().toLocaleTimeString('fr-FR');
+  $('hExp').textContent='Dépenses, '+D.pl;
+  const one=D.CF.length===1?' · '+D.CF[0].nom.replace('Kia ','')+' '+D.CF[0].annee:'';
+  const net=D.caMonth-D.outMonth,dOut=D.outPrev?Math.round(100*(D.outMonth-D.outPrev)/D.outPrev):null;
+  const h=new Date().getHours(),liveCar=D.C.find(c=>D.B.some(b=>b.carId===c.id&&b.start<=today&&addDays(b.start,b.days)>today))||D.C[0];
+  const nbMonth=D.BP.length;
+  const todo=[D.pending.length?`${D.pending.length} réservation${D.pending.length>1?'s':''} à confirmer`:'',D.unpaid.length?`${D.unpaid.length} paiement${D.unpaid.length>1?'s':''} à encaisser`:'',D.al.filter(a=>a.l==='hi').length?`${D.al.filter(a=>a.l==='hi').length} alerte${D.al.filter(a=>a.l==='hi').length>1?'s':''} urgente${D.al.filter(a=>a.l==='hi').length>1?'s':''}`:''].filter(Boolean);
+  $('hero').style.setProperty('--ph',`url(${liveCar.photo})`);
+  $('hero').innerHTML=`<div class="hi">${h<12?'Bonjour':h<18?'Bon après-midi':'Bonsoir'} · ${MOIS_L[new Date().getMonth()]} ${new Date().getFullYear()}</div>
+    <h2 class="d">Votre activité <span style="color:#ff3b4e">${D.pl}</span>${one}</h2>
+    <p class="rot" id="rot"></p><div class="dots" id="rotDots"></div>
+    <div class="figs">
+      <div class="fig"><small>Chiffre d'affaires, ${D.pl}${delta==null?'':`<em class="${delta<0?'down':''}">${delta>=0?'▲ +':'▼ '}${delta} %</em>`}</small><b><span data-count="${D.caMonth}" data-key="ca" data-suf="FCFA"><span>0</span></span></b></div>
+      <div class="fig"><small>Dépenses, ${D.pl}${dOut==null?'':`<em class="${dOut>0?'down':''}">${dOut>0?'▲ +':'▼ '}${dOut} %</em>`}</small><b><span data-count="${D.outMonth}" data-key="out" data-suf="FCFA"><span>0</span></span></b></div>
+      <div class="fig"><small>Bénéfice net · marge ${D.caMonth?Math.round(100*net/D.caMonth):0} %</small><b style="color:${net>=0?'#5fe39a':'#ff8c98'}"><span data-count="${net}" data-key="net" data-suf="FCFA"><span>0</span></span></b></div>
+      <div class="hacts"><button data-add="expense">+ Dépense</button><button class="p" data-add="booking">+ Réservation</button></div>
+    </div><canvas id="cHero"></canvas>`;
+  {const ins=[];const up=D.B.filter(b=>b.start>today).sort((a,b)=>a.start.localeCompare(b.start))[0];
+   const ret=D.B.filter(b=>b.start<=today&&addDays(b.start,b.days)>today).sort((a,b)=>addDays(a.start,a.days).localeCompare(addDays(b.start,b.days)))[0];
+   const best=[...D.CF].map(c=>({c,v:D.BP.filter(b=>b.carId===c.id).reduce((a,b)=>a+(b.total||0),0)})).sort((a,b)=>b.v-a.v)[0];
+   const days=D.occP.reduce((a,o)=>a+o.n,0),nNew=S.requests.filter(r=>r.status==='nouvelle').length;
+   if(!S.bookings.length)ins.push('Ajoute ta première réservation ou charge un exemple pour voir le tableau de bord prendre vie.');
+   else{ins.push(todo.length?'À traiter : <b>'+todo.join('</b>, <b>')+'</b>.':'Tout est à jour, <b>rien à traiter</b> pour le moment.');
+    if(nNew)ins.push(`<b>${nNew} nouvelle${nNew>1?'s':''} demande${nNew>1?'s':''}</b> du site ${nNew>1?'attendent':'attend'} dans la boîte de réception.`);
+    if(best&&best.v)ins.push(`Meilleure voiture ${D.pl} : <b>${esc(best.c.nom)} ${best.c.annee}</b> avec <b>${fmt(best.v)}</b>${D.caMonth?', soit '+Math.round(100*best.v/D.caMonth)+' % du chiffre':''}.`);
+    if(ret)ins.push(`Prochain retour : <b>${esc(car(ret.carId).nom)}</b> de ${esc(ret.client)}, le <b>${fdate(addDays(ret.start,ret.days))}</b>`);
+    if(up)ins.push(`Prochaine livraison : <b>${esc(car(up.carId).nom)}</b> chez ${esc(up.client)}, le <b>${fdate(up.start)}</b>${daysBetween(today,up.start)===1?' (demain)':''}`);
+    ins.push(`Vos voitures ont roulé <b>${days} jour${days>1?'s':''}</b> sur ${D.CF.length*D.dimP} possibles ${D.pl}, soit <b>${D.occ} %</b> d'occupation.`);
+    if(D.caMonth&&D.outMonth)ins.push(`Les dépenses représentent <b>${Math.round(100*D.outMonth/D.caMonth)} %</b> du chiffre d'affaires ${D.pl}.`);}
+   ROT.list=ins;ROT.i=0;rotShow(true);}
+  renderGoal(D);renderNow(D);
+  const I={cash:'<svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/></svg>',todo:'<svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h9"/></svg>',basket:'<svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-7"/></svg>'};
+  $('kpis').innerHTML=[
+    {h:'Trésorerie disponible',go:'cash',ic:I.cash,c:css('--green'),v:`<span data-count="${D.bal()}" data-key="bal" data-suf="FCFA"><span>0</span></span>`,t:`Airtel Money ${fmt(D.bal('airtel'))} · Espèces ${fmt(D.bal('especes'))}`,s:'s2'},
+    {h:'Taux d\'occupation, '+D.pl,go:'fleet',ring:true,v:`<span data-count="${D.occ}" data-key="occ"><span>0</span></span><small>%</small>`,t:D.occP.map(o=>`${o.c.nom.replace('Kia ','')} ${o.c.annee} : ${o.n} j`).join(' · '),s:'s3'},
+    {h:'À traiter',go:'book',ic:I.todo,c:css('--amber'),v:`<span data-count="${D.pending.length}" data-key="pend"><span>0</span></span><small>en attente</small>`,t:`${D.unpaid.length} paiement${D.unpaid.length>1?'s':''} à encaisser, ${fmt(D.unpaid.reduce((a,b)=>a+b.total,0))}`,s:'s4'},
+    {h:'Panier moyen, '+D.pl,go:'book',ic:I.basket,c:css('--blue'),v:`<span data-count="${nbMonth?Math.round(D.caMonth/nbMonth):0}" data-key="avg" data-suf="FCFA"><span>0</span></span>`,t:`${nbMonth} réservation${nbMonth>1?'s':''} sur la période`,s:'s1'}
+  ].map(k=>k.ring?`<div class="card kpi occ" data-v="${k.go}" style="--glow:var(--blue)"><div class="ring"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="42"/><circle class="fg" cx="50" cy="50" r="42" stroke-dasharray="264" stroke-dashoffset="264" id="ringFg"/></svg><b>${k.v}</b></div><div><h3>${k.h}</h3><div class="t">${k.t}</div><canvas id="${k.s}"></canvas></div></div>`:`<div class="card kpi" data-v="${k.go}" style="--glow:${k.c}"><div class="ic" style="background:${k.c}22;color:${k.c}">${k.ic}</div><h3>${k.h}</h3><div class="v">${k.v}</div><div class="t">${k.t}</div><canvas id="${k.s}"></canvas></div>`).join('');
+  $('fstrip').innerHTML=D.occByCar.map(({c,n})=>{const live=D.B.find(b=>b.carId===c.id&&b.start<=today&&addDays(b.start,b.days)>today);const st=live?'loue':c.statut;const nx=D.B.filter(b=>b.carId===c.id&&b.start>today).sort((a,b)=>a.start.localeCompare(b.start))[0];const dim=new Date(+today.slice(0,4),+today.slice(5,7),0).getDate();
+    return`<div class="fcard" data-v="fleet" style="background-image:url(${c.photo})"><span class="tag ${st}">${ETAT[st]}${live?' · retour '+fdate(addDays(live.start,live.days)):''}</span><h4 class="d">${esc(c.nom)} <span style="color:#ff5a6a">${c.annee}</span></h4><div class="row"><span>${nx?'Prochaine : '+esc(nx.client)+', '+fdate(nx.start):'Aucune réservation à venir'}</span><b>${short(D.rev[today.slice(0,7)][c.id]||0)} FCFA</b></div><div class="gauge"><i style="width:${Math.round(100*n/dim)}%;background:${c.color}"></i></div><div class="row"><span>Occupation du mois</span><span>${n} j / ${dim}</span></div></div>`;}).join('');
+  requestAnimationFrame(()=>{const r=$('ringFg');if(r)r.style.strokeDashoffset=264-264*Math.min(100,D.occ)/100;});
+  spark('s1',sparkRev,css('--blue'));spark('s2',D.flow.map(f=>Math.max(0,f.in-f.out)),css('--green'));spark('s3',D.occP.length>1?D.occP.map(o=>o.n):[0,D.occP[0].n],css('--blue'));spark('s4',[0,D.pending.length,D.unpaid.length],css('--amber'));
+  animate(t=>{drawHero(sparkRev,D.flow.map(f=>f.out),t);});if(window.CH)CH.draw(D);drawPlan(D);countUp();
+  $('alerts').innerHTML=D.al.length?D.al.slice(0,10).map(a=>`<div ${a.b?`data-b="${a.b}" style="cursor:pointer"`:a.doc?`data-doc="${a.doc}" style="cursor:pointer"`:a.inbox?`data-v="inbox" style="cursor:pointer"`:a.mt?`data-v="maint" style="cursor:pointer"`:''}><i class="${a.l}"></i><span>${a.t}</span></div>`).join(''):'<div class="empty" style="padding:20px"><b>Rien à signaler</b>Assurances, visites et vidanges sont à jour.</div>';
+  const feed=[...S.bookings.map(b=>({d:b.created||b.start,k:'b',b})),...S.cash.map(x=>({d:x.date,k:'c',x})),...S.maint.map(m=>({d:m.date,k:'m',m}))].sort((a,b)=>b.d.localeCompare(a.d)).slice(0,8);
+  $('feed').innerHTML=feed.length?feed.map((f,i)=>{const st=`style="animation-delay:${i*60}ms"`;
+    if(f.k==='b'){const c=car(f.b.carId);return`<div ${st} data-b="${f.b.id}" style="cursor:pointer;animation-delay:${i*60}ms"><span class="av" style="background:${c.color}">${esc(f.b.client.replace(/^(M\.|Mme|Société)\s*/,'').slice(0,2).toUpperCase())}</span><span><b>${esc(f.b.client)}</b> · ${esc(c.nom)} ${c.annee}, ${f.b.days} j · <span class="tag ${f.b.status}">${STATUS[f.b.status]}</span></span><b class="amt">${fmt(f.b.total)}</b></div>`;}
+    if(f.k==='c')return`<div ${st}><span class="av" style="background:${f.x.type==='entree'?'var(--green)':'var(--red)'}">${f.x.type==='entree'?'+':'−'}</span><span><b>${CAT[f.x.cat]||esc(f.x.cat)}</b>${f.x.note?' · '+esc(f.x.note):''} <small style="color:var(--mute)">${fdate(f.x.date)}</small></span><b class="amt" style="color:${f.x.type==='entree'?'var(--green)':'var(--red)'}">${f.x.type==='entree'?'+':'−'} ${fmt(f.x.montant)}</b></div>`;
+    const c=car(f.m.carId);return`<div ${st}><span class="av" style="background:var(--amber)">🔧</span><span><b>${esc(f.m.type)}</b> · ${esc(c.nom)} ${c.annee} <small style="color:var(--mute)">${fdate(f.m.date)}</small></span><b class="amt">${f.m.cout?fmt(f.m.cout):''}</b></div>`;}).join('')
+    :'<div class="empty" style="padding:16px"><b>Aucune activité</b>Les réservations, encaissements et interventions défileront ici.</div>';
+  $('nAl').textContent=D.al.length?D.al.length+' point'+(D.al.length>1?'s':''):'';
+  const le=D.cashOut.filter(x=>D.inP(x.date)).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5);
+  $('expList').innerHTML=le.map(x=>`<div data-cedit="${x.id}"><span><b>${CAT[x.cat]||esc(x.cat)}</b>${x.note?' · '+esc(x.note):''} <small style="color:var(--mute)">${fdate(x.date)}${x.carId?' · '+esc(car(x.carId).nom+' '+car(x.carId).annee):''}</small></span><b class="amt">− ${fmt(x.montant)}</b></div>`).join('');
+  // nav badge
+  document.querySelectorAll('[data-v=book] em').forEach(e=>e.textContent=D.pending.length||'');
+  const nNew=S.requests.filter(r=>r.status==='nouvelle').length;document.querySelectorAll('#nav [data-v=inbox] em').forEach(e=>e.textContent=nNew||'');
+  // bookings
+  const counts={all:S.bookings.length};Object.keys(STATUS).forEach(s=>counts[s]=S.bookings.filter(b=>b.status===s).length);
+  $('bfilter').innerHTML=[['all','Toutes'],...Object.entries(STATUS)].map(([k,l])=>`<button aria-pressed="${bfilter===k}" data-f="${k}">${l} ${counts[k]?'('+counts[k]+')':''}</button>`).join('');
+  const list=S.bookings.filter(b=>bfilter==='all'||b.status===bfilter).sort((a,b)=>b.start.localeCompare(a.start));
+  $('bookList').innerHTML=list.length?`<table class="list"><tr><th>Client</th><th>Voiture</th><th>Dates</th><th class="hide">Livraison</th><th>Statut</th><th class="num">Total</th><th></th></tr>`+list.map(b=>{const c=car(b.carId);const fs=fsteps(b),nx=fs.find(x=>!x.ok);
+    return`<tr><td><b>${esc(b.client)}</b><br><small style="color:var(--mute)">${esc(b.tel||'')}</small></td><td><span style="color:${c.color};font-weight:600">${esc(c.nom)} ${c.annee}</span></td><td>${fdate(b.start)} → ${fdate(addDays(b.start,b.days))}<br><small style="color:var(--mute)">${b.days} jour${b.days>1?'s':''}</small></td><td class="hide">${esc(b.adresse||'—')}</td><td><span class="tag ${b.status}">${STATUS[b.status]}</span>${b.paid?' <span class="tag terminee">Payé</span>':''}${b.contrat?' <span class="tag confirmee">Contrat signé</span>':''}${b.status==='annulee'?'':`<br><span class="steps4" title="Confirmation, paiement, livraison, reprise">${fs.map(x=>`<i class="${x.ok?'ok':x===nx?'cur':''}"></i>`).join('')}</span>`}</td><td class="num"><b>${fmt(b.total)}</b></td><td><div class="acts">${b.status==='annulee'?'':nx?`<button class="p" data-fiche="${b.id}">${nx.btn}</button>`:`<button data-fiche="${b.id}">Fiche</button>`}<button data-contrat="${b.id}">Contrat</button><button data-edit="${b.id}">Modifier</button></div></td></tr>`;}).join('')+'</table>'
+    :`<div class="empty"><b>Aucune réservation ${bfilter==='all'?'':'dans ce statut'}</b>Ajoute la première avec le bouton rouge en haut.</div>`;
+  // cash
+  $('cashKpis').innerHTML=[['Solde total',fmt(D.bal()),'toutes caisses'],['Airtel Money',fmt(D.bal('airtel')),'solde du compte'],['Espèces',fmt(D.bal('especes')),'caisse physique'],['Ce mois',`<span style="color:var(--green)">+${short(D.inMonth)}</span> / <span style="color:var(--red)">−${short(D.outMonth)}</span>`,'entrées / sorties']].map(([h,v,t])=>`<div class="card kpi"><h3>${h}</h3><div class="v">${v}</div><div class="t">${t}</div></div>`).join('');
+  const cl=[...S.cash].sort((a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id));
+  $('cashList').innerHTML=cl.length?`<table class="list"><tr><th>Date</th><th>Libellé</th><th class="hide">Voiture</th><th>Mode</th><th class="num">Montant</th><th></th></tr>`+cl.map(x=>`<tr><td>${fdate(x.date)}</td><td><b>${CAT[x.cat]||esc(x.cat)}</b>${x.note?'<br><small style="color:var(--mute)">'+esc(x.note)+'</small>':''}</td><td class="hide">${x.carId?esc(car(x.carId).nom+' '+car(x.carId).annee):'—'}</td><td><span class="tag">${x.mode==='airtel'?'Airtel Money':'Espèces'}</span></td><td class="num" style="color:${x.type==='entree'?'var(--green)':'var(--red)'}"><b>${x.type==='entree'?'+':'−'} ${fmt(x.montant)}</b></td><td><div class="acts"><button data-cedit="${x.id}">Modifier</button></div></td></tr>`).join('')+'</table>'
+    :'<div class="empty"><b>Journal vide</b>Chaque location encaissée et chaque dépense apparaîtra ici.</div>';
+  // inbox
+  const RS={nouvelle:'Nouvelles',acceptee:'Acceptées',refusee:'Refusées'};
+  $('rfilter').innerHTML=[['all','Toutes'],...Object.entries(RS)].map(([k,l])=>{const n=k==='all'?S.requests.length:S.requests.filter(r=>r.status===k).length;return`<button aria-pressed="${rfilter===k}" data-rf="${k}">${l} ${n?'('+n+')':''}</button>`;}).join('');
+  const rl=S.requests.filter(r=>rfilter==='all'||r.status===rfilter).sort((a,b)=>(b.created||'').localeCompare(a.created||''));
+  const ago=t=>{const m=Math.round((Date.now()-new Date(t))/6e4);return m<1?'à l\'instant':m<60?'il y a '+m+' min':m<1440?'il y a '+Math.round(m/60)+' h':fdate(t.slice(0,10));};
+  $('reqList').innerHTML=rl.length?rl.map((r,i)=>{const c=car(r.carId);const num=String(r.tel||'').replace(/\D/g,'');const wa=num?'https://wa.me/'+(num.length<=9?'241'+num.replace(/^0/,''):num)+'?text='+encodeURIComponent(`Bonjour ${r.client}, ici SHINE LOCATION AUTO. Votre réservation ${r.ref} de la ${c.nom} ${c.annee} du ${fdate(r.start)} au ${fdate(r.end)} (${fmt(r.total)}) est bien reçue. À quelle heure souhaitez-vous la livraison ?`):'';
+    return`<div class="card req ${r.status==='nouvelle'?'new':''} ${r.status==='nouvelle'&&!r.lu?'unread':''}" data-ropen="${r.id}" tabindex="0" role="button" aria-label="Ouvrir la demande de ${esc(r.client)}" style="animation-delay:${i*60}ms"><span class="av" style="background:${c.color}">${esc((r.client||'?').slice(0,2).toUpperCase())}</span><div><h4>${esc(r.client)} <span class="tag ${r.status==='nouvelle'?'livree':r.status==='acceptee'?'terminee':'annulee'}">${r.status==='nouvelle'?'Nouvelle':r.status==='acceptee'?'Acceptée':'Refusée'}</span></h4><div class="m"><b>${esc(c.nom)} ${c.annee}</b> · ${fdate(r.start)} → ${fdate(r.end)} · ${r.days} jour${r.days>1?'s':''}</div><div class="m">${esc(r.tel||'')} · Livraison : ${esc(r.adresse||'—')} · N° ${esc(r.ref)} · reçue ${ago(r.created)}</div><span class="ropen">${r.status==='acceptee'?'Suivre la validation':r.status==='nouvelle'?'Ouvrir la demande':'Voir la demande'} ›</span></div><div class="r"><b>${fmt(r.total)}</b><div class="acts">${r.status==='nouvelle'?`<button class="p" data-racc="${r.id}">Accepter</button><button data-rref="${r.id}">Refuser</button>`:''}${wa?`<a class="wa" href="${wa}" target="_blank" rel="noopener">WhatsApp</a>`:''}${num?`<a href="tel:${esc(r.tel)}">Appeler</a>`:''}${r.status!=='nouvelle'?`<button data-rdel="${r.id}">Supprimer</button>`:''}</div></div></div>`;}).join('')
+    :`<div class="card empty"><b>Aucune demande ${rfilter==='all'?'pour le moment':'dans cette catégorie'}</b>Les réservations validées sur le site client arrivent ici en direct.<br><a class="btn" style="margin-top:14px;text-decoration:none" href="../" target="_blank">Ouvrir le site client pour faire un essai</a></div>`;
+  // docs
+  const dl=[...S.docs].sort((a,b)=>(a.fin||'9')<(b.fin||'9')?-1:1);
+  const dstate=d=>{if(!d.fin)return['ok','Permanent'];const l=daysBetween(today,d.fin);return l<0?['bad','Expiré depuis '+(-l)+' j']:l<=(d.rappel||30)?['warn','Expire dans '+l+' j']:['ok','Valide, '+l+' j'];};
+  const nb=dl.filter(d=>dstate(d)[0]==='bad').length,nw=dl.filter(d=>dstate(d)[0]==='warn').length;
+  const next=dl.find(d=>d.fin&&daysBetween(today,d.fin)>=0);
+  const yearCost=S.cash.filter(x=>x.type==='sortie'&&x.docId&&x.date.startsWith(today.slice(0,4))).reduce((a,x)=>a+x.montant,0);
+  $('docKpis').innerHTML=[['Documents suivis',dl.length,'sur '+D.C.length+' voitures et l\'agence'],['Expirés',`<span style="color:${nb?'var(--red)':'var(--green)'}">${nb}</span>`,nb?'à régulariser au plus vite':'tout est en règle'],['Expirent bientôt',`<span style="color:${nw?'var(--amber)':'var(--green)'}">${nw}</span>`,'dans le délai de rappel'],['Prochaine échéance',next?fdate(next.fin):'—',next?docName(next)+(next.carId==='all'?'':' · '+car(next.carId).nom):'aucune date']].map(([h,v,t])=>`<div class="card kpi"><h3>${h}</h3><div class="v">${v}</div><div class="t">${t}</div></div>`).join('');
+  const groups=[{id:'all',n:'Agence SHINE LOCATION AUTO'},...D.C.map(c=>({id:c.id,n:c.nom+' '+c.annee,col:c.color}))];
+  $('docList').innerHTML=dl.length?groups.map(g=>{const rows=dl.filter(d=>d.carId===g.id);if(!rows.length)return'';return`<h4 style="margin:14px 10px 6px;font-size:14px;color:${g.col||'var(--ink)'}">${esc(g.n)}</h4><table class="list"><tr><th>Document</th><th class="hide">Référence</th><th>Expire le</th><th>État</th><th class="num hide">Coût</th><th></th></tr>`+rows.map(d=>{const [k,txt]=dstate(d);return`<tr><td><b>${esc(docName(d))}</b>${d.note?'<br><small style="color:var(--mute)">'+esc(d.note)+'</small>':''}</td><td class="hide">${esc(d.numero||'—')}</td><td>${d.fin?fdate(d.fin):'—'}</td><td><span class="tag ${k==='bad'?'livree':k==='warn'?'attente':'terminee'}">${txt}</span></td><td class="num hide">${d.cout?fmt(d.cout):''}</td><td><div class="acts">${d.fin?`<button class="p" data-renew="${d.id}">Renouveler</button>`:''}<button data-dedit="${d.id}">Modifier</button></div></td></tr>`;}).join('')+'</table>';}).join('')
+    :`<div class="empty"><b>Aucun document suivi</b>Ajoute l'assurance, la visite technique, la vignette… de chaque voiture, et l'espace te préviendra avant l'expiration.<br><button class="btn" style="margin-top:14px" data-add="doc">+ Ajouter un document</button></div>`;
+  // fleet
+  $('cars').innerHTML=D.C.map(c=>{const h=S.maint.filter(m=>m.carId===c.id).sort((a,b)=>b.date.localeCompare(a.date));const cost=h.reduce((a,m)=>a+(m.cout||0),0);
+    const run=c.km&&c.vidangeKm!=null?c.km-c.vidangeKm:null;const pct=run==null?0:Math.min(100,100*run/5000);
+    const dl=s=>{if(!s)return['—',''];const d=daysBetween(today,s);return[fdate(s)+(d<0?' (expirée)':d<=30?' ('+d+' j)':''),d<=30?'warn':''];};
+    const ca=D.months.reduce((a,m)=>a+(D.rev[m][c.id]||0),0);
+    const live=D.B.find(b=>b.carId===c.id&&b.start<=today&&addDays(b.start,b.days)>today);
+    const st=live?'loue':c.statut;
+    return`<div class="card car"><div class="ph" style="background-image:url(${c.photo})"><span class="tag ${st}">${ETAT[st]}${live?' · '+esc(live.client):''}</span></div><div class="bd">
+      <h4 class="d">${esc(c.nom)} <span>${c.annee}</span></h4><div class="meta">${esc(c.plaque||'Plaque à renseigner')} · ${c.km?c.km.toLocaleString('fr-FR')+' km':'km à renseigner'} · ${fmt(c.jour)}/j${c.remise?', '+fmt(c.remise)+' dès 3 j':''}</div>
+      <dl><dt>Assurance</dt><dd class="${dl(c.assurance)[1]}">${dl(c.assurance)[0]}</dd><dt>Visite technique</dt><dd class="${dl(c.visite)[1]}">${dl(c.visite)[0]}</dd>
+      <dt>Vidange</dt><dd>${run==null?'à renseigner':run>=5000?'<span class="warn" style="color:var(--red)">dépassée</span>':`dans ${(5000-run).toLocaleString('fr-FR')} km`}<div class="gauge"><i class="${pct>=85?'warn':''}" style="width:${pct}%"></i></div></dd>
+      <dt>Documents</dt><dd>${(()=>{const ds=S.docs.filter(d=>d.carId===c.id);if(!ds.length)return'<span style="color:var(--mute);font-weight:500">aucun suivi</span>';const bad=ds.filter(d=>d.fin&&daysBetween(today,d.fin)<0).length,warn=ds.filter(d=>d.fin&&daysBetween(today,d.fin)>=0&&daysBetween(today,d.fin)<=(d.rappel||30)).length;return`${ds.length} suivi${ds.length>1?'s':''}${bad?` · <span style="color:var(--red)">${bad} expiré${bad>1?'s':''}</span>`:''}${warn?` · <span style="color:var(--amber)">${warn} bientôt</span>`:''}`;})()}</dd>
+      <dt>CA 6 mois / entretien</dt><dd>${short(ca)} / ${short(cost)} FCFA</dd></dl>
+      <div class="acts" style="justify-content:flex-start"><button class="p" data-car="${c.id}">Mettre à jour</button><button data-maint="${c.id}">+ Intervention</button><button data-adddoc="${c.id}">+ Document</button></div>
+      ${h.length?`<div class="hist">${h.slice(0,4).map(m=>`<div><span>${fdate(m.date)} · <b>${esc(m.type)}</b>${m.km?' · '+m.km.toLocaleString('fr-FR')+' km':''}</span><span>${m.cout?fmt(m.cout):''}</span></div>`).join('')}</div>`:''}
+    </div></div>`;}).join('');
+}
+
+
+
+/* ---------- fiche de validation ---------- */
+let fId=null;
+const nowIso=()=>new Date().toISOString();
+const fdt=t=>t?new Date(t).toLocaleString('fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';
+const CARB={'14':'1/4','12':'1/2','34':'3/4','plein':'Plein'};
+function fsteps(b){const v=b.val||{},s=b.status;return[
+  {k:'conf',t:'Réservation confirmée',btn:'Confirmer',ok:!!v.conf||['confirmee','livree','terminee'].includes(s),d:v.conf},
+  {k:'pay',t:'Paiement reçu',btn:'Encaisser',ok:!!b.paid,d:v.pay},
+  {k:'liv',t:'Voiture livrée au client',btn:'Livrer',ok:['livree','terminee'].includes(s),d:v.liv},
+  {k:'ret',t:'Voiture reprise',btn:'Reprendre',ok:s==='terminee',d:v.ret}];}
+function openFiche(id){fId=id;renderFiche();open('mFiche');}
+function renderFiche(){const b=S.bookings.find(x=>x.id===fId);if(!b)return;renderFiche._sg=JSON.stringify([b,(S.tracks.find(t=>t.id===fId)||{}).status,S.settings,S.cash.filter(q=>q.bookingId===fId).length]);const c=car(b.carId),st=fsteps(b),cur=st.find(x=>!x.ok),last=[...st].reverse().find(x=>x.ok);
+  const det=x=>{const d=x.d||{};const parts=[];if(x.k==='pay'){const l=S.cash.find(q=>q.bookingId===b.id);parts.push(fmt(b.total)+(l?' par '+(l.mode==='especes'?'espèces':'Airtel Money'):''));}
+    if(d.km)parts.push((+d.km).toLocaleString('fr-FR')+' km');if(d.carb)parts.push('carburant '+CARB[d.carb]);if(d.par)parts.push('par '+esc(d.par));if(d.note)parts.push(esc(d.note));if(d.chk){const n=Object.values(d.chk).filter(v=>v==='pb').length;parts.push(n?n+' point'+(n>1?'s':'')+' signalé'+(n>1?'s':''):'état vérifié, rien à signaler');}if(d.photos&&d.photos.length)parts.push(d.photos.length+' photo'+(d.photos.length>1?'s':''));
+    return `<div class="done"><b>Validé${d.at?' le '+fdt(d.at):''}</b>${parts.length?'<small>'+parts.join(' · ')+'</small>':''}</div>`;};
+  const form={conf:`<p>Tu as eu le client et tu acceptes la location aux dates demandées.</p>`,
+   pay:`<p>Le client paie avant d'être servi. Valide seulement quand l'argent est bien arrivé : <b style="color:var(--ink)">${fmt(b.total)}</b>.</p><div class="f"><label>Reçu par<select name="mode"><option value="airtel">Airtel Money</option><option value="especes">Espèces</option></select></label><label>Référence ou note<input name="note" placeholder="N° de transaction Airtel"></label></div>`,
+   liv:`<p>La voiture est chez le client, contrat signé et clés remises.</p><div class="f"><label>Kilométrage au départ<input type="number" name="km" min="0" value="${c.km||''}"></label><label>Carburant au départ<select name="carb"><option value="plein">Plein</option><option value="34">3/4</option><option value="12">1/2</option><option value="14">1/4</option></select></label><label>Livrée par<input name="par" placeholder="Nom"></label><label>Remarques<input name="note" placeholder="État, rayures déjà présentes"></label></div>${window.DOS?DOS.etatForm(b,'liv'):''}`,
+   ret:`<p>La voiture est revenue. Vérifie le carburant et l'état avant de valider.</p><div class="f"><label>Kilométrage au retour<input type="number" name="km" min="${(b.val&&b.val.liv&&b.val.liv.km)||0}" value=""></label><label>Carburant au retour<select name="carb"><option value="plein">Plein</option><option value="34">3/4</option><option value="12">1/2</option><option value="14">1/4</option></select></label><label>Reprise par<input name="par" placeholder="Nom"></label><label>Remarques<input name="note" placeholder="Dommages, propreté"></label></div>${window.DOS?DOS.etatForm(b,'ret'):''}`};
+  $('fBody').innerHTML=`<div class="kc"><dl class="recap"><dt>Client</dt><dd>${esc(b.client)}${b.tel?' · '+esc(b.tel):''}</dd><dt>Voiture</dt><dd>${esc(c.nom)} ${c.annee}</dd><dt>Période</dt><dd>${fdate(b.start)} → ${fdate(addDays(b.start,b.days))}, ${b.days} jour${b.days>1?'s':''}</dd><dt>Total</dt><dd>${fmt(b.total)}</dd><dt>Contrat</dt><dd>${b.contrat?'<span style="color:var(--green)">copie signée enregistrée</span>':'pas encore de copie signée'} · <a href="#" data-fk="contrat" style="color:var(--red)">ouvrir</a></dd><dt>Dossier</dt><dd><a href="#" data-fk="dossier" style="color:var(--red)">voir le dossier du client</a></dd></dl></div>${window.DOS?DOS.ficheMap(b):''}`
+   +(b.status==='annulee'?'<div class="empty"><b>Réservation annulée</b>Aucune validation à faire.</div>':st.map((x,i)=>`<div class="fs ${x.ok?'ok':x===cur?'cur':'wait'}"><i>${x.ok?'✓':i+1}</i><h4>${x.t}</h4>${x.ok?det(x)+(x===last?`<button type="button" class="undo" data-fk="undo">Annuler cette validation</button>`:''):x===cur?`<div class="box" data-step="${x.k}">${form[x.k]}<button type="button" class="go" data-fk="go">Valider : ${x.t.toLowerCase()}</button></div>`:'<p>En attente de l\'étape précédente.</p>'}</div>`).join(''))
+   +(!cur&&b.status!=='annulee'?'<div class="done" style="text-align:center;font-weight:700;padding:12px;border-radius:12px;background:rgba(22,163,74,.1);color:var(--green)">Location terminée, toute la chaîne est validée.</div>':'');if(window.DOS)DOS.ficheInit(b);}
+$('fBody').addEventListener('click',async e=>{const t=e.target.closest('[data-fk]');if(!t)return;e.preventDefault();const b=S.bookings.find(x=>x.id===fId);if(!b)return;const c=car(b.carId),a=t.dataset.fk;
+  if(a==='contrat'){close();return openContrat(b.id);}
+  if(a==='dossier'){close();return DOS.open(DOS.ckey(b));}
+  if(DOS.ficheAct(a,b,t))return;
+  if(t._busy)return;t._busy=true;const val={...(b.val||{})},st=fsteps(b);
+  try{
+  if(a==='go'){const box=t.closest('[data-step]'),k=box.dataset.step,g=n=>{const el=box.querySelector(`[name=${n}]`);return el?el.value.trim():'';};
+    const d={at:nowIso()};['km','carb','par','note'].forEach(n=>{if(g(n))d[n]=g(n);});if((k==='liv'||k==='ret')&&window.DOS)Object.assign(d,DOS.etatRead(box,b,k));
+    if(k==='ret'&&d.km&&val.liv&&val.liv.km&&+d.km<+val.liv.km){t._busy=false;return toast('Le kilométrage au retour est inférieur à celui du départ');}
+    val[k]=d;const nb={...b,val};
+    if(k==='conf')nb.status='confirmee';
+    if(k==='pay'){nb.paid=true;if(nb.status==='attente')nb.status='confirmee';}
+    if(k==='liv')nb.status='livree';
+    if(k==='ret')nb.status='terminee';
+    await write('bookings',b.id,nb);
+    if(k==='pay')await write('cash','bk-'+b.id,{type:'entree',date:today,cat:'location',montant:b.total,mode:g('mode')||'airtel',carId:c.id,note:'Location '+b.client+' · '+b.days+' j'+(d.note?' · '+d.note:''),bookingId:b.id});
+    if(k==='liv'||k==='ret'){const u={...c,statut:k==='liv'?'loue':'dispo'};if(d.km)u.km=Math.max(c.km||0,+d.km);await write('fleet',c.id,u);}
+    toast(st.find(x=>x.k===k).t);}
+  if(a==='undo'){const last=[...st].reverse().find(x=>x.ok),k=last.k;delete val[k];const nb={...b,val};
+    if(k==='ret'){nb.status='livree';await write('fleet',c.id,{...c,statut:'loue'});}
+    if(k==='liv'){nb.status='confirmee';await write('fleet',c.id,{...c,statut:'dispo'});}
+    if(k==='pay'){nb.paid=false;for(const x of S.cash.filter(x=>x.bookingId===b.id))await remove('cash',x.id);}
+    if(k==='conf')nb.status='attente';
+    await write('bookings',b.id,nb);toast('Validation annulée');}
+  }finally{t._busy=false;}});
+
+/* ---------- entretien ---------- */
+const PLAN=[{k:'Vidange',l:'Vidange et filtre à huile',km:5000,mois:6},{k:'Filtre à air',l:'Filtre à air',km:15000,mois:12},{k:'Freins',l:'Plaquettes de frein',km:30000,mois:24},{k:'Pneus',l:'Pneus',km:40000,mois:48},{k:'Parallélisme',l:'Parallélisme et équilibrage',km:10000,mois:12},{k:'Bougies',l:'Bougies',km:30000,mois:0},{k:'Batterie',l:'Batterie',km:0,mois:36},{k:'Liquide de frein',l:'Liquide de frein',km:0,mois:24},{k:'Climatisation',l:'Climatisation (recharge, filtre)',km:0,mois:12},{k:'Essuie-glaces',l:'Essuie-glaces',km:0,mois:12},{k:'Courroie',l:'Courroie de distribution',km:60000,mois:60}];
+let mtCar='all';
+const planOf=k=>{const d=PLAN.find(x=>x.k===k),o=S.plan.find(x=>x.id===k);return o?{...d,km:+o.km||0,mois:+o.mois||0}:d;};
+function mplan(c){return PLAN.map(d=>{const it=planOf(d.k);const h=S.maint.filter(m=>m.carId===c.id&&m.type===d.k).sort((a,b)=>b.date.localeCompare(a.date))[0];
+  let lastKm=h&&h.km?h.km:(d.k==='Vidange'&&c.vidangeKm?c.vidangeKm:null),lastDate=h?h.date:null;
+  const r={...it,last:h,lastKm,lastDate,pct:0,st:'u',txt:'jamais enregistré',leftKm:null,leftD:null};
+  if(lastKm==null&&!lastDate)return r;const ps=[],tx=[];
+  if(it.km&&lastKm!=null&&c.km){r.leftKm=lastKm+it.km-c.km;ps.push((c.km-lastKm)/it.km);tx.push(r.leftKm<0?`dépassé de ${(-r.leftKm).toLocaleString('fr-FR')} km`:`dans ${r.leftKm.toLocaleString('fr-FR')} km`);}
+  if(it.mois&&lastDate){const due=new Date(lastDate+'T00:00:00');due.setMonth(due.getMonth()+it.mois);r.dueDate=iso(due);r.leftD=daysBetween(today,r.dueDate);const tot=daysBetween(lastDate,r.dueDate)||1;ps.push((tot-r.leftD)/tot);tx.push(r.leftD<0?`en retard de ${-r.leftD} j`:`avant le ${fdate(r.dueDate)}`);}
+  if(!ps.length){r.txt='suivi incomplet, ajoute le kilométrage';return r;}
+  r.pct=Math.max(...ps);r.st=r.pct>=1?'b':r.pct>=.85?'w':'o';
+  const bad=tx.filter(t=>/dépassé|retard/.test(t));r.txt=bad.length?bad.join(', '):tx.join(' ou ');return r;});}
+function renderMaint(D){
+  const all=D.C.flatMap(c=>mplan(c).map(x=>({...x,c}))),late=all.filter(x=>x.st==='b'),soon=all.filter(x=>x.st==='w');
+  const y=today.slice(0,4),m=today.slice(0,7),cy=S.maint.filter(x=>x.date.startsWith(y)).reduce((a,x)=>a+(x.cout||0),0),cm=S.maint.filter(x=>x.date.startsWith(m)).reduce((a,x)=>a+(x.cout||0),0);
+  $('mtKpis').innerHTML=[['En retard',`<span style="color:${late.length?'var(--red)':'var(--green)'}">${late.length}</span>`,late.length?late.slice(0,2).map(x=>x.k+' '+x.c.nom.replace('Kia ','')).join(', '):'rien en retard'],['À prévoir bientôt',`<span style="color:${soon.length?'var(--amber)':'var(--green)'}">${soon.length}</span>`,soon.length?soon.slice(0,2).map(x=>x.k+' '+x.c.nom.replace('Kia ','')).join(', '):'rien dans l\'immédiat'],['Coût ce mois',short(cm)+' <small>FCFA</small>',S.maint.filter(x=>x.date.startsWith(m)).length+' intervention(s)'],['Coût cette année',short(cy)+' <small>FCFA</small>',S.maint.filter(x=>x.date.startsWith(y)).length+' intervention(s)']].map(([h,v,t])=>`<div class="card kpi"><h3>${h}</h3><div class="v">${v}</div><div class="t">${t}</div></div>`).join('');
+  $('mtCar').innerHTML=`<button data-mtc="all" aria-pressed="${mtCar==='all'}">Toutes</button>`+D.C.map(c=>`<button data-mtc="${c.id}" aria-pressed="${mtCar===c.id}"><i style="background:${c.color}"></i>${esc(c.nom.replace('Kia ',''))} ${c.annee}</button>`).join('');
+  const CS=D.C.filter(c=>mtCar==='all'||c.id===mtCar);
+  $('mtCards').style.gridTemplateColumns=CS.length===1?'1fr':'';
+  $('mtCards').innerHTML=CS.map(c=>{const pl=mplan(c),tr=pl.filter(x=>x.st!=='u'),okn=tr.filter(x=>x.st==='o').length,score=tr.length?Math.round(100*okn/tr.length):null;
+    const ord={b:0,w:1,o:2,u:3},rows=[...pl].sort((a,b)=>ord[a.st]-ord[b.st]||b.pct-a.pct);
+    const col=score==null?'var(--mute)':score>=80?'var(--green)':score>=50?'var(--amber)':'var(--red)';
+    return`<div class="card mtcar"><div class="top"><div class="ring"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="42"/><circle class="fg" cx="50" cy="50" r="42" stroke-dasharray="264" stroke-dashoffset="${score==null?264:264-264*score/100}" style="stroke:${col}"/></svg><b>${score==null?'?':score+'<small>%</small>'}</b></div>
+      <div style="flex:1;min-width:0"><h3>${esc(c.nom)} <span style="color:${c.color}">${c.annee}</span></h3><small>${c.km?c.km.toLocaleString('fr-FR')+' km au compteur':'Kilométrage à renseigner'} · ${score==null?'aucun entretien enregistré':okn+' point'+(okn>1?'s':'')+' à jour sur '+tr.length}</small></div>
+      <div class="acts"><button data-car="${c.id}">Km</button></div></div>
+      ${(()=>{const row=x=>`<div class="mti"><span><b>${x.l}</b> <span class="st ${x.st}">${x.st==='b'?'· à faire':x.st==='w'?'· bientôt':''}</span></span><button data-mdo="${c.id}|${x.k}">Fait</button><small>${x.st==='u'?x.txt:`${x.txt} · dernier : ${x.lastDate?fdate(x.lastDate):'date inconnue'}${x.lastKm?' à '+x.lastKm.toLocaleString('fr-FR')+' km':''}`}</small><div class="gauge"><i class="${x.st}" style="width:${x.st==='u'?100:Math.min(100,Math.round(x.pct*100))}%"></i></div></div>`;const tr2=rows.filter(x=>x.st!=='u'),un=rows.filter(x=>x.st==='u');return tr2.map(row).join('')+(un.length?`<details class="mtd"${tr2.length?'':' open'}><summary>${un.length} point${un.length>1?'s':''} pas encore suivi${un.length>1?'s':''}</summary>${un.map(row).join('')}</details>`:'');})()}</div>`;}).join('');
+  const J=S.maint.filter(x=>mtCar==='all'||x.carId===mtCar).sort((a,b)=>b.date.localeCompare(a.date));
+  $('mtN').textContent=J.length+' intervention'+(J.length>1?'s':'');
+  $('mtList').innerHTML=J.length?`<table class="list"><tr><th>Date</th><th>Intervention</th><th>Voiture</th><th class="hide">Km</th><th class="num">Coût</th><th></th></tr>`+J.slice(0,40).map(x=>{const c=car(x.carId);return`<tr><td>${fdate(x.date)}</td><td><b>${esc(x.type)}</b>${x.garage||x.note?`<br><small style="color:var(--mute)">${esc([x.garage,x.note].filter(Boolean).join(' · '))}</small>`:''}</td><td><span style="color:${c.color};font-weight:600">${esc(c.nom.replace('Kia ',''))} ${c.annee}</span></td><td class="hide">${x.km?x.km.toLocaleString('fr-FR'):'—'}</td><td class="num"><b>${x.cout?fmt(x.cout):'—'}</b></td><td><div class="acts"><button data-mdel="${x.id}">Supprimer</button></div></td></tr>`;}).join('')+'</table>':'<div class="empty"><b>Aucune intervention</b>Note chaque passage au garage avec le bouton rouge, le suivi se met à jour tout seul.</div>';
+  const from=iso(new Date(new Date().setFullYear(new Date().getFullYear()-1))),M12=S.maint.filter(x=>x.date>=from),tot=M12.reduce((a,x)=>a+(x.cout||0),0);
+  $('mtTot').textContent=fmt(tot);
+  const byC=D.C.map(c=>({c,v:M12.filter(x=>x.carId===c.id).reduce((a,x)=>a+(x.cout||0),0)})),mx=Math.max(...byC.map(x=>x.v),1);
+  $('mtCost').innerHTML=byC.map(({c,v})=>`<div class="hb"><span>${esc(c.nom.replace('Kia ',''))} ${c.annee}</span><div class="gauge"><i style="width:${Math.round(100*v/mx)}%;background:${c.color}"></i></div><b>${short(v)}</b></div>`).join('');
+  const bt={};M12.filter(x=>mtCar==='all'||x.carId===mtCar).forEach(x=>bt[x.type]=(bt[x.type]||0)+(x.cout||0));const et=Object.entries(bt).sort((a,b)=>b[1]-a[1]).slice(0,6),mt2=Math.max(...et.map(e=>e[1]),1);
+  $('mtType').innerHTML=et.length?et.map(([k,v])=>`<div class="hb"><span>${esc(k)}</span><div class="gauge"><i style="width:${Math.round(100*v/mt2)}%;background:var(--blue)"></i></div><b>${short(v)}</b></div>`).join(''):'<div class="empty" style="padding:14px">Pas encore de dépense d\'entretien.</div>';
+  document.querySelectorAll('[data-v=maint] em').forEach(e=>e.textContent=late.length||'');}
+const pf=$('planForm');
+function openPlan(){$('planBody').innerHTML='<div class="prow h"><span>Intervention</span><span>Tous les (km)</span><span>Ou (mois)</span></div>'+PLAN.map(d=>{const it=planOf(d.k);return`<div class="prow"><span>${d.l}</span><input type="number" min="0" step="500" data-pk="${d.k}" data-pf="km" value="${it.km||''}"><input type="number" min="0" data-pk="${d.k}" data-pf="mois" value="${it.mois||''}"></div>`;}).join('');open('mPlan');}
+pf.onsubmit=async e=>{e.preventDefault();if(pf._b)return;pf._b=true;try{for(const d of PLAN){const km=+pf.querySelector(`[data-pk="${d.k}"][data-pf=km]`).value||0,mois=+pf.querySelector(`[data-pk="${d.k}"][data-pf=mois]`).value||0,cur=planOf(d.k);if(km!==cur.km||mois!==cur.mois)await write('plan',d.k,{km,mois});}close();toast('Intervalles enregistrés');}finally{pf._b=false;}};
+/* ---------- contrat ---------- */
+let kId=null,ASSETS,DLS;
+const capUse=async n=>{try{return await Promise.race([window.claude?.use?.(n)??null,new Promise(r=>setTimeout(()=>r(null),8000))]);}catch(e){return null;}};
+const loadScript=src=>new Promise((res,rej)=>{if(window.PDFLib)return res();const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('script'));document.head.appendChild(s);});
+const longDate=d=>new Date(d+'T00:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
+const waNum=t=>{const n=String(t||'').replace(/\D/g,'');return n?(n.length<=9?'241'+n.replace(/^0/,''):n):'';};
+const kRef=b=>b.ref||'SLA-'+b.id.slice(-5).toUpperCase();
+async function saveFile(name,bytes){
+  if(DLS===undefined)DLS=await capUse('downloads');
+  if(DLS){try{await DLS.save({filename:name,data:new Blob([bytes],{type:'application/pdf'})});return true;}catch(e){if(e&&e.code==='declined')return false;}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));a.download=name;document.body.appendChild(a);a.click();a.remove();return true;}
+async function contratPdf(b){
+  await loadScript('pdf-lib.min.js');
+  const buf=await (await fetch('contrat-shine.pdf')).arrayBuffer();
+  if(!b)return new Uint8Array(buf);
+  const doc=await PDFLib.PDFDocument.load(buf),f=doc.getForm(),c=car(b.carId);
+  const set=(n,v)=>{try{f.getTextField(n).setText(String(v??'').replace(/[\u202f\u00a0\u2009]/g,' ').replace(/[^\x20-\x7e\u00a1-\u00ff\u2018\u2019\u201c\u201d\u2013\u2014\u0152\u0153\u20ac]/g,''));}catch(e){}};
+  set('contrat_no',kRef(b));set('fait_le',longDate(today));set('nom',b.client);set('tel',b.tel);set('email',b.email);set('adresse',b.adresse);
+  set('vehicule',c.nom);set('annee',c.annee);if(c.immat)set('immat',c.immat);if(c.km)set('km_depart',c.km.toLocaleString('fr-FR')+' km');
+  set('du',longDate(b.start));set('au',longDate(addDays(b.start,b.days)));set('jours',b.days);set('lieu_livraison',b.adresse);
+  set('prix_jour',Math.round(b.total/b.days).toLocaleString('fr-FR').replace(/\s/g,' '));set('total',b.total.toLocaleString('fr-FR').replace(/\s/g,' '));
+  const l=S.cash.find(x=>x.bookingId===b.id);if(l){try{f.getCheckBox(l.mode==='especes'?'pay_especes':'pay_airtel').check();}catch(e){}}
+  return await doc.save();}
+function openContrat(id){kId=id;renderContrat();open('mContrat');}
+function renderContrat(){const b=S.bookings.find(x=>x.id===kId);if(!b)return;const c=car(b.carId),k=b.contrat,num=waNum(b.tel);
+  const msg=`Bonjour ${b.client}, ici SHINE LOCATION AUTO. Voici le contrat de location n° ${kRef(b)} pour la ${c.nom} ${c.annee}, du ${longDate(b.start)} au ${longDate(addDays(b.start,b.days))} (${fmt(b.total)}). Merci de le remplir, de le signer et de nous le renvoyer. Vous pouvez le remplir directement sur votre téléphone ou l'imprimer.`;
+  $('kBody').innerHTML=`<div class="kc"><dl class="recap"><dt>Contrat n°</dt><dd>${esc(kRef(b))}</dd><dt>Client</dt><dd>${esc(b.client)}${b.tel?' · '+esc(b.tel):''}${b.email?' · '+esc(b.email):''}</dd><dt>Voiture</dt><dd>${esc(c.nom)} ${c.annee}</dd><dt>Période</dt><dd>${fdate(b.start)} → ${fdate(addDays(b.start,b.days))}, ${b.days} jour${b.days>1?'s':''}</dd><dt>Total</dt><dd>${fmt(b.total)}</dd></dl></div>
+  <div class="kc"><h4><i>1</i>Préparer le contrat</h4><p>Le PDF est déjà rempli avec les informations de cette réservation. Le client complète le reste à l'écran ou au stylo.</p>
+    <div class="acts"><button type="button" class="p" data-k="fill">Télécharger le contrat pré-rempli</button><button type="button" data-k="blank">Contrat vierge</button></div></div>
+  <div class="kc"><h4><i>2</i>L'envoyer au client</h4><p>Le message s'ouvre déjà écrit. Joins-y le PDF que tu viens de télécharger. Pour le remettre en main propre, imprime simplement le PDF.</p>
+    <div class="acts">${num?`<a class="w" target="_blank" rel="noopener" href="https://wa.me/${num}?text=${encodeURIComponent(msg)}">WhatsApp</a>`:'<span style="font-size:13px;color:var(--mute);align-self:center">Ajoute le téléphone du client pour WhatsApp</span>'}
+    ${b.email?`<a target="_blank" rel="noopener" href="mailto:${encodeURIComponent(b.email)}?subject=${encodeURIComponent('Contrat de location '+kRef(b)+' - SHINE LOCATION AUTO')}&body=${encodeURIComponent(msg)}">E-mail</a>`:`<button type="button" data-k="mail">Ajouter son e-mail</button>`}</div></div>
+  <div class="kc"><h4><i>3</i>Enregistrer la copie signée</h4>
+    ${k?`<div class="copy">${/^image\//.test(k.type)?`<img src="/_blob/${esc(k.id)}" alt="">`:'<span class="pdf">PDF</span>'}<div><b>${esc(k.name||'Contrat signé')}</b><br><small style="color:var(--mute)">Enregistré le ${fdate(k.date)}</small></div></div>
+      <div class="acts"><a class="p" target="_blank" rel="noopener" href="/_blob/${esc(k.id)}">Ouvrir</a><label>Remplacer<input type="file" id="kFile" accept="image/*,application/pdf" hidden></label><button type="button" data-k="del" style="color:var(--red)">Supprimer</button></div>`
+     :`<p>Quand le client te renvoie le contrat rempli, ou une fois le papier signé, ajoute ici le PDF ou une photo. La copie reste attachée à cette réservation.</p>
+      <div class="acts"><label class="p">Ajouter le contrat signé<input type="file" id="kFile" accept="image/*,application/pdf" hidden></label></div>`}</div>`;}
+$('kBody').addEventListener('click',async e=>{const t=e.target.closest('[data-k]');if(!t)return;const b=S.bookings.find(x=>x.id===kId);if(!b)return;const a=t.dataset.k;
+  if(a==='fill'||a==='blank'){if(t.disabled)return;t.disabled=true;const old=t.textContent;t.textContent='Préparation…';
+    try{const bytes=await contratPdf(a==='fill'?b:null);const ok=await saveFile(a==='fill'?`Contrat ${kRef(b)} ${b.client}.pdf`.replace(/[^\w .\-éèêàçôîûÉ]/g,''):'Contrat de location SHINE vierge.pdf',bytes);if(ok)toast('Contrat téléchargé');}
+    catch(err){toast('Impossible de préparer le contrat, réessaie');}
+    t.disabled=false;t.textContent=old;}
+  if(a==='mail'){close();openBooking(b);setTimeout(()=>bf.email.focus(),120);}
+  if(a==='del'){const k=b.contrat;const nb={...b};delete nb.contrat;await write('bookings',b.id,nb);if(ASSETS===undefined)ASSETS=await capUse('assets');try{if(ASSETS&&k)await ASSETS.delete(k.id);}catch(x){}toast('Copie supprimée');if(!DB)renderContrat();}});
+$('kBody').addEventListener('change',async e=>{if(e.target.id!=='kFile')return;const file=e.target.files[0];if(!file)return;const b=S.bookings.find(x=>x.id===kId);
+  if(file.size>20*1024*1024)return toast('Fichier trop lourd, 20 Mo maximum');
+  const type=file.type||(/\.pdf$/i.test(file.name)?'application/pdf':'image/jpeg');
+  if(ASSETS===undefined)ASSETS=await capUse('assets');
+  if(!ASSETS)return toast('Enregistrement des fichiers indisponible dans ce mode');
+  toast('Envoi du fichier…');
+  try{const r=await ASSETS.upload(file,{type});const old=b.contrat;await write('bookings',b.id,{...b,contrat:{id:r.id,name:file.name,type,date:today}});try{if(old)await ASSETS.delete(old.id);}catch(x){}toast('Contrat signé enregistré');if(!DB)renderContrat();}
+  catch(err){toast(err&&err.code==='unsupported_type'?'Format refusé : utilise un PDF ou une photo':'Envoi impossible, réessaie');}});
+/* ---------- navigation ---------- */
+const VIEWS=[['dash','Tableau de bord','<svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="11" width="8" height="10" rx="2"/><rect x="3" y="14" width="8" height="7" rx="2"/></svg>'],
+ ['inbox','Boîte de réception','<svg viewBox="0 0 24 24"><path d="M3 13l3-8h12l3 8v5a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><path d="M3 13h5l1.5 3h5L16 13h5"/></svg>'],
+ ['book','Réservations','<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>'],
+ ['clients','Clients','<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0113 0"/><path d="M16 4.6a3.5 3.5 0 010 6.8M18 14.5a6.5 6.5 0 013.5 5.5"/></svg>'],
+ ['cash','Caisse & trésorerie','<svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 12h.01M18 12h.01"/></svg>'],
+ ['fleet','Flotte','<svg viewBox="0 0 24 24"><path d="M5 16l1.5-5.5A2 2 0 018.4 9h7.2a2 2 0 011.9 1.5L19 16M5 16h14v3H5z"/><circle cx="8" cy="19" r="1.5"/><circle cx="16" cy="19" r="1.5"/></svg>'],
+ ['maint','Entretien','<svg viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 00-5.2 5.2L3 18l3 3 6.3-6.3a4 4 0 005.2-5.2l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>'],
+ ['docs','Documents & échéances','<svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>']];
+$('nav').innerHTML=VIEWS.map(([k,l,s])=>`<button data-v="${k}">${s}<span>${l}</span><em></em></button>`).join('');
+$('mobnav').innerHTML=VIEWS.map(([k,l,s])=>`<button data-v="${k}">${s}<span>${({inbox:'Demandes',book:'Résas',dash:'Accueil',docs:'Papiers'})[k]||l.split(' ')[0]}</span></button>`).join('');
+function go(v){view=v;document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('[data-v]').forEach(b=>b.toggleAttribute('aria-current',b.dataset.v===v)&&b.setAttribute('aria-current','page'));$('title').textContent=VIEWS.find(x=>x[0]===v)[1];render();window.scrollTo({top:0});}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)go(b.dataset.v);});
+function tick(){const n=new Date();$('today').innerHTML=esc(n.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}))+'<span class="clock">'+n.toLocaleTimeString('fr-FR')+'</span>';}
+tick();setInterval(tick,1000);
+
+/* ---------- modals ---------- */
+const open=id=>$(id).classList.add('on'),close=()=>document.querySelectorAll('.modal').forEach(m=>m.classList.remove('on'));
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=close);
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)close();}));
+const fillCars=sel=>{const pr=c=>sel.id==='bCar'?` · ${fmt(c.jour)}/jour${c.remise?', '+fmt(c.remise)+' dès 3 jours':''}`:'';sel.innerHTML=(sel.id==='cCar'?'<option value="">Aucune</option>':'')+cars().map(c=>`<option value="${c.id}">${esc(c.nom)} ${c.annee}${pr(c)}</option>`).join('');};
+const bf=$('bookingForm');
+function bookingTotal(){const c=car(bf.carId.value),d=+bf.days.value||0;$('bTotal').textContent=fmt(price(c,d));}
+bf.addEventListener('input',bookingTotal);
+bf.paid.addEventListener('change',()=>{$('bModeW').style.opacity=bf.paid.value==='1'?1:.4;});
+function openBooking(b){fillCars($('bCar'));bf.reset();bf.dataset.id=b?b.id:'';$('bTitle').textContent=b?'Modifier la réservation':'Nouvelle réservation';$('bDel').hidden=!b;
+  if(b){for(const k of ['client','tel','email','carId','start','days','adresse','status'])bf[k].value=b[k]??'';bf.paid.value=b.paid?'1':'0';const l=S.cash.find(x=>x.bookingId===b.id);if(l)bf.mode.value=l.mode;}else{bf.start.value=today;}
+  $('bModeW').style.opacity=bf.paid.value==='1'?1:.4;
+  bookingTotal();open('mBooking');setTimeout(()=>bf.client.focus(),50);}
+bf.onsubmit=async e=>{e.preventDefault();if(bf._busy)return;bf._busy=true;try{const c=car(bf.carId.value),days=+bf.days.value;const id=bf.dataset.id||uid();
+  const paid=bf.paid.value==='1',total=price(c,days),client=bf.client.value.trim();
+  const prevB=S.bookings.find(b=>b.id===id)||{};
+  await write('bookings',id,{...prevB,client,email:bf.email.value.trim(),tel:bf.tel.value.trim(),carId:c.id,start:bf.start.value,days,adresse:bf.adresse.value.trim(),status:bf.status.value,paid,total,created:S.bookings.find(b=>b.id===id)?.created||today});
+  const linked=S.cash.filter(x=>x.bookingId===id);
+  const keep=linked.find(x=>x.id==='bk-'+id)||linked[0];
+  if(paid)await write('cash',keep?keep.id:'bk-'+id,{type:'entree',date:keep?keep.date:today,cat:'location',montant:total,mode:bf.mode.value,carId:c.id,note:'Location '+client+' · '+days+' j',bookingId:id});
+  for(const x of linked)if(!paid||x!==keep)await remove('cash',x.id);
+  close();toast(paid?'Réservation enregistrée, caisse mise à jour':bf.dataset.id?'Réservation mise à jour':'Réservation enregistrée');}finally{bf._busy=false;}};
+$('bDel').onclick=async()=>{if(!bf.dataset.id)return;for(const x of S.cash.filter(x=>x.bookingId===bf.dataset.id))await remove('cash',x.id);await remove('bookings',bf.dataset.id);close();toast('Réservation supprimée');};
+const cf=$('cashForm');
+function openCash(x,preset){fillCars($('cCar'));cf.reset();cf.dataset.id=x?x.id:'';$('cDel').hidden=!x;cf.date.value=today;
+  if(x)for(const k of ['type','montant','date','mode','cat','carId','note'])cf[k].value=x[k]??'';if(preset)Object.entries(preset).forEach(([k,v])=>cf[k].value=v);open('mCash');}
+cf.onsubmit=async e=>{e.preventDefault();if(cf._t&&Date.now()-cf._t<1500)return;cf._t=Date.now();const id=cf.dataset.id||uid();
+  await write('cash',id,{type:cf.type.value,montant:+cf.montant.value,date:cf.date.value,mode:cf.mode.value,cat:cf.cat.value,carId:cf.carId.value,note:cf.note.value.trim(),bookingId:cf.dataset.booking||S.cash.find(c=>c.id===id)?.bookingId||''});
+  if(cf.dataset.booking){const b=S.bookings.find(b=>b.id===cf.dataset.booking);if(b)await write('bookings',b.id,{...b,paid:true});cf.dataset.booking='';}
+  close();toast('Mouvement enregistré');};
+$('cDel').onclick=async()=>{await remove('cash',cf.dataset.id);close();toast('Mouvement supprimé');};
+const mf=$('maintForm');
+function openMaint(carId){fillCars($('mCar'));$('mType').innerHTML=[...PLAN.map(x=>x.k),'Visite technique','Assurance','Carrosserie','Réparation','Lavage','Autre'].map(t=>`<option>${t}</option>`).join('');mf.reset();mf.carId.value=carId;mf.date.value=today;const c=car(carId);if(c.km)mf.km.value=c.km;open('mMaint');}
+mf.onsubmit=async e=>{e.preventDefault();if(mf._t&&Date.now()-mf._t<1500)return;mf._t=Date.now();const id=uid(),c=car(mf.carId.value),km=+mf.km.value||0,cout=+mf.cout.value||0;
+  await write('maint',id,{carId:c.id,date:mf.date.value,type:mf.type.value,cout,km,garage:mf.garage.value.trim(),note:mf.note.value.trim()});
+  const upd={...c};if(km)upd.km=Math.max(c.km||0,km);if(mf.type.value==='Vidange'&&km)upd.vidangeKm=km;if(mf.type.value==='Assurance'&&!c.assurance)upd.assurance=addDays(mf.date.value,365);if(mf.type.value==='Visite technique')upd.visite=addDays(mf.date.value,365);
+  await write('fleet',c.id,upd);
+  if(mf.caisse.value==='1'&&cout>0)await write('cash',uid(),{type:'sortie',montant:cout,date:mf.date.value,mode:'especes',cat:['Assurance'].includes(mf.type.value)?'assurance':mf.type.value==='Lavage'?'lavage':'entretien',carId:c.id,note:mf.type.value+(mf.note.value?' · '+mf.note.value.trim():''),bookingId:''});
+  close();toast('Intervention enregistrée');};
+const df=$('docForm');
+$('dType').innerHTML=DOCTYPES.map(t=>`<option value="${t.k}">${t.l}</option>`).join('');
+function docHint(){const t=dtype(df.type.value);$('dCustomW').hidden=t.k!=='autre';df.rappel.disabled=false;
+  if(t.mois&&df.debut.value&&!df.dataset.id)df.fin.value=addMonths(df.debut.value,t.mois);
+  if(!t.mois){df.fin.value='';}
+  $('dTitle').innerHTML=(df.dataset.id?'Modifier : ':'')+esc(t.l)+(t.h?`<small style="display:block;font:500 13px Inter;color:var(--mute);text-transform:none;font-style:normal;letter-spacing:0;margin-top:4px">${esc(t.h)}</small>`:'');}
+df.type.addEventListener('change',docHint);df.debut.addEventListener('change',()=>{if(!df.dataset.id)docHint();});
+function openDoc(d,preset){df.dataset.renewOf='';$('dCar').innerHTML='<option value="all">L\'agence (tous véhicules)</option>'+cars().map(c=>`<option value="${c.id}">${esc(c.nom)} ${c.annee}</option>`).join('');
+  df.reset();df.dataset.id=d?d.id:'';$('dDel').hidden=!d;df.debut.value=today;df.rappel.value='30';
+  if(d)for(const k of ['type','carId','custom','numero','cout','debut','fin','rappel','note'])df[k].value=d[k]??'';
+  if(preset)Object.entries(preset).forEach(([k,v])=>df[k].value=v);
+  docHint();open('mDoc');}
+df.onsubmit=async e=>{e.preventDefault();if(df._t&&Date.now()-df._t<1500)return;df._t=Date.now();const id=df.dataset.id||uid(),cout=+df.cout.value||0,carId=df.carId.value,type=df.type.value;
+  await write('docs',id,{type,carId,custom:df.custom.value.trim(),numero:df.numero.value.trim(),cout,debut:df.debut.value,fin:df.fin.value,rappel:+df.rappel.value||30,note:df.note.value.trim()});
+  if(carId!=='all'&&(type==='assurance'||type==='visite')&&df.fin.value){const c=car(carId);await write('fleet',c.id,{...c,[type]:df.fin.value});}
+  if(df.caisse.value==='1'&&cout>0)await write('cash',uid(),{type:'sortie',montant:cout,date:df.debut.value||today,mode:'airtel',cat:dtype(type).cat,carId:carId==='all'?'':carId,note:docName({type,custom:df.custom.value.trim()}),bookingId:'',docId:id});
+  if(df.dataset.renewOf){await remove('docs',df.dataset.renewOf);df.dataset.renewOf='';}
+  close();toast(df.dataset.id?'Document mis à jour':'Document enregistré, rappel programmé');};
+$('dDel').onclick=async()=>{await remove('docs',df.dataset.id);close();toast('Document supprimé');};
+async function renewDoc(id){const d=S.docs.find(x=>x.id===id);if(!d)return;const t=dtype(d.type);const base=d.fin&&d.fin>today?d.fin:today;
+  openDoc(null,{type:d.type,carId:d.carId,custom:d.custom||'',numero:'',cout:d.cout||0,debut:base,fin:t.mois?addMonths(base,t.mois):'',rappel:d.rappel||30,note:d.note||'',caisse:d.cout?'1':'0'});
+  df.dataset.renewOf=id;$('dTitle').innerHTML='Renouveler : '+esc(docName(d));}
+const kf=$('carForm');
+function openCar(id){const c=car(id);kf.reset();kf.dataset.id=id;$('carTitle').textContent=c.nom+' '+c.annee;for(const k of ['plaque','statut','km','vidangeKm','assurance','visite','jour','remise','couleur','chassis'])kf[k].value=c[k]??'';open('mCar');}
+kf.onsubmit=async e=>{e.preventDefault();if(kf._t&&Date.now()-kf._t<1500)return;kf._t=Date.now();const c=car(kf.dataset.id);
+  await write('fleet',c.id,{...c,plaque:kf.plaque.value.trim(),statut:kf.statut.value,km:+kf.km.value||0,vidangeKm:+kf.vidangeKm.value||0,assurance:kf.assurance.value,visite:kf.visite.value,jour:+kf.jour.value||c.jour,remise:+kf.remise.value||0,couleur:kf.couleur.value.trim(),chassis:kf.chassis.value.trim()});
+  close();toast('Véhicule mis à jour');};
+
+/* ---------- delegated actions ---------- */
+document.addEventListener('click',async e=>{
+  const k=e.target.closest('[data-contrat]');if(k)return openContrat(k.dataset.contrat);
+  const fi=e.target.closest('[data-fiche]');if(fi)return openFiche(fi.dataset.fiche);
+  const mt=e.target.closest('[data-mt],[data-mtc],[data-mdo],[data-mdel]');if(mt){
+    if(mt.dataset.mtc){mtCar=mt.dataset.mtc;return render();}
+    if(mt.dataset.mt==='add')return openMaint(mtCar==='all'?cars()[0].id:mtCar);
+    if(mt.dataset.mt==='plan')return openPlan();
+    if(mt.dataset.mdo){const [cid,ty]=mt.dataset.mdo.split('|');openMaint(cid);mf.type.value=ty;return;}
+    if(mt.dataset.mdel){if(mt.dataset.sure){await remove('maint',mt.dataset.mdel);return toast('Intervention supprimée');}mt.dataset.sure=1;mt.textContent='Confirmer ?';mt.style.color='var(--red)';setTimeout(()=>{if(mt.isConnected){delete mt.dataset.sure;mt.textContent='Supprimer';mt.style.color='';}},3000);return;}}
+  const t=e.target.closest('[data-add],[data-st],[data-pay],[data-edit],[data-b],[data-cedit],[data-car],[data-maint],[data-f],[data-adddoc],[data-dedit],[data-renew],[data-doc],[data-rf],[data-racc],[data-rref],[data-rdel]');if(!t)return;
+  if(t.dataset.rf){rfilter=t.dataset.rf;return render();}
+  if(t.dataset.racc&&window.RQ)return RQ.accept(t.dataset.racc);if(t.dataset.racc){const r=S.requests.find(x=>x.id===t.dataset.racc);await write('bookings',uid(),{client:r.client,tel:r.tel,...(r.email?{email:r.email}:{}),carId:r.carId,start:r.start,days:r.days,adresse:r.adresse,...(r.lat?{lat:r.lat,lng:r.lng}:{}),status:'confirmee',paid:false,total:r.total,created:today,ref:r.ref});await write('requests',r.id,{...r,status:'acceptee'});return toast('Demande acceptée, réservation créée');}
+  if(t.dataset.rref){const r=S.requests.find(x=>x.id===t.dataset.rref);await write('requests',r.id,{...r,status:'refusee'});return toast('Demande refusée');}
+  if(t.dataset.rdel){await remove('requests',t.dataset.rdel);return toast('Demande supprimée');}
+  if(t.dataset.add==='doc')return openDoc();
+  if(t.dataset.adddoc)return openDoc(null,{carId:t.dataset.adddoc});
+  if(t.dataset.dedit||t.dataset.doc)return openDoc(S.docs.find(d=>d.id===(t.dataset.dedit||t.dataset.doc)));
+  if(t.dataset.renew)return renewDoc(t.dataset.renew);
+  if(t.dataset.add==='booking')return openBooking();
+  if(t.dataset.add==='cash')return openCash();
+  if(t.dataset.add==='expense'){e.preventDefault();return openCash(null,{type:'sortie',cat:'carburant',mode:'especes'});}
+  if(t.dataset.f){bfilter=t.dataset.f;return render();}
+  if(t.dataset.st){const b=S.bookings.find(b=>b.id===t.dataset.b);await write('bookings',b.id,{...b,status:t.dataset.st});
+    if(t.dataset.st==='livree'||t.dataset.st==='terminee'){const c=car(b.carId);await write('fleet',c.id,{...c,statut:t.dataset.st==='livree'?'loue':'dispo'});}
+    return toast(STATUS[t.dataset.st]);}
+  if(t.dataset.pay){const b=S.bookings.find(b=>b.id===t.dataset.pay);cf.dataset.booking=b.id;return openCash(null,{type:'entree',montant:b.total,cat:'location',carId:b.carId,mode:'airtel',note:'Location '+b.client+' · '+b.days+' j'});}
+  if(t.dataset.edit||t.dataset.b){const b=S.bookings.find(b=>b.id===(t.dataset.edit||t.dataset.b));if(b)return openBooking(b);}
+  if(t.dataset.cedit)return openCash(S.cash.find(x=>x.id===t.dataset.cedit));
+  if(t.dataset.car)return openCar(t.dataset.car);
+  if(t.dataset.maint)return openMaint(t.dataset.maint);
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+
+/* ---------- example data (on demand only) ---------- */
+$('seed').onclick=async()=>{
+  const m=(n,d)=>{const x=new Date();x.setDate(1);x.setMonth(x.getMonth()-n);x.setDate(Math.min(d,28));return iso(x);};
+  const B=[['Mme Ondo','077 11 22 33','k3',m(0,2),4,'terminee',1,'Cité Shell'],['M. Nzé','066 44 55 66','m17',m(0,5),2,'terminee',1,'Grand Village'],['Société Petroserv','077 99 00 11','k3',m(0,9),7,'terminee',1,'Zone industrielle'],['Mme Mba','074 12 34 56','m15',m(0,12),3,'terminee',1,'Quartier Balise'],
+    ['M. Koumba','077 65 43 21','k3',today,3,'livree',1,'Hôtel Hirondelle'],['Mme Essono','066 78 90 12','m17',addDays(today,1),5,'confirmee',0,'Quartier PG2'],['M. Moussavou','077 55 66 77','m15',addDays(today,3),2,'attente',0,'Cité Elf'],['Mme Nguema','066 22 33 44','k3',addDays(today,6),4,'attente',0,'Ntchengué'],
+    ['M. Obame','077 33 44 55','m17',m(1,3),3,'terminee',1,'Grand Village'],['Mme Mboumba','066 11 00 99','k3',m(1,8),6,'terminee',1,'Cité Shell'],['M. Ndong','077 00 11 22','m15',m(1,15),4,'terminee',1,'Balise'],['Société Gabon Port','077 21 21 21','k3',m(1,20),8,'terminee',1,'Port'],['Mme Abessolo','066 50 50 50','m17',m(1,22),5,'terminee',1,'PG2'],
+    ['M. Ella','077 88 77 66','k3',m(2,4),5,'terminee',1,'Cité Shell'],['Mme Bouanga','066 10 20 30','m15',m(2,10),3,'terminee',1,'Balise'],['M. Mintsa','077 40 40 40','m17',m(2,18),7,'terminee',1,'Grand Village'],['Mme Ekomi','066 60 70 80','k3',m(2,24),2,'terminee',1,'Hôtel Mandji'],
+    ['M. Ovono','077 12 12 12','k3',m(3,6),10,'terminee',1,'Zone industrielle'],['Mme Nyangui','066 13 13 13','m17',m(3,14),3,'terminee',1,'PG2'],['M. Bekale','077 14 14 14','m15',m(3,20),4,'terminee',1,'Cité Elf'],
+    ['Mme Ibinga','066 15 15 15','k3',m(4,3),6,'terminee',1,'Balise'],['M. Mouele','077 16 16 16','m17',m(4,11),5,'terminee',1,'Grand Village'],['M. Ogandaga','077 17 17 17','m15',m(4,19),2,'terminee',1,'PG2'],
+    ['Société Total','077 18 18 18','k3',m(5,8),9,'terminee',1,'Port'],['Mme Akendengue','066 19 19 19','m17',m(5,16),3,'terminee',1,'Cité Shell']];
+  for(const [client,tel,carId,start,days,status,paid,adresse] of B){const id=uid();const total=price(car(carId),days);await write('bookings',id,{client,tel,carId,start,days,status,paid:!!paid,adresse,total,created:start});
+    if(paid)await write('cash',uid(),{type:'entree',montant:total,date:start,mode:Math.random()<.65?'airtel':'especes',cat:'location',carId,note:'Location '+client,bookingId:id});}
+  const out=[[m(0,3),'carburant',18000,'k3','Plein K3'],[m(0,6),'lavage',3000,'m17',''],[m(0,10),'entretien',45000,'m15','Plaquettes avant'],[m(0,14),'carburant',12000,'m17',''],[m(1,5),'assurance',185000,'k3','Assurance annuelle'],[m(1,9),'carburant',15000,'k3',''],[m(1,17),'entretien',35000,'m17','Vidange'],[m(2,7),'carburant',14000,'m15',''],[m(2,12),'entretien',120000,'k3','Pneus arrière'],[m(3,4),'carburant',16000,'k3',''],[m(3,15),'autre',25000,'','Parking mensuel'],[m(4,8),'entretien',35000,'m15','Vidange'],[m(5,9),'carburant',13000,'m17','']];
+  for(const [date,cat,montant,carId,note] of out)await write('cash',uid(),{type:'sortie',montant,date,mode:montant>=30000?'airtel':'especes',cat,carId,note,bookingId:''});
+  await write('maint','x1',{carId:'m17',date:m(1,17),type:'Vidange',cout:35000,km:84200,note:'Garage Mandji'});
+  await write('maint','x2',{carId:'k3',date:m(2,12),type:'Pneus',cout:120000,km:41800,note:'2 pneus arrière'});
+  await write('maint','x3',{carId:'m15',date:m(4,8),type:'Vidange',cout:35000,km:117500,note:''});
+  await write('fleet','k3',{...car('k3'),plaque:'GA-421-PG',km:46900,vidangeKm:42000,assurance:addDays(today,18),visite:addDays(today,140),statut:'loue'});
+  await write('fleet','m17',{...car('m17'),plaque:'GA-118-PG',km:88600,vidangeKm:84200,assurance:addDays(today,210),visite:addDays(today,65),statut:'dispo'});
+  await write('fleet','m15',{...car('m15'),plaque:'GA-077-PG',km:122300,vidangeKm:117500,assurance:addDays(today,-4),visite:addDays(today,300),statut:'dispo'});
+  const sd=[['assurance','k3','POL-2026-0418',185000,addDays(today,-347),addDays(today,18)],['visite','k3','',25000,addDays(today,-40),addDays(today,140)],['cartegrise','k3','GA-421-PG',0,'2021-06-10',''],['vignette','k3','',35000,today.slice(0,4)+'-01-15',today.slice(0,4)+'-12-31'],
+    ['assurance','m17','POL-2026-0912',120000,addDays(today,-155),addDays(today,210)],['visite','m17','',25000,addDays(today,-115),addDays(today,65)],['extincteur','m17','',15000,addDays(today,-360),addDays(today,5)],
+    ['assurance','m15','POL-2025-1187',120000,addDays(today,-369),addDays(today,-4)],['visite','m15','',25000,addDays(today,-65),addDays(today,300)],
+    ['patente','all','',150000,today.slice(0,4)+'-01-20',today.slice(0,4)+'-12-31'],['transport','all','AGR-2025-77',0,addDays(today,-200),addDays(today,165)]];
+  for(const [type,carId,numero,cout,debut,fin] of sd)await write('docs',uid(),{type,carId,custom:'',numero,cout,debut,fin,rappel:30,note:''});
+  toast('Exemple chargé : modifie ou supprime tout librement');
+};
+
+/* ---------- gate ---------- */
+$('gform').onsubmit=async e=>{e.preventDefault();const b=e.target.querySelector('button'),m=$('gmsg');b.disabled=true;m.textContent='Connexion…';
+  try{await SHINE_AUTH.login($('gmail').value.trim(),$('gcode').value);enter();}
+  catch(x){$('gcode').value='';m.style.color='#e3061b';m.textContent=/invalid|credentials/i.test(x.message+x.code)?'E-mail ou mot de passe incorrect.':/fetch|network/i.test(x.message)?'Pas de connexion internet.':x.message;b.disabled=false;}};
+function enter(){$('gate').remove();$('app').hidden=false;{const f=document.querySelector('.foot');if(f&&!$('gout')){const o=document.createElement('button');o.id='gout';o.type='button';o.textContent='Se déconnecter';o.style.cssText='margin-top:10px;font-size:12.5px;text-decoration:underline;color:inherit;background:none;border:0;padding:0;cursor:pointer';o.onclick=()=>SHINE_AUTH.logout();f.appendChild(document.createElement('br'));f.appendChild(o);}}render();connect();}
+if(SHINE_AUTH.has())enter();
+addEventListener('resize',()=>{clearTimeout(window._rz);window._rz=setTimeout(render,150);});
+</script>
+<script src="smap.js"></script>
+<script src="charts.js"></script>
+<script src="dossier.js"></script>
+<script src="caisse.js"></script>
+<script src="entretien.js"></script>
+<script src="documents.js"></script>
+<script src="inbox.js"></script>
+
+</body>
+</html>
