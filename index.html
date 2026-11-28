@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="SHINE LOCATION AUTO, location de voitures à Port-Gentil, Quartier PG2. Réservation en ligne et livraison.">
+<meta name="theme-color" content="#e3061b">
+<link rel="icon" href="logo.jpg">
+<title>Shine Location Auto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:ital,wght@0,500;0,700;1,700;1,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}body{margin:0}</style>
+</head>
+<body>
+<style>
+/* VOICE occasion: bold, sporty car rental brand site in daylight
+   IDEA a racing livery: crisp white body, a wide red stripe, black lettering, like a rally car
+   PICTURE the selected car drawn large, riding on the red stripe that cuts across the hero
+   COLOUR white #fff ground, ink #141414, red #e3061b for stripe, buttons and prices
+   TYPE Saira Condensed italic 800 + Inter
+   LAYOUT laptop: headline left, car right over the red stripe, booking bar across; phone: stacked */
+:root{color-scheme:light;--bg:#ffffff;--bg2:#f6f6f7;--panel:#ffffff;--line:#e4e4e8;--ink:#141414;--mute:#5d606a;--red:#e3061b;--red2:#ff2a3c;--dark:#141414}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:40}
+a{color:inherit}
+.pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.band{padding-block:clamp(56px,7vw,110px)}
+.wrap{max-width:1200px;margin:0 auto}
+.d{font-family:"Saira Condensed",Impact,sans-serif;font-style:italic;font-weight:800;letter-spacing:-.01em;line-height:1}
+h1{font-size:clamp(46px,6.6vw,88px);margin:0}
+h2{font-size:clamp(34px,4.4vw,56px);margin:0 0 12px}
+h3{font-size:28px;margin:0}
+.gold{color:var(--red)}
+.sub{color:var(--mute);font-size:18px;max-width:36em;margin:0}
+header{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);z-index:30;background:transparent;border-bottom:1px solid transparent;transition:background .3s,border-color .3s,box-shadow .3s}
+header nav a,header .logo span{color:#fff;transition:color .3s}
+header.solid{background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-bottom-color:var(--line);box-shadow:0 6px 24px rgba(20,20,20,.08)}
+header.solid nav a,header.solid .logo span{color:var(--ink)}
+header.solid nav a:hover,header nav a:hover{color:var(--red)}
+body::before{display:none}
+header .wrap{display:flex;align-items:center;gap:20px;height:72px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo img{width:62px;height:62px;border-radius:14px;background:#000;box-shadow:0 4px 14px rgba(0,0,0,.35)}@media(max-width:860px){.logo img{width:56px;height:56px}}
+.logo span{font-size:22px}
+header .logo .gold{color:#ff3347}header.solid .logo .gold{color:var(--red)}
+nav{margin-left:auto;display:flex;gap:26px;font-weight:600;font-size:15px}
+nav a{text-decoration:none;color:var(--ink);transition:color .2s}
+nav a:hover{color:var(--red)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;border-radius:999px;border:0;background:var(--red);color:#fff;font:700 16px Inter,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap;transition:transform .15s,box-shadow .2s,background .2s;box-shadow:0 8px 24px rgba(227,6,27,.28)}
+.btn:hover{transform:translateY(-1px);background:var(--red2);box-shadow:0 12px 30px rgba(227,6,27,.35)}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink);box-shadow:none}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+.hero{position:relative;overflow:hidden;background:#0b0b0d;color:#fff;min-height:min(100vh,900px);display:flex;flex-direction:column;justify-content:flex-end;padding-top:120px;padding-bottom:28px}
+.hero video,.hero .hbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,8,10,.55) 0,rgba(8,8,10,.15) 35%,rgba(8,8,10,.55) 62%,rgba(8,8,10,.92) 100%),linear-gradient(90deg,rgba(8,8,10,.6) 0,rgba(8,8,10,0) 60%)}
+.hero>*:not(video):not(.hbg){position:relative;z-index:2}
+.hero .wrap{width:100%}
+.hero h1{font-size:clamp(46px,7.4vw,108px);text-shadow:0 4px 30px rgba(0,0,0,.45);max-width:11em}
+.hero h1 span.l{display:block;overflow:hidden}
+.hero h1 span.l>span{display:block;animation:up .9s cubic-bezier(.2,.8,.2,1) both}
+.hero h1 span.l:nth-child(2)>span{animation-delay:.12s}.hero h1 span.l:nth-child(3)>span{animation-delay:.24s}
+@keyframes up{from{transform:translateY(105%)}to{transform:none}}
+.hero .gold{color:#ff3347}
+.hero .sub{color:#e6e7eb;font-size:clamp(16px,1.5vw,20px);animation:fadeup .9s .45s both}
+@keyframes fadeup{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#fff;margin-bottom:18px;animation:fadeup .8s both}
+.eyebrow i{width:9px;height:9px;border-radius:50%;background:#2fd36b;box-shadow:0 0 0 0 rgba(47,211,107,.6);animation:ping 1.8s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 10px rgba(47,211,107,0)}100%{box-shadow:0 0 0 0 rgba(47,211,107,0)}}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 30px;animation:fadeup .9s .6s both}
+.chip{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(8px);border-radius:999px;padding:8px 15px}
+.chip svg{width:16px;height:16px;color:#ff5a6a}
+.hero .bar{animation:fadeup 1s .75s both}
+.stats{background:var(--dark);color:#fff}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#2a2a30}
+.stats .wrap>div{background:var(--dark);padding:30px 20px;text-align:center}
+.stats b{display:block;font-family:"Saira Condensed",sans-serif;font-style:italic;font-weight:800;font-size:clamp(38px,4.6vw,60px);line-height:1;color:#fff}
+.stats b em{font-style:italic;color:#ff3347;font-size:.5em;margin-left:4px}
+.stats span{color:#b9bcc4;font-size:14px}
+.ticker{background:var(--red);color:#fff;overflow:hidden;white-space:nowrap;padding:14px 0;font-family:"Saira Condensed",sans-serif;font-style:italic;font-weight:800;font-size:22px;letter-spacing:.04em;text-transform:uppercase}
+.ticker div{display:inline-block;animation:tick 28s linear infinite}
+.ticker span{margin:0 22px}.ticker span::after{content:"◆";margin-left:44px;font-size:.6em;vertical-align:2px;opacity:.7}
+@keyframes tick{to{transform:translateX(-50%)}}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.why div{transition:transform .25s,box-shadow .25s}
+.why div:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(20,20,20,.12)}
+.okm{position:fixed;inset:0;z-index:60;background:rgba(10,10,12,.72);backdrop-filter:blur(6px);display:none;place-items:center;padding:16px}
+.okm.on{display:grid}
+.okm .box{width:min(100%,480px);background:#fff;color:var(--ink);border-radius:26px;padding:34px 30px;text-align:center;box-shadow:0 40px 90px rgba(0,0,0,.5);animation:pop .5s cubic-bezier(.2,1.2,.3,1) both}
+@keyframes pop{from{opacity:0;transform:scale(.9) translateY(20px)}to{opacity:1;transform:none}}
+.okm .tick{width:84px;height:84px;border-radius:50%;background:#e8f8ee;display:grid;place-items:center;margin:0 auto 16px}
+.okm .tick svg{width:44px;height:44px;stroke:#1f9d55;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;animation:draw .6s .35s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.okm h3{font-size:34px}
+.okm .ref{display:inline-block;margin:12px 0 4px;padding:8px 18px;border-radius:999px;background:var(--bg2);border:1px dashed #c9cbd3;font-weight:700;letter-spacing:.08em}
+.okm dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;text-align:left;margin:18px 0;padding:16px;background:var(--bg2);border-radius:16px;font-size:15px}
+.okm dt{color:var(--mute)}.okm dd{margin:0;font-weight:600;text-align:right}
+.okm p{color:var(--mute);font-size:15px;margin:0 0 18px}
+.err{outline:2px solid var(--red)!important}
+.mbar{display:none}
+@media(max-width:860px){.mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:34;background:#fff;border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));align-items:center;justify-content:space-between;gap:12px;box-shadow:0 -8px 24px rgba(20,20,20,.1);transform:translateY(110%);transition:transform .3s}.mbar.on{transform:none}.mbar small{display:block;color:var(--mute);font-size:12px}.mbar b{font-size:17px}.mbar .btn{min-height:46px;padding:0 22px}.fab{bottom:calc(84px + env(safe-area-inset-bottom,0px))}.stats .wrap{grid-template-columns:1fr 1fr}.hero{padding-top:96px}.ticker{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.ticker div,.hero h1 span.l>span,.hero .sub,.chips,.hero .bar,.eyebrow{animation:none}}
+.carin{animation:drive 1.1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes drive{from{transform:translateX(60px);opacity:0}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.carin{animation:none}}
+.bar{position:relative;z-index:2;margin:0 auto;max-width:1200px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px;display:grid;grid-template-columns:1.4fr 1fr 1fr 1.1fr auto;gap:14px;align-items:end;box-shadow:0 30px 60px rgba(20,20,20,.18)}
+label{display:block;font-size:13px;font-weight:700;color:var(--mute);margin:0 0 6px 2px}
+input,select{width:100%;font:500 16px Inter,sans-serif;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:50px;color-scheme:light}
+input:focus,select:focus{outline:2px solid var(--red);outline-offset:1px;border-color:transparent}
+.sum{padding:0 4px}
+.sum b{display:block;font-family:"Saira Condensed",sans-serif;font-style:italic;font-weight:800;font-size:34px;line-height:1.1;color:var(--red);white-space:nowrap}
+.sum small{color:var(--mute);font-size:13px}
+.more{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:14px;align-items:end;border-top:1px solid var(--line);padding-top:16px}
+.fleet{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:36px}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.tab{flex:1 1 180px;text-align:left;background:#fff;border:2px solid var(--line);border-radius:16px;padding:14px 18px;color:var(--ink);font:inherit;cursor:pointer;transition:border-color .2s,background .2s}
+.tab b{display:block;font-size:16px}
+.tab span{color:var(--mute);font-size:14px}
+.tab[aria-selected=true]{border-color:var(--red);background:#fff2f3}
+.show{border-radius:24px;overflow:hidden;box-shadow:0 20px 50px rgba(20,20,20,.2)}
+.show img,.show video{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:#141414}
+.show video:fullscreen{object-fit:contain;aspect-ratio:auto;background:#000}
+.show video:-webkit-full-screen{object-fit:contain;aspect-ratio:auto;background:#000}
+.show .soon{aspect-ratio:16/10;display:grid;place-items:center;background:linear-gradient(135deg,#1c1c20,#2e2e34);color:#fff;text-align:center;padding:20px}
+.show .soon b{display:block;font-size:22px}.show .soon span{color:#b9bcc4;font-size:14px}
+.vcard{position:relative;display:block;aspect-ratio:16/10;overflow:hidden}
+.vcard img{width:100%;height:100%;object-fit:cover;filter:brightness(.55);transition:transform .6s}
+.vcard:hover img{transform:scale(1.04)}
+.vplay{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;box-shadow:0 10px 30px rgba(227,6,27,.45);transition:transform .2s}
+.vplay svg{width:40px;height:40px;margin-left:4px}
+.vcard:hover .vplay{transform:scale(1.08)}
+.vtxt{position:absolute;left:20px;right:20px;bottom:18px;color:#fff}
+.vtxt b{display:block;font-size:18px}.vtxt small{color:#d6d8de}
+.thumbs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px}
+.thumbs button{position:relative;padding:0;border:2px solid var(--line);border-radius:12px;overflow:hidden;background:#f0f0f2;aspect-ratio:4/3;cursor:pointer;font:inherit}
+.thumbs button[aria-selected=true]{border-color:var(--red)}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.thumbs small{position:absolute;left:0;right:0;bottom:0;background:rgba(20,20,20,.72);color:#fff;font-size:11px;font-weight:600;padding:3px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.thumbs .play{display:grid;place-items:center;height:100%;color:var(--red)}
+.thumbs .play svg{width:30px;height:30px}
+.thumbs .ph{display:grid;place-items:center;height:100%;color:#9a9ca4;font-size:11px}
+.specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:20px 0}
+.specs div{background:#fff;padding:14px 16px}
+.specs small{display:block;color:var(--mute);font-size:13px}
+.specs b{font-size:17px}
+.eq{display:flex;flex-wrap:wrap;gap:8px;margin:-6px 0 18px}
+.eq span{font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;background:#fff5f6;color:var(--red);border:1px solid #f3c9d0}
+.rates{width:100%;border-collapse:collapse;margin-bottom:22px}
+.rates td{padding:10px 0;border-bottom:1px solid var(--line)}
+.rates td:last-child{text-align:right;font-weight:700;white-space:nowrap;color:var(--red)}
+.why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:36px}
+.why div{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;border-top:5px solid var(--red)}
+.why svg{width:40px;height:40px;color:var(--red);margin-bottom:14px}
+.why b{display:block;font-size:18px;margin-bottom:6px}
+.why p{margin:0;color:var(--mute);font-size:15px}
+.route{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:44px}
+.route::before{content:"";position:absolute;left:28px;right:28px;top:27px;height:3px;background:var(--red)}
+.route div{position:relative}
+.route i{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#fff;border:3px solid var(--red);font-style:normal;margin-bottom:18px}
+.route i svg{width:24px;height:24px;color:var(--red)}
+.route p{color:var(--mute);margin:6px 0 0}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px)}
+.rules{list-style:none;margin:20px 0 0;padding:0}
+.rules li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-weight:600}
+.rules span{color:var(--mute);text-align:right;font-weight:400}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";color:var(--red);font-size:22px;line-height:1}
+details[open] summary::after{content:"−"}
+details p{color:var(--mute);margin:10px 0 0}
+.cta{background:var(--red);color:#fff}
+.cta .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.cta .btn{background:#fff;color:var(--red);box-shadow:none}
+.cta .btn:hover{background:#fff;color:var(--dark)}
+footer{background:var(--dark);color:#b9bcc4;font-size:15px;padding-block:36px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer .d{color:#fff}
+.fab{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:35;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.fab svg{width:30px;height:30px}
+.cfab{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(88px + env(safe-area-inset-bottom,0px));z-index:36;height:58px;min-width:58px;padding:0 20px 0 16px;border-radius:999px;border:0;background:var(--dark);color:#fff;display:flex;align-items:center;gap:10px;font:700 15px Inter,sans-serif;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.3);transition:transform .2s,background .2s}
+.cfab:hover{transform:translateY(-2px);background:#000}
+.cfab svg{width:26px;height:26px;flex:none}
+.cfab:not(.lab){padding:0;justify-content:center}.cfab:not(.lab) span{display:none}
+.cfab i{position:absolute;top:-2px;right:-2px;width:14px;height:14px;border-radius:50%;background:var(--red);border:2px solid #fff}
+.cfab i::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--red);animation:cping 1.8s infinite}
+@keyframes cping{from{transform:scale(1);opacity:.8}to{transform:scale(2.2);opacity:0}}
+.chat{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:60;width:min(390px,calc(100vw - 32px));height:min(600px,calc(100dvh - 36px));background:#fff;border-radius:22px;box-shadow:0 24px 70px rgba(0,0,0,.35);display:flex;flex-direction:column;overflow:hidden;opacity:0;transform:translateY(20px) scale(.96);transform-origin:bottom right;pointer-events:none;transition:opacity .22s,transform .22s}
+.chat.on{opacity:1;transform:none;pointer-events:auto}
+.chat header{position:static;background:var(--dark);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px;height:auto;box-shadow:none;backdrop-filter:none}
+.chat header img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.25)}
+.chat header b{display:block;font-size:15px}
+.chat header small{display:flex;align-items:center;gap:6px;color:#c9ccd3;font-size:12.5px}
+.chat header small::before{content:"";width:8px;height:8px;border-radius:50%;background:#2ecc71}
+.chat header button{margin-left:auto;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:22px;line-height:1;cursor:pointer}
+.clog{flex:1;overflow-y:auto;padding:16px;background:var(--bg2);display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
+.cm{max-width:86%;padding:11px 14px;border-radius:16px;font-size:14.5px;line-height:1.5;animation:cin .25s both;overflow-wrap:anywhere}
+@keyframes cin{from{opacity:0;transform:translateY(8px)}}
+.cm.b{background:#fff;border:1px solid var(--line);border-bottom-left-radius:5px;align-self:flex-start;color:var(--ink)}
+.cm.u{background:var(--red);color:#fff;border-bottom-right-radius:5px;align-self:flex-end}
+.cm b{font-weight:700}
+.cm .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.cm .acts a{display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border-radius:999px;background:var(--red);color:#fff;font-weight:700;font-size:13.5px;text-decoration:none}
+.cm .acts a.w{background:#25d366}.cm .acts a.g{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.cm.t{display:flex;gap:5px;padding:15px 16px}
+.cm.t span{width:7px;height:7px;border-radius:50%;background:#9a9da6;animation:cdot 1s infinite}
+.cm.t span:nth-child(2){animation-delay:.15s}.cm.t span:nth-child(3){animation-delay:.3s}
+@keyframes cdot{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-5px);opacity:1}}
+.cq{display:flex;gap:8px;overflow-x:auto;padding:10px 14px;background:#fff;border-top:1px solid var(--line);scrollbar-width:none}
+.cq::-webkit-scrollbar{display:none}
+.cq button{flex:none;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid #f3c9d0;background:#fff5f6;color:var(--red);font:600 13.5px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+.cq button:hover{background:var(--red);color:#fff;border-color:var(--red)}
+.cform{display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid var(--line)}
+.cform input{flex:1;min-width:0;height:46px;border-radius:999px;border:1px solid var(--line);padding:0 16px;font:400 16px Inter,sans-serif;background:var(--bg2)}
+.cform button{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:var(--red);color:#fff;display:grid;place-items:center;cursor:pointer}
+.cform button svg{width:20px;height:20px}
+@media(max-width:860px){.cfab{bottom:calc(154px + env(safe-area-inset-bottom,0px));padding:0;justify-content:center}.cfab span{display:none}.chat{right:0;left:0;bottom:0;width:100%;height:min(88dvh,640px);border-radius:22px 22px 0 0;transform-origin:bottom center}}
+@media(prefers-reduced-motion:reduce){.cfab i::after,.cm,.cm.t span{animation:none}}
+
+.note{font-size:13px;color:#7d828c;margin-top:12px}
+.hero .note{color:#d6d8de;margin:14px 0 0}
+@media(max-width:980px){.bar{grid-template-columns:1fr 1fr}.bar .sel,.bar .go,.sum{grid-column:1/-1}.more{grid-template-columns:1fr 1fr}.more .btn,.more div:first-child{grid-column:1/-1}.why{grid-template-columns:1fr 1fr}}
+@media(max-width:860px){.fleet,.cols{grid-template-columns:1fr}nav{display:none}.route{grid-template-columns:1fr}.route::before{left:27px;right:auto;top:28px;bottom:28px;width:3px;height:auto}.route div{padding-left:76px}.route i{position:absolute;left:0;top:0}}
+@media(max-width:560px){.why{grid-template-columns:1fr}.more{grid-template-columns:1fr}.header-cta{display:none}}
+
+
+/* ---- embellissement ---- */
+#prog{position:fixed;left:0;top:0;height:3px;width:0;background:linear-gradient(90deg,var(--red),#ff6b78);z-index:80;transition:width .1s linear}
+.kick{display:inline-flex;align-items:center;gap:10px;font:700 13px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin-bottom:12px}
+.kick::before{content:"";width:34px;height:3px;border-radius:2px;background:var(--red)}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
+.tab{position:relative;flex:none;height:190px;padding:0;border:0;border-radius:22px;overflow:hidden;background:#111;color:#fff;box-shadow:0 10px 30px rgba(20,20,20,.12);transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.tab img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1),filter .3s;filter:saturate(.85) brightness(.82)}
+.tab::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,12,0) 30%,rgba(10,10,12,.88) 100%);border-radius:inherit;box-shadow:inset 0 0 0 0 var(--red);transition:box-shadow .25s}
+.tab>div{position:absolute;left:18px;right:18px;bottom:14px;z-index:1;display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.tab b{font:italic 800 26px "Saira Condensed",sans-serif;line-height:1;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+.tab b small{display:block;font:600 12px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#d5d7de;margin-bottom:4px}
+.tab span{flex:none;background:#fff;color:var(--ink);font-weight:700;font-size:13.5px;padding:7px 12px;border-radius:999px}
+.tab em{position:absolute;top:14px;left:14px;z-index:1;font:700 12px Inter,sans-serif;font-style:normal;background:var(--red);color:#fff;padding:6px 11px;border-radius:999px;opacity:0;transform:translateY(-6px);transition:opacity .25s,transform .25s}
+.tab:hover{transform:translateY(-5px);box-shadow:0 22px 44px rgba(20,20,20,.2)}
+.tab:hover img{transform:scale(1.06)}
+.tab[aria-selected=true]{background:#111}
+.tab[aria-selected=true]::after{box-shadow:inset 0 0 0 4px var(--red)}
+.tab[aria-selected=true] img{filter:none}
+.tab[aria-selected=true] em{opacity:1;transform:none}
+.tab[aria-selected=true] span{background:var(--red);color:#fff}
+#avantages{position:relative;background:#0f1013!important;border:0!important;color:#fff;overflow:hidden}
+#avantages::before{content:"";position:absolute;inset:0;background:url(hero.jpg) center/cover;opacity:.22;filter:blur(2px)}
+#avantages::after{content:"";position:absolute;left:-10%;top:-40%;width:60%;height:140%;background:radial-gradient(closest-side,rgba(227,6,27,.35),transparent);pointer-events:none}
+#avantages .wrap{position:relative;z-index:1}
+#avantages .kick{color:#ff5a6a}#avantages .kick::before{background:#ff5a6a}
+.why{gap:18px;margin-top:40px;counter-reset:w}
+.why div{position:relative;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-top:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:22px;padding:26px 24px 28px;overflow:hidden;counter-increment:w}
+.why div::after{content:"0" counter(w);position:absolute;right:16px;top:6px;font:italic 800 64px "Saira Condensed",sans-serif;color:rgba(255,255,255,.08);line-height:1}
+.why div:hover{background:rgba(255,255,255,.12);box-shadow:0 24px 50px rgba(0,0,0,.4);border-color:rgba(255,90,106,.6)}
+.why svg{width:28px;height:28px;color:#fff;background:linear-gradient(135deg,#ff3347,#b80014);padding:13px;box-sizing:content-box;border-radius:16px;margin-bottom:18px;box-shadow:0 10px 24px rgba(227,6,27,.45)}
+.why b{color:#fff;font-size:19px}.why p{color:#c3c6cf}
+.route{gap:28px;margin-top:56px;counter-reset:r}
+.route::before{left:36px;right:36px;top:35px;height:3px;background:linear-gradient(90deg,var(--red),#ff8a94);transform:scaleX(0);transform-origin:left;transition:transform 1.4s cubic-bezier(.2,.8,.2,1) .2s}
+.route.go::before{transform:scaleX(1)}
+.route div{counter-increment:r;padding-top:0}
+.route div::after{content:"0" counter(r);position:absolute;right:0;top:-18px;font:italic 800 96px "Saira Condensed",sans-serif;line-height:1;color:transparent;-webkit-text-stroke:2px #ececef;z-index:-1}
+.route i{width:72px;height:72px;border:0;background:linear-gradient(135deg,#ff3347,#b80014);box-shadow:0 12px 28px rgba(227,6,27,.35),0 0 0 8px #fff;margin-bottom:22px}
+.route i svg{width:30px;height:30px;color:#fff}
+.route h3{font-size:28px;margin:0}
+.route p{font-size:16px}
+.rules{background:#fff;border:1px solid var(--line);border-radius:22px;padding:6px 24px;box-shadow:0 10px 30px rgba(20,20,20,.05);margin-top:24px}
+.rules li:last-child{border-bottom:0}
+.rules li{align-items:center}
+.rules span{background:#fff2f3;color:var(--red);font-weight:700;font-size:14px;padding:6px 12px;border-radius:999px}
+details{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 22px;margin-top:12px;transition:box-shadow .25s,border-color .25s}
+details:first-of-type{margin-top:24px}
+details[open]{border-color:#f3c9d0;box-shadow:0 12px 30px rgba(227,6,27,.08)}
+summary{align-items:center}
+summary::after{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#fff2f3;font-size:20px;transition:transform .25s,background .25s,color .25s}
+details[open] summary::after{background:var(--red);color:#fff;transform:rotate(180deg)}
+.cta{position:relative;overflow:hidden;background:linear-gradient(120deg,#b80014 0,#e3061b 45%,#ff3347 100%)}
+.cta::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.07) 0 26px,transparent 26px 80px)}
+.cta .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;gap:40px}
+.cta h2{font-size:clamp(40px,5.4vw,72px)}
+.cta p{margin:14px 0 26px;font-size:18px;color:#ffe3e6;max-width:30em}
+.cta .row{display:flex;gap:12px;flex-wrap:wrap}
+.cta .btn.ol{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.7)}
+.cta .btn.ol:hover{background:#fff;color:var(--red)}
+.cta figure{margin:0;position:relative;aspect-ratio:16/10;border-radius:26px;overflow:hidden;transform:rotate(2.5deg);box-shadow:0 30px 60px rgba(60,0,8,.5);border:6px solid #fff}
+.cta figure img{width:100%;height:100%;object-fit:cover;display:block}
+footer{padding-block:56px 28px}
+footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1.2fr;gap:36px;align-items:start}
+footer h5{margin:0 0 14px;font:700 13px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#fff}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+footer a{color:#b9bcc4;text-decoration:none;transition:color .2s}footer a:hover{color:#fff}
+footer .logo{margin-bottom:14px}
+footer .bot{grid-column:1/-1;border-top:1px solid #2a2a30;padding-top:20px;margin-top:8px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:#8b8e97}
+@media(max-width:860px){.tabs{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-16px;padding:4px 16px 14px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tab{scroll-snap-align:center;height:170px}
+ .route::before{display:none}.route div::after{font-size:72px;top:-6px}.route i{width:56px;height:56px;box-shadow:0 8px 18px rgba(227,6,27,.3)}.route i svg{width:24px;height:24px}.route h3{font-size:24px}.tab b{font-size:21px}.tab>div{flex-direction:column;align-items:flex-start;gap:8px}
+ .cta .wrap{grid-template-columns:1fr}.cta figure{transform:rotate(1.5deg);max-width:440px}
+ footer .wrap{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.route::before{transform:none;transition:none}.tab,.tab img{transition:none}}
+.loc{grid-column:1/-1}
+.loch{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.loch label{margin:0}
+.loch button{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:#fff;color:#141414;border-radius:999px;padding:8px 14px;font:600 13px Inter,sans-serif;cursor:pointer}
+.loch button svg{width:16px;height:16px;color:#e3061b}
+.loch button:disabled{opacity:.6}
+#locMap{height:260px;border:1px solid var(--line)}
+#locTxt{margin:8px 0 0;font-size:13px;color:#5d606a}
+#locTxt b{color:#141414}
+@media(max-width:980px){.more .loc{grid-column:1/-1}}
+#reserver{scroll-margin-top:110px}
+.bar.flash{animation:barflash 1.6s ease-out}
+@keyframes barflash{0%{box-shadow:0 0 0 0 rgba(227,6,27,.55),0 30px 60px rgba(20,20,20,.18)}100%{box-shadow:0 0 0 18px rgba(227,6,27,0),0 30px 60px rgba(20,20,20,.18)}}
+</style>
+
+<header class="pad"><div class="wrap">
+  <a class="logo" href="#top"><img src="logo.jpg" alt=""><span class="d">SHINE <span class="gold">LOCATION AUTO</span></span></a>
+  <nav><a href="#flotte">La flotte</a><a href="#avantages">Avantages</a><a href="#conditions">Conditions</a><a href="#contact">Contact</a></nav>
+  <a class="btn header-cta" href="#reserver" style="min-height:44px;padding:0 20px">Réserver</a>
+</div></header>
+
+<section class="hero pad" id="top">
+  <video class="hbg" src="hero.mp4" poster="hero.jpg" autoplay muted loop playsinline preload="auto"></video>
+  <div class="wrap">
+    <div class="eyebrow"><i></i>Location de voitures · Port-Gentil</div>
+    <h1 class="d"><span class="l"><span>Votre voiture,</span></span><span class="l"><span class="gold">livrée chez vous.</span></span></h1>
+    <div class="chips">
+      <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Sans caution</span>
+      <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg>Livraison à domicile</span>
+      <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>Airtel Money</span>
+    </div>
+  </div>
+
+  <form class="bar" id="reserver" autocomplete="on">
+    <div class="sel"><label for="voiture">Voiture</label><select id="voiture"></select></div>
+    <div><label for="debut">Départ</label><input type="date" id="debut"></div>
+    <div><label for="fin">Retour</label><input type="date" id="fin"></div>
+    <div class="sum"><small id="detail">3 jours</small><b id="prix">75 000 FCFA</b></div>
+    <button class="btn go" type="button" id="next">Continuer</button>
+    <div class="more" id="more" hidden>
+      <div><label for="nom">Nom complet</label><input id="nom" autocomplete="name"></div>
+      <div><label for="tel">Téléphone</label><input id="tel" type="tel" autocomplete="tel" inputmode="tel"></div>
+      <div><label for="email">E-mail <span style="font-weight:500;opacity:.7">(facultatif)</span></label><input id="email" type="email" autocomplete="email" inputmode="email" placeholder="vous@exemple.com"></div>
+      <div><label for="adresse">Adresse de livraison</label><input id="adresse" placeholder="Quartier, repère" list="quartiers"><datalist id="quartiers"><option value="PG1"><option value="PG2"><option value="Centre-ville"><option value="Grand Village"><option value="Balise"><option value="Château"><option value="Matanda"><option value="Quartier Chic"><option value="Mosquée"><option value="Salsa"><option value="Sogara"><option value="Bac Aviation"><option value="Aéroport"><option value="Nouveau Port"><option value="Ntchengué"><option value="Cap Lopez"></datalist></div>
+      <div class="loc" id="loc" hidden>
+        <div class="loch"><label>Point de livraison sur la carte</label><button type="button" id="locMe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>Me localiser</button></div>
+        <div id="locMap"></div>
+        <p id="locTxt">Déplacez la carte pour poser le repère là où on doit vous livrer. C'est facultatif, mais ça évite de chercher.</p>
+      </div>
+      <button class="btn" type="button" id="send">Confirmer la réservation</button>
+    </div>
+  </form>
+  <div class="wrap"><p class="note">Réservation directe en ligne : vous recevez un numéro de réservation, puis nous vous appelons pour confirmer la livraison. Paiement par Airtel Money.</p></div>
+</section>
+
+<section class="stats pad"><div class="wrap">
+  <div><b data-n="3">0</b><span>voitures automatiques</span></div>
+  <div><b data-n="0">0<em>FCFA</em></b><span>de caution demandée</span></div>
+  <div><b data-n="25000">0<em>FCFA</em></b><span>par jour dès 3 jours en Morning</span></div>
+  <div><b data-n="18">0<em>ans</em></b><span>âge minimum, permis en poche</span></div>
+</div></section>
+<div class="ticker" aria-hidden="true"><div id="tick"></div></div>
+
+<section class="band pad" id="flotte"><div class="wrap">
+  <span class="kick">Nos voitures</span>
+  <h2 class="d">La flotte</h2>
+  <p class="sub">Trois voitures, toutes disponibles avec livraison. Choisissez celle qui vous va.</p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="fleet">
+    <div><div class="show" id="showMain"></div><div class="thumbs" id="thumbs"></div></div>
+    <div>
+      <h3 class="d" id="fName"></h3>
+      <div class="specs" id="fSpecs"></div>
+      <div class="eq" id="fEq"></div>
+      <table class="rates" id="fRates"></table>
+      <a class="btn" href="#reserver" id="fBook">Réserver cette voiture</a>
+    </div>
+  </div>
+  
+</div></section>
+
+<section class="band pad" id="avantages" style="background:var(--bg2);border-block:1px solid var(--line)"><div class="wrap">
+  <span class="kick">Pourquoi nous</span>
+  <h2 class="d">Louer sans prise de tête</h2>
+  <div class="why">
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><b>Aucune caution</b><p>Vous ne bloquez pas d'argent. Vous payez la location, c'est tout.</p></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg><b>Livrée à votre porte</b><p>À la maison, au bureau ou à l'hôtel, partout à Port-Gentil.</p></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg><b>Paiement Airtel Money</b><p>Payez depuis votre téléphone, sans passer à l'agence.</p></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 21V5a2 2 0 012-2h6a2 2 0 012 2v16M3 21h12M14 9h2a2 2 0 012 2v5a1.5 1.5 0 003 0V8l-3-3"/><path d="M7 8h4"/></svg><b>Prix clair</b><p>Le prix affiché est le prix payé. Rendez la voiture avec le même niveau d'essence.</p></div>
+  </div>
+</div></section>
+
+<section class="band pad"><div class="wrap">
+  <span class="kick">En trois étapes</span>
+  <h2 class="d">Comment ça marche</h2>
+  <div class="route">
+    <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></i><h3 class="d">Vous réservez</h3><p>Choisissez la voiture et vos dates, validez en ligne. On vous appelle pour confirmer la livraison.</p></div>
+    <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0119 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></i><h3 class="d">On vous livre</h3><p>La voiture arrive à votre adresse. Vous signez le contrat sur place et vous partez.</p></div>
+    <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12a8 8 0 1014-5.3M18 3v4h-4"/></svg></i><h3 class="d">Vous la rendez</h3><p>Avec le même niveau d'essence qu'au départ. Pas de caution à récupérer.</p></div>
+  </div>
+</div></section>
+
+<section class="band pad" id="conditions" style="background:var(--bg2);border-top:1px solid var(--line)"><div class="wrap cols">
+  <div>
+    <span class="kick">À savoir</span>
+    <h2 class="d">Conditions</h2>
+    <ul class="rules">
+      <li>Âge minimum <span>18 ans</span></li>
+      <li>Permis de conduire <span>Obligatoire</span></li>
+      <li>Contrat <span>Signé à la livraison</span></li>
+      <li>Caution <span>Aucune</span></li>
+      <li>Carburant <span>Rendu au même niveau</span></li>
+      <li>Chauffeur <span>Location sans chauffeur</span></li>
+    </ul>
+  </div>
+  <div>
+    <span class="kick">On vous répond</span>
+    <h2 class="d">Questions fréquentes</h2>
+    <details open><summary>Comment se passe la livraison ?</summary><p>On amène la voiture à l'adresse que vous indiquez à Port-Gentil, au jour prévu. Vous vérifiez la voiture, vous signez le contrat et elle est à vous.</p></details>
+    <details><summary>Comment je paie ?</summary><p>Par Airtel Money. Le montant affiché à la réservation est celui que vous payez, on vous le confirme par téléphone avant la livraison.</p></details>
+    <details><summary>Pourquoi la Morning est moins chère à partir du 3e jour ?</summary><p>Pour 1 ou 2 jours, la Morning est à 30 000 FCFA par jour. Dès que vous la prenez 3 jours ou plus, chaque jour passe à 25 000 FCFA. Par exemple, 3 jours coûtent 75 000 FCFA.</p></details>
+    <details><summary>Il faut laisser une caution ?</summary><p>Non. Il suffit d'avoir 18 ans, un permis valide et de signer le contrat.</p></details>
+  </div>
+</div></section>
+
+<section class="cta band pad"><div class="wrap">
+  <div><h2 class="d" style="margin:0">Votre voiture vous attend.</h2>
+    <p>Réservez en ligne en deux minutes, on vous la livre à Port-Gentil.</p>
+    <div class="row"><a class="btn" href="#reserver">Réserver maintenant</a><a class="btn ol" href="tel:+24177312923">Appeler le 077 31 29 23</a></div></div>
+  <figure><img src="k3.jpg" alt="Kia K3 2021" loading="lazy"></figure>
+</div></section>
+
+<footer class="pad" id="contact"><div class="wrap">
+  <div><a class="logo" href="#top"><img src="logo.jpg" alt=""><span class="d">SHINE <span class="gold">LOCATION AUTO</span></span></a>
+    <div>Location de voitures avec livraison à domicile.<br>Quartier PG2, Port-Gentil, Gabon</div></div>
+  <div><h5>Le site</h5><ul><li><a href="#flotte">La flotte</a></li><li><a href="#avantages">Avantages</a></li><li><a href="#conditions">Conditions</a></li><li><a href="#reserver">Réserver</a></li></ul></div>
+  <div><h5>Nous joindre</h5><ul><li><a href="tel:+24177312923">Téléphone : <b style="color:#fff">077 31 29 23</b></a></li><li><a href="https://wa.me/24177312923" target="_blank" rel="noopener">WhatsApp : <b style="color:#fff">077 31 29 23</b></a></li><li>Paiement par Airtel Money</li></ul></div>
+  <div class="bot"><span>© 2026 SHINE LOCATION AUTO</span><span>Port-Gentil, Gabon</span></div>
+</div></footer>
+
+<div class="okm" id="okm" role="dialog" aria-modal="true"><div class="box">
+  <div class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+  <h3 class="d">Réservation <span class="gold">enregistrée</span></h3>
+  <div class="ref" id="okRef"></div>
+  <dl id="okList"></dl>
+  <p>Merci <b id="okNom"></b>. Nous vous appelons au <b id="okTel"></b> pour confirmer l'heure de livraison. Aucun paiement n'est demandé avant cet appel.</p>
+  <a class="btn" id="okWa" target="_blank" rel="noopener" style="background:#25d366;box-shadow:0 8px 24px rgba(37,211,102,.3);margin-bottom:10px">Envoyer aussi à l'agence sur WhatsApp</a><br>
+  <button class="btn ghost" type="button" id="okClose">Terminer</button>
+</div></div>
+<div id="prog"></div>
+<div class="mbar" id="mbar"><div><small>À partir de</small><b>25 000 FCFA / jour</b></div><a class="btn" href="#reserver">Réserver</a></div>
+<a class="fab" href="https://wa.me/24177312923" aria-label="WhatsApp"><svg viewBox="0 0 32 32" fill="#fff"><path d="M16 3a13 13 0 00-11.2 19.6L3 29l6.6-1.7A13 13 0 1016 3zm0 23.6a10.6 10.6 0 01-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1116 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 01-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 00-.9.4 3.6 3.6 0 00-1.1 2.7 6.3 6.3 0 001.3 3.3 14.4 14.4 0 005.5 4.9c2 .9 2.8.9 3.8.8a3.3 3.3 0 002.2-1.5 2.7 2.7 0 00.2-1.5c-.1-.2-.3-.3-.7-.5z"/></svg></a>
+
+<button class="cfab" id="cfab" type="button" aria-label="Ouvrir l'assistant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 01-12.6 7.4L3 20l1.2-4.6A8.5 8.5 0 1121 11.5z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></svg><span>Besoin d'aide ?</span><i></i></button>
+<div class="chat" id="chat" role="dialog" aria-label="Assistant Shine Location Auto">
+  <header><img src="logo.jpg" alt=""><div><b>Assistant Shine</b><small>Répond tout de suite, 24 h/24</small></div><button type="button" id="cx" aria-label="Fermer">×</button></header>
+  <div class="clog" id="clog" aria-live="polite"></div>
+  <div class="cq" id="cq"></div>
+  <form class="cform" id="cform"><input id="cin" autocomplete="off" placeholder="Écrivez votre question…" aria-label="Votre question"><button aria-label="Envoyer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
+</div>
+<script src="smap.js"></script>
+<script>
+{
+const CARS=[
+  {id:'k3',ph:'k3.jpg',nom:'Kia K3',an:2021,cat:'Berline',jour:40000,remise:null,video:'v-k3.mp4',media:[{src:'k3.jpg',l:'Extérieur'},{src:'',l:'Intérieur'},{src:'',l:'Tableau de bord'},{src:'',l:'Coffre'}],sp:{boite:'Automatique',carb:'Essence',moteur:'1.6 L',portes:'4 portes',coffre:'480 L',conso:'≈ 6,5 L/100 km'},eq:['Climatisation','Bluetooth et USB','Caméra de recul','Régulateur de vitesse','Direction assistée','Airbags'],c1:'#2b2d33',c2:'#08090b'},
+  {id:'m17',ph:'m17.jpg',nom:'Kia Morning',an:2017,cat:'Citadine',jour:30000,remise:25000,video:'v-m17.mp4',media:[{src:'m17.jpg',l:'Extérieur'},{src:'',l:'Intérieur'},{src:'',l:'Tableau de bord'},{src:'',l:'Coffre'}],sp:{boite:'Automatique',carb:'Essence',moteur:'1.0 L',portes:'5 portes',coffre:'200 L',conso:'≈ 5 L/100 km'},eq:['Climatisation','Radio USB et Bluetooth','Direction assistée','Vitres électriques','Airbags'],c1:'#f7f8fa',c2:'#aeb4bd'},
+  {id:'m15',ph:'m15.jpg',nom:'Kia Morning',an:2015,cat:'Citadine',jour:30000,remise:25000,video:'v-m15.mp4',media:[{src:'m15.jpg',l:'Extérieur'},{src:'',l:'Intérieur'},{src:'',l:'Tableau de bord'},{src:'',l:'Coffre'}],sp:{boite:'Automatique',carb:'Essence',moteur:'1.0 L',portes:'5 portes',coffre:'200 L',conso:'≈ 5 L/100 km'},eq:['Climatisation','Radio USB','Direction assistée','Vitres électriques','Airbags'],c1:'#d9dde3',c2:'#6b717b'}
+];
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString('fr-FR').replace(/\s/g,' ')+' FCFA';
+const total=(c,d)=>(c.remise&&d>=3?c.remise:c.jour)*d;
+let uid=0;window._shine={CARS,fmt,total};
+function car(c,anim){
+  const u='g'+(uid++),sed=c.cat==='Berline';
+  const body=sed
+    ?'M40 168C40 140 52 128 80 124L190 112C220 84 262 66 320 64C370 63 410 72 440 100L520 112C556 118 566 136 566 158L566 168C566 174 560 178 554 178L500 178A40 40 0 0 0 420 178L180 178A40 40 0 0 0 100 178L50 178C44 178 40 174 40 168Z'
+    :'M70 168C70 138 78 126 100 120L170 108C196 72 230 52 300 50C360 49 404 54 432 80C462 104 510 112 528 130C536 140 538 152 538 166L538 170C538 175 533 178 528 178L488 178A40 40 0 0 0 408 178L192 178A40 40 0 0 0 112 178L78 178C73 178 70 174 70 168Z';
+  const glass=sed?'M205 114C232 90 268 76 318 75C362 75 396 84 420 104L428 112Z':'M184 108C206 78 236 60 298 59C350 58 398 62 424 84L446 104Z';
+  const pillar=sed?318:300, wx=sed?[140,460]:[152,448], head=sed?[548,128]:[524,128], tail=sed?[46,140]:[74,134];
+  const spokes=Array.from({length:5},(_,i)=>`<rect x="-3.5" y="-22" width="7" height="22" rx="3" fill="url(#${u}r)" transform="rotate(${i*72})"/>`).join('');
+  const wheel=x=>`<g transform="translate(${x} 178)"><circle r="35" fill="#0a0a0a"/><circle r="27" fill="#1b1c20"/>${spokes}<circle r="24" fill="none" stroke="#b9bec7" stroke-width="2.5"/><circle r="6" fill="#d6dae0"/></g>`;
+  return `<svg viewBox="0 0 600 236" role="img" aria-label="${c.nom} ${c.an}">
+  <defs><linearGradient id="${u}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c.c1}"/><stop offset="1" stop-color="${c.c2}"/></linearGradient>
+  <linearGradient id="${u}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b4656"/><stop offset="1" stop-color="#0b0e14"/></linearGradient>
+  <radialGradient id="${u}r"><stop offset="0" stop-color="#eef0f3"/><stop offset="1" stop-color="#8a9099"/></radialGradient>
+  <radialGradient id="${u}s"><stop offset="0" stop-color="#000" stop-opacity=".85"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+  <radialGradient id="${u}p"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs>
+  <ellipse cx="300" cy="216" rx="290" ry="22" fill="url(#${u}p)"/>
+  <ellipse cx="300" cy="212" rx="250" ry="12" fill="url(#${u}s)"/>
+  <g class="${anim?'carin':''}">
+  <path d="${body}" fill="url(#${u}b)" stroke="rgba(0,0,0,.35)" stroke-width="1.2"/>
+  <path d="${glass}" fill="url(#${u}g)"/>
+  <path d="${sed?'M250 112L290 70L306 70L266 112Z':'M232 104L268 62L282 62L246 104Z'}" fill="#fff" opacity=".12"/>
+  <rect x="${pillar-4}" y="56" width="8" height="58" fill="${c.c2}"/>
+  <path d="${sed?'M58 138Q300 124 556 132':'M84 136Q300 122 532 130'}" stroke="#fff" stroke-opacity=".45" stroke-width="2" fill="none"/>
+  <path d="M${pillar} 118V172M${sed?212:196} 118V172" stroke="#000" stroke-opacity=".3" stroke-width="1.5"/>
+  <ellipse cx="${head[0]}" cy="${head[1]}" rx="16" ry="6" fill="#fff8d6"/><ellipse cx="${head[0]+18}" cy="${head[1]}" rx="40" ry="14" fill="#fff3b0" opacity=".12"/>
+  <rect x="${tail[0]}" y="${tail[1]}" width="10" height="12" rx="3" fill="#d2202f"/>
+  ${wheel(wx[0])}${wheel(wx[1])}</g></svg>`;
+}
+{const T=['Sans caution','Livraison à domicile','Boîte automatique','Paiement Airtel Money','Port-Gentil','Prix clair','Contrat signé à la livraison'];const h=T.map(t=>`<span>${t}</span>`).join('');$('tick').innerHTML=h+h+h+h;
+ const hd=document.querySelector('header'),mb=$('mbar');const onS=()=>{hd.classList.toggle('solid',scrollY>60);mb.classList.toggle('on',scrollY>innerHeight*.8);const cf=$('cfab');if(cf)cf.classList.toggle('lab',scrollY>innerHeight*.5);$('prog').style.width=(100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight))+'%';};addEventListener('scroll',onS,{passive:true});onS();
+ document.querySelectorAll('section.band h2,section.band .sub,.fleet,.tabs,.why>div,.route>div,.rules,details,.cta .wrap>*').forEach((e,i)=>{e.classList.add('rv');});
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+ const rt=document.querySelector('.route');new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){rt.classList.add('go');o.disconnect();}}),{threshold:.4}).observe(rt);
+ document.querySelectorAll('.why>div,.route>div').forEach((e,i)=>e.style.transitionDelay=(i%4)*90+'ms');
+ const so=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;so.unobserve(e.target);const b=e.target,to=+b.dataset.n,em=b.querySelector('em'),t0=performance.now();const st=n=>{const t=Math.min(1,(n-t0)/1400),v=Math.round(to*(1-Math.pow(1-t,3)));b.firstChild.textContent=v.toLocaleString('fr-FR').replace(/\u202f|\u00a0/g,' ');if(t<1)requestAnimationFrame(st);};requestAnimationFrame(st);}),{threshold:.5});document.querySelectorAll('.stats b').forEach(b=>so.observe(b));}
+$('voiture').innerHTML='<option value="" selected disabled>Choisir une voiture</option>'+CARS.map(c=>`<option value="${c.id}">${c.nom} ${c.an} · ${fmt(c.jour)}/jour${c.remise?' ('+fmt(c.remise)+' dès 3 jours)':''}</option>`).join('');
+$('voiture').value='';
+const iso=d=>d.toISOString().slice(0,10),t0=new Date();
+const add=n=>{const d=new Date(t0);d.setDate(d.getDate()+n);return iso(d)};
+$('debut').min=add(0);$('fin').min=add(1);
+$('debut').addEventListener('change',()=>{const d=$('debut').value;if(d){const n=new Date(d);n.setDate(n.getDate()+1);$('fin').min=n.toISOString().slice(0,10);if($('fin').value&&$('fin').value<=d)$('fin').value='';}});
+function update(){
+  const c=CARS.find(x=>x.id===$('voiture').value);
+  const ok=c&&$('debut').value&&$('fin').value&&$('fin').value>$('debut').value;
+  $('next').disabled=!ok;$('next').style.opacity=ok?1:.5;$('next').style.cursor=ok?'pointer':'not-allowed';
+  if(!ok){$('prix').textContent='—';$('detail').textContent=!c?'Choisissez une voiture':'Choisissez vos dates';if(!c||!$('debut').value||!$('fin').value){}return;}
+  let d=Math.round((new Date($('fin').value)-new Date($('debut').value))/864e5);if(!(d>=1))d=1;
+  const t=total(c,d);
+  $('prix').textContent=fmt(t);
+  $('detail').textContent=`${d} jour${d>1?'s':''}`+(c.remise&&d>=3?` × ${fmt(c.remise)} (tarif 3 jours et plus)`:` × ${fmt(c.jour)}`);
+  const fr=s=>new Date(s).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+  const v=id=>$(id).value.trim();
+  const msg=`Bonjour SHINE LOCATION AUTO, je souhaite réserver la ${c.nom} ${c.an} du ${fr(v('debut'))} au ${fr(v('fin'))} (${d} jour${d>1?'s':''}, ${fmt(t)}).`
+    +(v('nom')?`\nNom : ${v('nom')}`:'')+(v('tel')?`\nTéléphone : ${v('tel')}`:'')+(v('adresse')?`\nLivraison : ${v('adresse')}`:'');
+  window._bk={c,d,t,debut:v('debut'),fin:v('fin'),fr};
+}
+['voiture','debut','fin','nom','tel','adresse'].forEach(id=>{$(id).addEventListener('input',update);$(id).addEventListener('change',update);});
+const LOC={set:false,lat:0,lng:0,map:null};
+const geoOK=()=>{try{const fp=document.featurePolicy||document.permissionsPolicy;if(fp&&fp.allowsFeature&&!fp.allowsFeature('geolocation'))return false;}catch(e){}return !!navigator.geolocation&&isSecureContext;};
+function locInit(){if(LOC.map||!window.SMap)return;const T=$('locTxt'),box=$('loc'),me=$('locMe');let geo=geoOK();me.hidden=!geo;
+  const say=()=>{T.innerHTML=LOC.set?'<b>Point de livraison enregistré.</b> Vous pouvez encore déplacer la carte pour l\'ajuster.':'Déplacez la carte pour poser le repère là où on doit vous livrer. C\'est facultatif, mais ça évite de chercher.';};
+  const refresh=()=>{const mapOK=!LOC.nomap;$('locMap').hidden=!mapOK;me.hidden=!geo;box.hidden=!mapOK&&!geo&&!LOC.gps;if(!mapOK&&!LOC.gps){LOC.set=false;T.textContent='Appuyez sur « Me localiser » pour nous envoyer votre position. C\'est facultatif.';}};
+  LOC.map=SMap($('locMap'),{pin:true,zoom:14,onMove:(c,end)=>{if(LOC.nomap||!LOC.ready)return;LOC.lat=c.lat;LOC.lng=c.lng;if(end&&!LOC.set){LOC.set=true;say();}}});
+  /* la carte ne s'affiche que si son fond se charge vraiment */
+  let n=0;const chk=setInterval(()=>{n++;const ok=$('locMap').querySelector('img.ok');if(ok){clearInterval(chk);LOC.ready=true;LOC.nomap=false;box.hidden=false;LOC.map.redraw();refresh();say();}else if(!LOC.map.available()||n>24){clearInterval(chk);LOC.nomap=true;refresh();}},250);
+  box.hidden=false;box.style.cssText='position:absolute;visibility:hidden;width:600px;pointer-events:none';const show=setInterval(()=>{if(LOC.ready||LOC.nomap){clearInterval(show);box.style.cssText='';}},120);
+  me.addEventListener('click',async()=>{me.disabled=true;try{const p=await SMap.locate();LOC.map.setView(p.lat,p.lng,17);LOC.lat=p.lat;LOC.lng=p.lng;LOC.set=true;LOC.gps=true;if(LOC.nomap)T.innerHTML='<b>Votre position est enregistrée pour la livraison.</b>';else say();}catch(e){geo=false;if(LOC.nomap){box.hidden=true;}else{me.hidden=true;T.textContent='La localisation automatique n\'est pas disponible ici. Déplacez la carte à la main pour poser le repère.';}}me.disabled=false;});}
+$('next').addEventListener('click',()=>{$('more').hidden=false;$('next').hidden=true;locInit();$('nom').focus();});
+$('reserver').addEventListener('submit',e=>e.preventDefault());
+let DBP=null;try{DBP=window.claude?.use?.('db')??null;}catch(e){}
+$('send').addEventListener('click',async()=>{
+  let bad=false;['nom','tel','adresse'].forEach(id=>{const k=!$(id).value.trim();$(id).classList.toggle('err',k);bad=bad||k;});
+  if(bad||!window._bk){$('nom').value.trim()?($('tel').value.trim()?$('adresse').focus():$('tel').focus()):$('nom').focus();return;}
+  const b=window._bk,ref='SLA-'+Date.now().toString(36).slice(-5).toUpperCase(),esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const nom=$('nom').value.trim(),tel=$('tel').value.trim(),adresse=$('adresse').value.trim(),email=$('email').value.trim();
+  $('okRef').textContent='N° '+ref;$('okNom').textContent=nom;$('okTel').textContent=tel;
+  $('okList').innerHTML=[['Voiture',b.c.nom+' '+b.c.an],['Du',b.fr(b.debut)],['Au',b.fr(b.fin)],['Durée',b.d+' jour'+(b.d>1?'s':'')],['Livraison',adresse],['Total',fmt(b.t)]].map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('');
+  $('okWa').href='https://wa.me/24177312923?text='+encodeURIComponent(`Bonjour SHINE LOCATION AUTO, je viens de réserver sur le site.\nRéservation ${ref}\n${b.c.nom} ${b.c.an} du ${b.fr(b.debut)} au ${b.fr(b.fin)} (${b.d} jour${b.d>1?'s':''}, ${fmt(b.t)})\nNom : ${nom}\nTéléphone : ${tel}\nLivraison : ${adresse}`+(LOC.set?`\nPosition : https://maps.google.com/?q=${LOC.lat.toFixed(6)},${LOC.lng.toFixed(6)}`:''));
+  $('okm').classList.add('on');
+  const rq={ref,client:nom,tel,...(email?{email}:{}),adresse,...(LOC.set?{lat:+LOC.lat.toFixed(6),lng:+LOC.lng.toFixed(6)}:{}),carId:b.c.id,start:b.debut,end:b.fin,days:b.d,total:b.t,created:new Date().toISOString(),status:'nouvelle'};
+  let sent=false;try{const db=await DBP;if(db){await db.collection('requests').doc(ref).set(rq);sent=true;}}catch(e){}
+  if(!sent)try{const q=JSON.parse(localStorage.getItem('shine_requests_queue')||'[]');q.push(rq);localStorage.setItem('shine_requests_queue',JSON.stringify(q));}catch(e){}
+});
+$('okClose').addEventListener('click',()=>{$('okm').classList.remove('on');['nom','tel','email','adresse','debut','fin'].forEach(id=>$(id).value='');$('voiture').value='';$('more').hidden=true;$('next').hidden=false;LOC.set=false;update();scrollTo({top:0,behavior:'smooth'});});
+['nom','tel','adresse'].forEach(id=>$(id).addEventListener('input',()=>$(id).classList.remove('err')));
+function showMedia(c,i){
+  const main=$('showMain'),th=$('thumbs');
+  if(i==='v'&&!c.video)i=0;
+  if(i==='v')main.innerHTML=/youtu/.test(c.video)?`<a class="vcard" href="${c.video}" target="_blank" rel="noopener"><img src="${c.media[0].src}" alt=""><span class="vplay"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="vtxt"><b>Voir la vidéo de présentation</b><small>${c.nom} ${c.an}, extérieur et intérieur</small></span></a>`:`<video src="${c.video}" poster="${c.media[0].src}" controls playsinline muted autoplay loop preload="metadata"></video>`;
+  else{const m=c.media[i];main.innerHTML=m.src?`<img class="carin" src="${m.src}" alt="${c.nom} ${c.an}, ${m.l}">`:`<div class="soon"><div><b>${m.l}</b><span>Photo de la ${c.nom} ${c.an} à venir</span></div></div>`;}
+  th.innerHTML=`<button aria-selected="${i==='v'}" data-m="v"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><small>${c.video?'Vidéo':'Vidéo à venir'}</small></button>`+c.media.map((m,k)=>`<button aria-selected="${i===k}" data-m="${k}">${m.src?`<img src="${m.src}" alt="">`:`<span class="ph">bientôt</span>`}<small>${m.l}</small></button>`).join('');
+  th.onclick=e=>{const b=e.target.closest('[data-m]');if(b)showMedia(c,b.dataset.m==='v'?'v':+b.dataset.m);};
+}
+function pick(id){
+  const c=CARS.find(x=>x.id===id);
+  document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.id===id));
+  showMedia(c,'v');
+  $('fName').innerHTML=`${c.nom} <span class="gold">${c.an}</span>`;
+  $('fSpecs').innerHTML=[['Catégorie',c.cat],['Places','5'],['Boîte',c.sp.boite],['Carburant',c.sp.carb],['Moteur',c.sp.moteur],['Portes',c.sp.portes],['Coffre',c.sp.coffre],['Consommation',c.sp.conso]].map(([k,v])=>`<div><small>${k}</small><b>${v}</b></div>`).join('');
+  $('fEq').innerHTML=c.eq.map(e=>`<span>${e}</span>`).join('')+'<span>Livraison incluse à Port-Gentil</span>';
+  $('fRates').innerHTML=[1,3,7].map(d=>`<tr><td>${d} jour${d>1?'s':''}</td><td>${fmt(total(c,d))}</td></tr>`).join('');
+  window._car=id;
+}
+$('tabs').innerHTML=CARS.map(c=>`<button class="tab" role="tab" data-id="${c.id}"><img src="${c.ph}" alt="" loading="lazy"><em>Sélectionnée</em><div><b><small>${c.cat}</small>${c.nom} ${c.an}</b><span>${fmt(c.jour)} / jour</span></div></button>`).join('');
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;pick(b.dataset.id);$('voiture').value=b.dataset.id;update();const f=document.querySelector('.fleet'),y=f.getBoundingClientRect().top+scrollY-(document.querySelector('header').offsetHeight+16);scrollTo({top:y,behavior:'smooth'});});
+function goBook(id){if(id){$('voiture').value=id;update();}const f=$('reserver'),h=document.querySelector('header').offsetHeight;scrollTo({top:Math.max(0,f.getBoundingClientRect().top+scrollY-h-24),behavior:'smooth'});f.classList.remove('flash');void f.offsetWidth;f.classList.add('flash');
+  setTimeout(()=>{const d=f.getBoundingClientRect().top-h-24;if(Math.abs(d)>40)scrollTo({top:Math.max(0,scrollY+d),behavior:'smooth'});},1100);
+  setTimeout(()=>{const t=!$('voiture').value?$('voiture'):!$('debut').value?$('debut'):!$('fin').value?$('fin'):$('more').hidden?$('next'):$('nom');try{t.focus({preventScroll:true});}catch(e){}},650);}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href="#reserver"]');if(!a)return;e.preventDefault();goBook(a.id==='fBook'?window._car:null);});
+pick('k3');update();
+}
+</script>
+<script>
+{
+const {CARS,fmt,total}=window._shine,$=id=>document.getElementById(id);
+const TEL='077 31 29 23',WA='https://wa.me/24177312923',CALL='tel:+24177312923';
+const norm=t=>t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+const A={book:['Réserver maintenant','#reserver',''],wa:['Écrire sur WhatsApp',WA,'w'],call:['Appeler le '+TEL,CALL,'g'],cars:['Voir les voitures','#flotte','g']};
+const NUM={un:1,une:1,deux:2,trois:3,quatre:4,cinq:5,six:6,sept:7,huit:8,neuf:9,dix:10,quinze:15,vingt:20,trente:30};
+function days(q){let m=q.match(/(\d+|un|une|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|quinze|vingt|trente)\s*(jour|j\b|nuit|semaine|mois)/);
+  if(!m){if(/\b(une|la) semaine\b/.test(q))return 7;if(/\b(un|le) mois\b/.test(q))return 30;if(/week ?end/.test(q))return 2;return 0;}
+  const n=NUM[m[1]]||+m[1];return n*(m[2]==='semaine'?7:m[2]==='mois'?30:1);}
+const whichCar=q=>/k3|berline/.test(q)?[CARS[0]]:/2017|grise/.test(q)?[CARS[1]]:/2015|beige/.test(q)?[CARS[2]]:/morning|citadine|petite/.test(q)?[CARS[1]]:null;
+const priceLine=(c,d)=>`<b>${c.nom}${c.id==='k3'?' '+c.an:''}</b> : ${fmt(total(c,d))} pour ${d} jour${d>1?'s':''}`+(c.remise&&d>=3?` (${fmt(c.remise)} par jour)`:'');
+const tarif=()=>`Voici nos prix par jour :<br><b>Kia K3 2021</b> : ${fmt(40000)}<br><b>Kia Morning</b> (2015 ou 2017) : ${fmt(30000)} pour 1 ou 2 jours, et ${fmt(25000)} par jour dès 3 jours.<br>Dites-moi par exemple « Morning 5 jours » et je vous calcule le total.`;
+const RULES=[
+ [/\b(bonjour|bonsoir|salut|bjr|slt|cc|coucou|hello|allo)\b/,()=>['Bonjour ! Je suis l’assistant de Shine Location Auto. Posez-moi votre question sur les prix, la livraison, le paiement ou la réservation.']],
+ [/caution|garantie|depot|acompte|avance/,()=>['Aucune caution n’est demandée. Il n’y a pas non plus de paiement avant que l’agence vous ait appelé pour confirmer.']],
+ [/livr|domicile|amene|apporte|recuper|deplac|aeroport|hotel/,()=>['On vous amène la voiture à l’adresse que vous indiquez à Port-Gentil, au jour prévu. Vous la vérifiez, vous signez le contrat et elle est à vous. Vous donnez l’adresse au moment de réserver.',['book']]],
+ [/pay|paie|airtel|moov|espece|cash|liquide|carte|virement|regle/,q=>[/moov|espece|cash|liquide|carte|virement/.test(q)?'Le paiement se fait par <b>Airtel Money</b>. Pour un autre moyen, le mieux est de voir directement avec l’agence.':'Le paiement se fait par <b>Airtel Money</b>. Le montant affiché à la réservation est celui que vous payez, et l’agence vous le confirme par téléphone avant la livraison.',/moov|espece|cash|liquide|carte|virement/.test(q)?['wa','call']:null]],
+ [/permis|age\b|ans\b|document|papier|piece|condition|faut il|besoin de quoi|dossier|cni|passeport/,()=>['Il faut avoir <b>18 ans</b> ou plus et un <b>permis de conduire valide</b>. Le contrat se signe à la livraison. Pas de caution.']],
+ [/carbur|essence|plein|gasoil|diesel|conso/,()=>['Les trois voitures roulent à l’essence. Vous rendez la voiture avec le même niveau d’essence qu’au départ. Côté consommation, comptez environ 5 L/100 km pour la Morning et 6,5 L/100 km pour la K3.']],
+ [/libreville|lambarene|omboue|hors de|quitter|sortir de|voyage|province|autre ville|kilometr/,()=>['Pour sortir de Port-Gentil avec la voiture ou pour le kilométrage, je préfère que l’agence vous réponde elle-même.',['wa','call']]],
+ [/accident|panne|assurance|creva|vol\b|amende|degat|rayure|retard/,()=>['Pour l’assurance, une panne ou un accident, les règles sont écrites dans le contrat signé à la livraison. L’agence vous les explique volontiers avant de réserver.',['wa','call']]],
+ [/horaire|heure|ouvert|ferme|dimanche|samedi|week ?end|ferie/,()=>['L’heure de livraison se fixe avec l’agence quand elle vous appelle pour confirmer. Pour les horaires d’ouverture, le plus sûr est de lui demander directement.',['wa','call']]],
+ [/chauffeur|conducteur fourni/,()=>['Nos locations se font sans chauffeur : c’est vous qui conduisez.']],
+ [/boite|automatique|manuel|vitesse/,()=>['Toutes nos voitures ont une boîte automatique.']],
+ [/clim|bluetooth|usb|camera|equipement|option|place|coffre|bagage|siege/,q=>{const cs=whichCar(q)||CARS;return [cs.map(c=>`<b>${c.nom} ${c.an}</b> : 5 places, coffre ${c.sp.coffre}, ${c.eq.join(', ').toLowerCase()}.`).join('<br>'),['cars']];}],
+ [/annul|modif|chang|report|prolong|rallong/,()=>['Pour annuler, modifier ou prolonger une réservation, contactez directement l’agence en donnant votre numéro de réservation (il commence par SLA).',['wa','call']]],
+ [/reserv|louer|comment faire|comment ca marche|commander|prendre une voiture|je veux une/,()=>['C’est simple : vous choisissez la voiture et vos dates, vous laissez votre nom, votre téléphone et l’adresse de livraison, puis vous confirmez. L’agence vous appelle ensuite pour fixer l’heure de livraison.',['book']]],
+ [/dispo|\blibre\b|voiture|vehicule|modele|flotte|gamme|quelles? auto|kia|morning|k3/,q=>[/dispo|\blibre\b/.test(q)?'Pour la disponibilité, choisissez la voiture et vos dates dans la réservation : l’agence vous confirme par téléphone juste après.':'Nous avons trois voitures, toutes automatiques et 5 places : la <b>Kia K3 2021</b> (berline), la <b>Kia Morning 2017</b> et la <b>Kia Morning 2015</b> (citadines).',/dispo|\blibre\b/.test(q)?['book']:['cars','book']]],
+ [/contact|telephone|numero|appel|joindre|whatsapp|adresse|ou etes|ou se trouve|situe|agence|localis|quartier/,()=>['L’agence est au <b>Quartier PG2, Port-Gentil</b>. Vous pouvez nous joindre par téléphone ou WhatsApp au <b>'+TEL+'</b>.',['wa','call']]],
+ [/merci|super|parfait|d accord|ok\b|top|genial/,()=>['Avec plaisir. Si vous avez une autre question, je suis là.']],
+ [/au revoir|bye|a bientot|bonne journee|bonne soiree/,()=>['Merci de votre visite, à bientôt chez Shine Location Auto.']]
+];
+const PRICE=/prix|tarif|combien|cout|coute|cher|montant|total|remise|reduc|promo|devis/;
+function answer(raw){const q=norm(raw),d=days(q),cs=whichCar(q);
+  if(d>0&&(PRICE.test(q)||cs||q.split(' ').length<=4)){const list=cs||[CARS[0],CARS[1]];
+    return [list.map(c=>priceLine(c,d)).join('<br>')+(cs?'':'<br>Les deux Morning sont au même prix.')+'<br>Sans caution, livraison comprise à Port-Gentil.',['book']];}
+  if(PRICE.test(q)){if(/remise|reduc|promo/.test(q))return ['La Morning passe de '+fmt(30000)+' à <b>'+fmt(25000)+' par jour</b> dès que vous la louez 3 jours ou plus. Par exemple, 3 jours coûtent '+fmt(75000)+'. La K3 est à '+fmt(40000)+' par jour.',['book']];return [tarif(),['book']];}
+  for(const [re,fn] of RULES)if(re.test(q))return fn(q);
+  return ['Je préfère ne pas vous répondre de travers sur ce point. L’agence vous répondra directement, par WhatsApp ou par téléphone au <b>'+TEL+'</b>.',['wa','call']];}
+const log=$('clog'),chat=$('chat'),fab=$('cfab');
+function add(html,who,acts){const m=document.createElement('div');m.className='cm '+who;
+  if(who==='u')m.textContent=html;else{m.innerHTML=html;if(acts&&acts.length){const a=document.createElement('div');a.className='acts';a.innerHTML=acts.map(k=>{const [l,h,c]=A[k];return `<a class="${c}" href="${h}"${h[0]==='#'?' data-go':' target="_blank" rel="noopener"'}>${l}</a>`;}).join('');m.appendChild(a);}}
+  log.appendChild(m);log.scrollTop=log.scrollHeight;return m;}
+function ask(t){t=t.trim();if(!t)return;add(t,'u');const ty=add('<span></span><span></span><span></span>','b t');
+  setTimeout(()=>{ty.remove();const [h,a]=answer(t);add(h,'b',a);},650);}
+$('cq').innerHTML=['Quels sont les prix ?','Faut-il une caution ?','Comment se passe la livraison ?','Comment payer ?','Quels documents ?','Comment réserver ?','Parler à l’agence'].map(t=>`<button type="button">${t}</button>`).join('');
+$('cq').addEventListener('click',e=>{const b=e.target.closest('button');if(b)ask(b.textContent==='Parler à l’agence'?'contact':b.textContent);});
+$('cform').addEventListener('submit',e=>{e.preventDefault();const i=$('cin');ask(i.value);i.value='';});
+log.addEventListener('click',e=>{if(e.target.closest('[data-go]'))open(false);});
+let greeted=false;
+function open(on){chat.classList.toggle('on',on);fab.style.display=on?'none':'';const w=document.querySelector('.fab');if(w&&innerWidth<=860)w.style.display=on?'none':'';
+  if(on){const i=fab.querySelector('i');if(i)i.remove();if(!greeted){greeted=true;add('Bonjour ! Je suis l’assistant de Shine Location Auto. Je réponds tout de suite à vos questions sur les prix, la livraison, le paiement ou la réservation.','b');}
+    if(innerWidth>860)$('cin').focus();}}
+fab.addEventListener('click',()=>open(true));$('cx').addEventListener('click',()=>open(false));
+addEventListener('keydown',e=>{if(e.key==='Escape')open(false);});
+}
+</script>
+
+</body>
+</html>
