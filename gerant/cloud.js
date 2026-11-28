@@ -45,6 +45,7 @@ const assets={
   async upload(file,o){const type=(o&&o.type)||file.type||'application/octet-stream',ext=((file.name||'').match(/\.([a-z0-9]{1,5})$/i)||[,type.split('/')[1]||'bin'])[1].toLowerCase(),id='f'+Date.now().toString(36)+Math.random().toString(36).slice(2,8)+'.'+ext;
     await api('/storage/v1/object/'+BUCKET+'/'+id,{method:'POST',headers:{'Content-Type':type,'x-upsert':'false'},body:file});return{id,url:await sign(id),sizeBytes:file.size,contentType:type};},
   async delete(id){await api('/storage/v1/object/'+BUCKET+'/'+id.split('/').map(encodeURIComponent).join('/'),{method:'DELETE'});signed.delete(id);},
+  async link(id,seconds){const r=await api('/storage/v1/object/sign/'+BUCKET+'/'+id.split('/').map(encodeURIComponent).join('/'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({expiresIn:seconds||86400})});const j=await r.json();return URLB+'/storage/v1'+(j.signedURL||j.signedUrl);},
   async list(){return{assets:[],usage:{}};}};
 const PIX='data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
 function fix(el){for(const a of ['src','href']){const v=el.getAttribute&&el.getAttribute(a);if(v&&v.indexOf('/_blob/')===0){const id=decodeURIComponent(v.slice(7));el.setAttribute(a,a==='src'?PIX:'#');el.dataset.blob=id;sign(id).then(u=>{if(el.dataset.blob===id)el.setAttribute(a,u);}).catch(()=>{});}}}

@@ -932,14 +932,7 @@ function renderFiche(){const b=S.bookings.find(x=>x.id===fId);if(!b)return;rende
 $('fBody').addEventListener('click',async e=>{const t=e.target.closest('[data-fk]');if(!t)return;e.preventDefault();const b=S.bookings.find(x=>x.id===fId);if(!b)return;const c=car(b.carId),a=t.dataset.fk;
   if(a==='contrat'){close();return openContrat(b.id);}
   if(a==='dossier'){close();return DOS.open(DOS.ckey(b));}
-  if(a==='send'){if(t.disabled)return;t.disabled=true;const old=t.textContent,via=t.dataset.via;t.textContent='Préparation du contrat…';
-    const msg=`Bonjour ${b.client}, ici SHINE LOCATION AUTO. Voici le contrat de location n° ${kRef(b)} pour la ${c.nom} ${c.annee}, du ${longDate(b.start)} au ${longDate(addDays(b.start,b.days))} (${fmt(b.total)}). Merci de le remplir, de le signer et de nous le renvoyer.`,name=`Contrat ${kRef(b)} ${b.client}.pdf`.replace(/[^\w .\-éèêàçôîûÉ]/g,'');
-    try{const bytes=await contratPdf(b);let shared=false;
-      try{const file=new File([bytes],name,{type:'application/pdf'});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:msg,title:'Contrat '+kRef(b)});shared=true;}}catch(x){if(x&&x.name==='AbortError'){t.disabled=false;t.textContent=old;return;}}
-      if(shared)toast('Contrat partagé');
-      else{await saveFile(name,bytes);const num=waNum(b.tel);const url=via==='wa'?`https://wa.me/${num}?text=${encodeURIComponent(msg)}`:`mailto:${encodeURIComponent(b.email)}?subject=${encodeURIComponent('Contrat de location '+kRef(b)+' - SHINE LOCATION AUTO')}&body=${encodeURIComponent(msg)}`;window.open(url,'_blank','noopener');toast('Contrat téléchargé : joins le fichier au message');}}
-    catch(x){toast('Impossible de préparer le contrat, réessaie');}
-    t.disabled=false;t.textContent=old;return;}
+  if(a==='send')return sendContrat(b,t.dataset.via,t);
   if(DOS.ficheAct(a,b,t))return;
   if(t._busy)return;t._busy=true;const val={...(b.val||{})},st=fsteps(b);
   try{
@@ -1026,15 +1019,27 @@ async function contratPdf(b){
   set('prix_jour',Math.round(b.total/b.days).toLocaleString('fr-FR').replace(/\s/g,' '));set('total',b.total.toLocaleString('fr-FR').replace(/\s/g,' '));
   const l=S.cash.find(x=>x.bookingId===b.id);if(l){try{f.getCheckBox(l.mode==='especes'?'pay_especes':'pay_airtel').check();}catch(e){}}
   return await doc.save();}
+async function sendContrat(b,via,t){if(t.disabled)return;t.disabled=true;const old=t.textContent,c=car(b.carId);t.textContent='Préparation du contrat…';
+  let msg=`Bonjour ${b.client}, ici SHINE LOCATION AUTO. Voici le contrat de location n° ${kRef(b)} pour la ${c.nom} ${c.annee}, du ${longDate(b.start)} au ${longDate(addDays(b.start,b.days))} (${fmt(b.total)}). Merci de le remplir, de le signer et de nous le renvoyer. Vous pouvez le remplir directement sur votre téléphone ou l'imprimer.`;
+  const name=`Contrat ${kRef(b)} ${b.client}.pdf`.replace(/[^\w .\-éèêàçôîûÉ]/g,''),num=waNum(b.tel);
+  const w=via==='wa'?window.open('','_blank'):null;
+  try{const bytes=await contratPdf(b);if(ASSETS===undefined)ASSETS=await capUse('assets');let link='';
+    if(ASSETS&&ASSETS.link){try{const r=await ASSETS.upload(new File([bytes],name,{type:'application/pdf'}),{type:'application/pdf'});link=await ASSETS.link(r.id,45*86400);const prev=b.envoi,nb={...b,envoi:{id:r.id,date:today,via}};delete nb.id;await write('bookings',b.id,nb);try{if(prev)await ASSETS.delete(prev.id);}catch(x){}}catch(x){link='';}}
+    if(link)msg+=`\n\nVotre contrat (PDF) : ${link}`;else await saveFile(name,bytes);
+    const url=via==='wa'?`https://wa.me/${num}?text=${encodeURIComponent(msg)}`:`mailto:${encodeURIComponent(b.email)}?subject=${encodeURIComponent('Contrat de location '+kRef(b)+' - SHINE LOCATION AUTO')}&body=${encodeURIComponent(msg)}`;
+    if(w)w.location.href=url;else if(via==='wa')window.open(url,'_blank');else location.href=url;
+    toast(link?'Message prêt, avec le lien vers le contrat':'Contrat téléchargé : joins le fichier au message');}
+  catch(x){if(w)w.close();toast('Impossible de préparer le contrat, réessaie');}
+  t.disabled=false;t.textContent=old;}
 function openContrat(id){kId=id;renderContrat();open('mContrat');}
 function renderContrat(){const b=S.bookings.find(x=>x.id===kId);if(!b)return;const c=car(b.carId),k=b.contrat,num=waNum(b.tel);
   const msg=`Bonjour ${b.client}, ici SHINE LOCATION AUTO. Voici le contrat de location n° ${kRef(b)} pour la ${c.nom} ${c.annee}, du ${longDate(b.start)} au ${longDate(addDays(b.start,b.days))} (${fmt(b.total)}). Merci de le remplir, de le signer et de nous le renvoyer. Vous pouvez le remplir directement sur votre téléphone ou l'imprimer.`;
   $('kBody').innerHTML=`<div class="kc"><dl class="recap"><dt>Contrat n°</dt><dd>${esc(kRef(b))}</dd><dt>Client</dt><dd>${esc(b.client)}${b.tel?' · '+esc(b.tel):''}${b.email?' · '+esc(b.email):''}</dd><dt>Voiture</dt><dd>${esc(c.nom)} ${c.annee}</dd><dt>Période</dt><dd>${fdate(b.start)} → ${fdate(addDays(b.start,b.days))}, ${b.days} jour${b.days>1?'s':''}</dd><dt>Total</dt><dd>${fmt(b.total)}</dd></dl></div>
   <div class="kc"><h4><i>1</i>Préparer le contrat</h4><p>Le PDF est déjà rempli avec les informations de cette réservation. Le client complète le reste à l'écran ou au stylo.</p>
     <div class="acts"><button type="button" class="p" data-k="fill">Télécharger le contrat pré-rempli</button><button type="button" data-k="blank">Contrat vierge</button></div></div>
-  <div class="kc"><h4><i>2</i>L'envoyer au client</h4><p>Le message s'ouvre déjà écrit. Joins-y le PDF que tu viens de télécharger. Pour le remettre en main propre, imprime simplement le PDF.</p>
-    <div class="acts">${num?`<a class="w" target="_blank" rel="noopener" href="https://wa.me/${num}?text=${encodeURIComponent(msg)}">WhatsApp</a>`:'<span style="font-size:13px;color:var(--mute);align-self:center">Ajoute le téléphone du client pour WhatsApp</span>'}
-    ${b.email?`<a target="_blank" rel="noopener" href="mailto:${encodeURIComponent(b.email)}?subject=${encodeURIComponent('Contrat de location '+kRef(b)+' - SHINE LOCATION AUTO')}&body=${encodeURIComponent(msg)}">E-mail</a>`:`<button type="button" data-k="mail">Ajouter son e-mail</button>`}</div></div>
+  <div class="kc"><h4><i>2</i>L'envoyer au client</h4><p>Le message s'ouvre déjà écrit, avec le contrat. Il te reste à appuyer sur envoyer. Pour le remettre en main propre, imprime simplement le PDF.</p>
+    <div class="acts">${num?`<button type="button" class="w" data-k="swa">WhatsApp</button>`:'<span style="font-size:13px;color:var(--mute);align-self:center">Ajoute le téléphone du client pour WhatsApp</span>'}
+    ${b.email?`<button type="button" data-k="smail">E-mail</button>`:`<button type="button" data-k="mail">Ajouter son e-mail</button>`}</div></div>
   <div class="kc"><h4><i>3</i>Enregistrer la copie signée</h4>
     ${k?`<div class="copy">${/^image\//.test(k.type)?`<img src="/_blob/${esc(k.id)}" alt="">`:'<span class="pdf">PDF</span>'}<div><b>${esc(k.name||'Contrat signé')}</b><br><small style="color:var(--mute)">Enregistré le ${fdate(k.date)}</small></div></div>
       <div class="acts"><a class="p" target="_blank" rel="noopener" href="/_blob/${esc(k.id)}">Ouvrir</a><label>Remplacer<input type="file" id="kFile" accept="image/*,application/pdf" hidden></label><button type="button" data-k="del" style="color:var(--red)">Supprimer</button></div>`
@@ -1045,6 +1050,7 @@ $('kBody').addEventListener('click',async e=>{const t=e.target.closest('[data-k]
     try{const bytes=await contratPdf(a==='fill'?b:null);const ok=await saveFile(a==='fill'?`Contrat ${kRef(b)} ${b.client}.pdf`.replace(/[^\w .\-éèêàçôîûÉ]/g,''):'Contrat de location SHINE vierge.pdf',bytes);if(ok)toast('Contrat téléchargé');}
     catch(err){toast('Impossible de préparer le contrat, réessaie');}
     t.disabled=false;t.textContent=old;}
+  if(a==='swa'||a==='smail')return sendContrat(b,a==='swa'?'wa':'mail',t);
   if(a==='mail'){close();openBooking(b);setTimeout(()=>bf.email.focus(),120);}
   if(a==='del'){const k=b.contrat;const nb={...b};delete nb.contrat;await write('bookings',b.id,nb);if(ASSETS===undefined)ASSETS=await capUse('assets');try{if(ASSETS&&k)await ASSETS.delete(k.id);}catch(x){}toast('Copie supprimée');if(!DB)renderContrat();}});
 $('kBody').addEventListener('change',async e=>{if(e.target.id!=='kFile')return;const file=e.target.files[0];if(!file)return;const b=S.bookings.find(x=>x.id===kId);
