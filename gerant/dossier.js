@@ -31,6 +31,23 @@ const st=document.createElement('style');st.textContent=`
 .d-sec button,.d-sec label{font-size:12.5px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--red);cursor:pointer}
 .d-save{margin-top:10px;min-height:42px;padding:0 16px;border-radius:10px;background:var(--red);color:#fff;font-weight:700}
 .d-pc{display:flex;gap:8px;flex-wrap:wrap}
+.d-docs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:640px){.d-docs{grid-template-columns:1fr}}
+.d-doc{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--panel2);display:flex;flex-direction:column;gap:8px;min-width:0}
+.d-doc.ok{border-color:rgba(22,163,74,.45);background:rgba(22,163,74,.06)}
+.d-doc.no{border-style:dashed}
+.d-doc h5{margin:0;font-size:13.5px;display:flex;align-items:center;gap:7px}
+.d-doc h5 i{width:9px;height:9px;border-radius:50%;background:#f59e0b;flex:none}
+.d-doc.ok h5 i{background:var(--green)}
+.d-doc small{color:var(--mute);font-size:12.5px;overflow-wrap:anywhere}
+.d-doc .th{height:92px;border-radius:10px;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;font-weight:800;color:var(--mute);font-size:13px}
+.d-doc .th img{width:100%;height:100%;object-fit:cover}
+.d-doc .ac{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+.d-doc .ac a,.d-doc .ac label,.d-doc .ac button{font-size:12.5px;font-weight:700;padding:7px 10px;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;text-decoration:none}
+.d-doc .ac .p{background:var(--red);border-color:var(--red);color:#fff}
+.d-ctl{margin-top:8px;display:grid;gap:6px}
+.d-ctl div{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;border:1px solid var(--line);border-radius:10px;padding:7px 10px}
+.d-ctl a,.d-ctl label{color:var(--red);font-weight:700;cursor:pointer;font-size:12.5px;white-space:nowrap}
 .d-pc .p{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:6px 8px 6px 10px;font-size:13px;font-weight:600;background:var(--panel2)}
 .d-pc .p a{color:var(--ink)}.d-pc .p button{color:var(--mute);font-size:15px}
 .d-pc em{font-style:normal;color:var(--mute);font-size:13px}
@@ -158,6 +175,19 @@ function ensure(id,cls,html){let m=$(id);if(!m){m=document.createElement('div');
 const shut=id=>{$(id).classList.remove('on');if(id==='mTrack')trackClose();if(id==='mPick'&&PK.res){PK.res(null);PK.res=null;}};
 function openDossier(key){dKey=key;dSig='';ensure('mDossier','','<div class="xbox"><div id="dBody"></div></div>');renderDossier(true);$('mDossier').classList.add('on');$('mDossier').firstElementChild.scrollTop=0;}
 const dMaps={};
+const pkind=p=>p.kind||(/^permis/i.test(p.label||'')?'permis':/^pi[eè]ce/i.test(p.label||'')?'identite':'autre');
+const isImg=f=>/^image\//.test(f.type||'')||/\.(jpe?g|png|webp|gif|heic)$/i.test(f.name||'');
+function docsBlock(c){const ps=c.info.pieces||[],find=k=>{const i=ps.findIndex(p=>pkind(p)===k);return i<0?null:{...ps[i],k:i};};
+  const tile=(kind,title,hint)=>{const p=find(kind);return`<div class="d-doc ${p?'ok':'no'}"><h5><i></i>${title}</h5>${p?`<a class="th" href="${blob(p.id)}" target="_blank" rel="noopener">${isImg(p)?`<img src="${blob(p.id)}" alt="">`:'PDF'}</a><small>Enregistré${p.date?' le '+fdate(p.date):''}</small><div class="ac"><a class="p" href="${blob(p.id)}" target="_blank" rel="noopener">Voir</a><label>Remplacer<input type="file" accept="image/*,application/pdf" hidden data-dkind="${kind}"></label><button type="button" data-d="delp" data-k="${p.k}">×</button></div>`:`<div class="th">Manquant</div><small>${hint}</small><div class="ac"><label class="p">Ajouter la copie<input type="file" accept="image/*,application/pdf" hidden data-dkind="${kind}"></label></div>`}</div>`;};
+  const bs=[...c.bs].reverse().filter(b=>b.status!=='annulee'),b0=bs[0],k0=b0&&b0.contrat;
+  const ct=b0?`<div class="d-doc ${k0?'ok':'no'}"><h5><i></i>Contrat signé</h5>${k0?`<a class="th" href="${blob(k0.id)}" target="_blank" rel="noopener">${isImg(k0)?`<img src="${blob(k0.id)}" alt="">`:'PDF'}</a>`:'<div class="th">Manquant</div>'}<small>Location du ${fdate(b0.start)} · ${esc(car(b0.carId).nom)}</small><div class="ac">${k0?`<a class="p" href="${blob(k0.id)}" target="_blank" rel="noopener">Voir</a><label>Remplacer<input type="file" accept="image/*,application/pdf" hidden data-dcontrat="${b0.id}"></label>`:`<label class="p">Ajouter la copie signée<input type="file" accept="image/*,application/pdf" hidden data-dcontrat="${b0.id}"></label><a href="#" data-d="contrat" data-b="${b0.id}">Préparer le contrat</a>`}</div></div>`
+    :`<div class="d-doc no"><h5><i></i>Contrat signé</h5><div class="th">Aucune location</div><small>Le contrat se rattache à une réservation.</small></div>`;
+  const others=ps.map((p,k)=>({...p,k})).filter(p=>pkind(p)==='autre');
+  return`<div class="d-sec">Documents du client</div><div class="d-docs">${tile('permis','Permis de conduire','Photo ou scan du permis, recto et verso si possible.')}${tile('identite','Pièce d\'identité','Carte d\'identité ou passeport.')}${ct}</div>
+  ${bs.length>1?`<div class="d-ctl">${bs.slice(1).map(b=>`<div><span>Contrat du ${fdate(b.start)} · ${esc(car(b.carId).nom)}</span>${b.contrat?`<a href="${blob(b.contrat.id)}" target="_blank" rel="noopener">Voir la copie signée</a>`:`<label>Ajouter la copie signée<input type="file" accept="image/*,application/pdf" hidden data-dcontrat="${b.id}"></label>`}</div>`).join('')}</div>`:''}
+  <div class="d-sec">Autres pièces<label>+ Ajouter une pièce<input type="file" accept="image/*,application/pdf" hidden data-dkind="autre"></label></div>
+  <div class="d-pc">${others.length?others.map(p=>`<span class="p"><a href="${blob(p.id)}" target="_blank" rel="noopener">${esc(p.label||p.name)}</a><button type="button" data-d="delp" data-k="${p.k}" aria-label="Retirer">×</button></span>`).join(''):'<em>Justificatif de domicile, attestation, autre document utile.</em>'}</div>`;}
+
 function renderDossier(force){const m=$('mDossier');if(!m||!m.classList.contains('on')&&!force)return;
   const isNew=dKey==='new',c=isNew?{key:'new',bs:[],info:{},name:'',tel:'',email:'',adresse:'',n:0,days:0,paid:0,km:0}:clients().find(x=>x.key===dKey);
   if(!c){shut('mDossier');return;}
@@ -168,11 +198,10 @@ function renderDossier(force){const m=$('mDossier');if(!m||!m.classList.contains
   const bs=[...c.bs].reverse();
   $('dBody').innerHTML=`<div class="xh"><div class="d-id"><span class="cl-av">${esc(ini(c.name||'+'))}</span><div><h2 class="d">${isNew?'Nouveau <span class="red">client</span>':esc(c.name)}</h2><small>${isNew?'Remplis la fiche puis enregistre.':(since?'Client depuis '+fdate(since):'Pas encore de location')+(c.tel?' · '+esc(c.tel):'')}</small>${num?`<div class="lk"><a href="tel:+${num}">Appeler</a><a href="https://wa.me/${num}" target="_blank" rel="noopener">WhatsApp</a>${c.email?`<a href="mailto:${esc(c.email)}">E-mail</a>`:''}</div>`:''}</div></div><button type="button" class="x" data-x aria-label="Fermer">×</button></div>
   ${isNew?'':`<div class="d-k"><div><b>${c.n}</b>location${c.n>1?'s':''}</div><div><b>${c.days}</b>jour${c.days>1?'s':''} de location</div><div><b>${fmt(c.paid)}</b>payés${c.due?' · '+fmt(c.due)+' dus':''}</div><div><b>${c.km?c.km.toLocaleString('fr-FR')+' km':'—'}</b>parcourus</div></div>`}
+  ${isNew?'':docsBlock(c)}
   <div class="d-sec">Fiche du loueur</div>
   <form id="dForm" onsubmit="return false"><div class="f">${fld('nom','Nom complet',c.name)}${fld('tel','Téléphone',c.tel,'tel')}${fld('email','E-mail',c.email,'email')}${fld('adresse','Adresse',c.adresse)}${fld('naissance','Date de naissance',i.naissance,'date')}${fld('nationalite','Nationalité',i.nationalite)}${fld('permis','N° du permis de conduire',i.permis)}${fld('permisDate','Permis délivré le',i.permisDate,'date')}${fld('piece','N° pièce d\'identité ou passeport',i.piece)}${fld('urgence','Personne à prévenir',i.urgence,'text','Nom et téléphone')}<label class="w">Notes<textarea name="note" placeholder="Ce qu'il faut savoir sur ce client">${esc(i.note||'')}</textarea></label></div><button type="button" class="d-save" data-d="save">Enregistrer la fiche</button></form>
-  ${isNew?'':`<div class="d-sec">Pièces du dossier<label>+ Ajouter une pièce<input type="file" accept="image/*,application/pdf" hidden id="dPiece"></label></div>
-  <div class="d-pc">${(i.pieces||[]).length?(i.pieces||[]).map((p,k)=>`<span class="p"><a href="${blob(p.id)}" target="_blank" rel="noopener">${esc(p.label||p.name)}</a><button type="button" data-d="delp" data-k="${k}" aria-label="Retirer">×</button></span>`).join(''):'<em>Permis de conduire, pièce d\'identité : rien d\'enregistré pour le moment.</em>'}</div>
-  <div class="d-sec">Locations (${c.bs.length})</div>
+  ${isNew?'':`  <div class="d-sec">Locations (${c.bs.length})</div>
   ${bs.length?bs.map((b,k)=>rental(b,first?k===0:openIds.has(b.id))).join(''):'<div class="d-al"><div>Aucune location enregistrée pour ce client.</div></div>'}`}`;
   for(const k in dMaps)delete dMaps[k];
   m.querySelectorAll('details.dl[open]').forEach(d=>initDMap(d.dataset.b));}
@@ -202,6 +231,7 @@ function replay(id){initDMap(id);const o=dMaps[id],tr=trackOf(id);if(!o||!tr)ret
 document.addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('details.dl')&&d.open)initDMap(d.dataset.b);},true);
 document.addEventListener('click',async e=>{const t=e.target.closest('#mDossier [data-d]');if(!t)return;const a=t.dataset.d;
   if(a==='fiche'){shut('mDossier');return openFiche(t.dataset.b);}
+  if(a==='contrat'){e.preventDefault();close();return openContrat(t.dataset.b);}
   if(a==='replay')return replay(t.dataset.b);
   if(a==='track')return openTrack(t.dataset.b);
   if(a==='save'){if(t._busy)return;const f=$('dForm'),g=n=>f[n].value.trim();if(!g('nom'))return toast('Indique au moins le nom');
@@ -211,10 +241,16 @@ document.addEventListener('click',async e=>{const t=e.target.closest('#mDossier 
       await write('clients',key,d);dKey=key;toast('Fiche enregistrée');if(!DB)renderDossier(true);}finally{t._busy=false;}return;}
   if(a==='delp'){const c=clients().find(x=>x.key===dKey);if(!c)return;if(!t._arm){t._arm=1;t.textContent='Retirer ?';return setTimeout(()=>{t._arm=0;t.textContent='×';},2500);}
     const ps=[...(c.info.pieces||[])],p=ps.splice(+t.dataset.k,1)[0],d={...c.info,pieces:ps};delete d.id;await write('clients',dKey,d);try{const A=await assets();A&&p&&await A.delete(p.id);}catch(x){}toast('Pièce retirée');if(!DB)renderDossier(true);}});
-document.addEventListener('change',async e=>{if(e.target.id!=='dPiece'||!e.target.files[0])return;const f=e.target.files[0],c=clients().find(x=>x.key===dKey);if(!c)return;const A=await assets();
-  if(!A){e.target.value='';return toast('Les fichiers ne peuvent pas être enregistrés dans ce mode');}
-  if(f.size>20*1048576)return toast('Fichier trop lourd, 20 Mo au maximum');
-  try{toast('Envoi…');const r=await A.upload(f,{type:f.type||'application/octet-stream'});const n=(c.info.pieces||[]).length,label=n===0?'Permis de conduire':n===1?'Pièce d\'identité':f.name;const d={...c.info,nom:c.info.nom||c.name,tel:c.info.tel||c.tel,pieces:[...(c.info.pieces||[]),{id:r.id,name:f.name,label,date:today}]};delete d.id;await write('clients',dKey,d);toast(label+' ajouté au dossier');if(!DB)renderDossier(true);}catch(x){toast('Envoi impossible');}});
+document.addEventListener('change',async e=>{const inp=e.target.closest&&e.target.closest('[data-dkind],[data-dcontrat]');if(!inp||!inp.files[0])return;const f=inp.files[0],c=clients().find(x=>x.key===dKey);if(!c)return;const A=await assets();
+  if(!A){inp.value='';return toast('Les fichiers ne peuvent pas être enregistrés dans ce mode');}
+  if(f.size>20*1048576){inp.value='';return toast('Fichier trop lourd, 20 Mo au maximum');}
+  const type=f.type||'application/octet-stream';
+  try{toast('Envoi…');const r=await A.upload(f,{type});
+    if(inp.dataset.dcontrat){const b=S.bookings.find(x=>x.id===inp.dataset.dcontrat);if(!b)return;const old=b.contrat,nb={...b,contrat:{id:r.id,name:f.name,type,date:today}};delete nb.id;await write('bookings',b.id,nb);try{if(old)await A.delete(old.id);}catch(x){}toast('Contrat signé enregistré');}
+    else{const kind=inp.dataset.dkind,label=kind==='permis'?'Permis de conduire':kind==='identite'?'Pièce d\'identité':f.name;let ps=[...(c.info.pieces||[])],old=null;
+      if(kind!=='autre'){old=ps.find(p=>pkind(p)===kind);ps=ps.filter(p=>pkind(p)!==kind);}
+      ps.push({id:r.id,name:f.name,type,kind,label,date:today});const d={...c.info,nom:c.info.nom||c.name,tel:c.info.tel||c.tel,pieces:ps};delete d.id;await write('clients',dKey,d);try{if(old)await A.delete(old.id);}catch(x){}toast(label+(kind==='autre'?' ajouté au dossier':' enregistré'));}
+    if(!DB)renderDossier(true);}catch(x){toast('Envoi impossible');}});
 
 /* ---------- choix d'un point sur la carte ---------- */
 const PK={};
