@@ -113,7 +113,7 @@ input:focus,select:focus{outline:2px solid var(--red);outline-offset:1px;border-
 .sum{padding:0 4px}
 .sum b{display:block;font-family:"Saira Condensed",sans-serif;font-style:italic;font-weight:800;font-size:34px;line-height:1.1;color:var(--red);white-space:nowrap}
 .sum small{color:var(--mute);font-size:13px}
-.more{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:14px;align-items:end;border-top:1px solid var(--line);padding-top:16px}
+.more{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr) minmax(0,1.15fr) minmax(0,1.5fr);gap:14px;align-items:end;border-top:1px solid var(--line);padding-top:16px}
 .fleet{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:36px}
 .tabs{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
 .tab{flex:1 1 180px;text-align:left;background:#fff;border:2px solid var(--line);border-radius:16px;padding:14px 18px;color:var(--ink);font:inherit;cursor:pointer;transition:border-color .2s,background .2s}
@@ -304,7 +304,7 @@ footer .bot{grid-column:1/-1;border-top:1px solid #2a2a30;padding-top:20px;margi
 .loch{flex-wrap:wrap}.loch button{display:inline-flex;align-items:center;gap:7px;border:1px solid #e3061b;background:#e3061b;color:#fff;border-radius:999px;padding:8px 14px;font:600 13px Inter,sans-serif;cursor:pointer}
 .loch button svg{width:16px;height:16px;color:#fff}
 .loch button:disabled{opacity:.6}
-#locMap{height:260px;border:1px solid var(--line)}
+#locMap{height:min(420px,58vh);border:1px solid var(--line)}
 #locTxt{margin:8px 0 0;font-size:13px;color:#5d606a}
 #locTxt b{color:#141414}
 @media(max-width:980px){.more .loc{grid-column:1/-1}}
@@ -538,6 +538,13 @@ function locInit(){if(LOC.map||!window.SMap)return;const T=$('locTxt'),box=$('lo
   else{let n=0;const chk=setInterval(()=>{n++;const ok=$('locMap').querySelector('img.ok');if(ok){clearInterval(chk);LOC.ready=true;LOC.nomap=false;box.hidden=false;LOC.map.redraw();refresh();say();}else if(n>80){clearInterval(chk);LOC.nomap=true;refresh();}},250);
   box.hidden=false;box.style.cssText='position:absolute;visibility:hidden;width:600px;pointer-events:none';const show=setInterval(()=>{if(LOC.ready||LOC.nomap){clearInterval(show);box.style.cssText='';}},120);}
   me.addEventListener('click',async()=>{me.disabled=true;try{const p=await SMap.locate();LOC.map.setView(p.lat,p.lng,17);LOC.lat=p.lat;LOC.lng=p.lng;LOC.set=true;LOC.gps=true;if(LOC.nomap)T.innerHTML='<b>Votre position est enregistrée pour la livraison.</b>';else say();}catch(e){geo=false;if(LOC.nomap){box.hidden=true;}else{me.hidden=true;T.textContent=e&&e.code===1?'Vous avez refusé l\'accès à la position. Autorisez-la dans les réglages du navigateur, ou déplacez la carte à la main.':'Position introuvable pour le moment. Activez la localisation du téléphone et réessayez, ou déplacez la carte à la main.';me.hidden=false;geo=true;}}me.disabled=false;});}
+let geoQ='',geoT=0;
+async function locQuartier(){const v=$('adresse').value.trim();if(!LOC.map||LOC.gps||LOC.nomap||v.length<2||v===geoQ)return;geoQ=v;const T=$('locTxt');
+  try{const r=await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=ga&bounded=1&viewbox=8.62,-0.58,8.98,-0.90&accept-language=fr&q='+encodeURIComponent(v+', Port-Gentil'));const j=await r.json();if(v!==geoQ||LOC.gps)return;
+    if(j&&j[0]){const la=+j[0].lat,lo=+j[0].lon;LOC.map.setView(la,lo,16);LOC.lat=la;LOC.lng=lo;LOC.set=true;T.innerHTML='<b>Carte centrée sur '+v.replace(/[&<>"']/g,'')+'.</b> Déplacez le repère sur votre adresse exacte, ou appuyez sur « Utiliser ma position GPS ».';}
+    else T.textContent='Ce quartier n\'a pas été trouvé sur la carte. Déplacez la carte à la main ou utilisez votre position GPS.';}catch(e){}}
+$('adresse').addEventListener('change',locQuartier);
+$('adresse').addEventListener('input',()=>{clearTimeout(geoT);const v=$('adresse').value.trim().toLowerCase();if([...$('quartiers').options].some(o=>o.value.toLowerCase()===v))locQuartier();else geoT=setTimeout(locQuartier,1500);});
 $('next').addEventListener('click',()=>{$('more').hidden=false;$('next').hidden=true;locInit();$('nom').focus();});
 $('reserver').addEventListener('submit',e=>e.preventDefault());
 let DBP=null;try{DBP=window.claude?.use?.('db')??null;}catch(e){}
