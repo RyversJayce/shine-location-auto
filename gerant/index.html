@@ -1194,7 +1194,7 @@ $('seed').onclick=async()=>{
 $('gform').onsubmit=async e=>{e.preventDefault();const b=e.target.querySelector('button'),m=$('gmsg');b.disabled=true;m.textContent='Connexion…';
   try{await SHINE_AUTH.login($('gmail').value.trim(),$('gcode').value);enter();}
   catch(x){$('gcode').value='';m.style.color='#e3061b';m.textContent=/invalid|credentials/i.test(x.message+x.code)?'E-mail ou mot de passe incorrect.':/fetch|network/i.test(x.message)?'Pas de connexion internet.':x.message;b.disabled=false;}};
-function enter(){$('gate').remove();$('app').hidden=false;{const f=document.querySelector('.foot');if(f&&!$('gout')){const o=document.createElement('button');o.id='gout';o.type='button';o.textContent='Se déconnecter';o.style.cssText='margin-top:10px;font-size:12.5px;text-decoration:underline;color:inherit;background:none;border:0;padding:0;cursor:pointer';o.onclick=()=>SHINE_AUTH.logout();f.appendChild(document.createElement('br'));f.appendChild(o);}}render();connect();}
+function enter(){$('gate').remove();$('app').hidden=false;{const f=document.querySelector('.foot');if(f&&!$('gout')){const o=document.createElement('button');o.id='gout';o.type='button';o.textContent='Se déconnecter';o.style.cssText='margin-top:10px;font-size:12.5px;text-decoration:underline;color:inherit;background:none;border:0;padding:0;cursor:pointer';o.onclick=()=>SHINE_AUTH.logout();f.appendChild(document.createElement('br'));f.appendChild(o);const c=o.cloneNode();c.id='gpw';c.textContent='Changer le mot de passe';c.onclick=()=>SHINE_AUTH.askPassword();f.appendChild(document.createElement('br'));f.appendChild(c);}}render();connect();}
 if(SHINE_AUTH.has())enter();
 addEventListener('resize',()=>{clearTimeout(window._rz);window._rz=setTimeout(render,150);});
 </script>
