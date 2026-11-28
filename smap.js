@@ -37,8 +37,9 @@ function SMap(el,o){o=o||{};el.classList.add('smap');el.innerHTML='<div class="t
   let z=o.zoom||14,c=px(o.lat??PG.lat,o.lng??PG.lng,z),markers=[],line=null,okN=0,errN=0,tiles=new Map(),raf=0;
   const size=()=>[el.clientWidth||320,el.clientHeight||260];
   function draw(){raf=0;const [w,h]=size(),x0=c[0]-w/2,y0=c[1]-h/2,n=Math.pow(2,z),keep=new Set();
-    for(let tx=Math.floor(x0/TS);tx<=Math.floor((x0+w)/TS);tx++)for(let ty=Math.floor(y0/TS);ty<=Math.floor((y0+h)/TS);ty++){if(ty<0||ty>=n)continue;const k=z+'/'+((tx%n)+n)%n+'/'+ty+'@'+tx;keep.add(k);
-      if(!tiles.has(k)){const im=new Image();im.draggable=false;im.onload=()=>{okN++;im.classList.add('ok');el.classList.remove('nomap');};im.onerror=()=>{errN++;if(!okN&&errN>=3&&!el.classList.contains('nomap')){el.classList.add('nomap');ask();}};im.src='https://tile.openstreetmap.org/'+z+'/'+((tx%n)+n)%n+'/'+ty+'.png';im.style.left=tx*TS+'px';im.style.top=ty*TS+'px';tl.appendChild(im);tiles.set(k,im);}}
+    const R=(window.devicePixelRatio||1)>=1.5&&z<19?1:0,tz=z+R,D=TS>>R,nt=Math.pow(2,tz);
+    for(let tx=Math.floor(x0/D);tx<=Math.floor((x0+w)/D);tx++)for(let ty=Math.floor(y0/D);ty<=Math.floor((y0+h)/D);ty++){if(ty<0||ty>=nt)continue;const k=tz+'/'+((tx%nt)+nt)%nt+'/'+ty+'@'+tx;keep.add(k);
+      if(!tiles.has(k)){const im=new Image();im.draggable=false;im.onload=()=>{okN++;im.classList.add('ok');el.classList.remove('nomap');};im.onerror=()=>{errN++;if(!okN&&errN>=3&&!el.classList.contains('nomap')){el.classList.add('nomap');ask();}};im.src='https://tile.openstreetmap.org/'+tz+'/'+((tx%nt)+nt)%nt+'/'+ty+'.png';im.style.left=tx*D+'px';im.style.top=ty*D+'px';im.style.width=im.style.height=D+'px';tl.appendChild(im);tiles.set(k,im);}}
     for(const [k,im] of tiles)if(!keep.has(k)){im.remove();tiles.delete(k);}
     tl.style.transform=`translate(${-x0}px,${-y0}px)`;
     mk.innerHTML=markers.map(m=>{const p=px(m.lat,m.lng,z);return`<div style="position:absolute;left:${p[0]-x0}px;top:${p[1]-y0}px">${m.html}</div>`;}).join('');
