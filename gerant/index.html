@@ -1022,6 +1022,8 @@ async function contratPdf(b){
 async function sendContrat(b,via,t){if(t.disabled)return;t.disabled=true;const old=t.textContent,c=car(b.carId);t.textContent='Préparation du contrat…';
   let msg=`Bonjour ${b.client}, ici SHINE LOCATION AUTO. Voici le contrat de location n° ${kRef(b)} pour la ${c.nom} ${c.annee}, du ${longDate(b.start)} au ${longDate(addDays(b.start,b.days))} (${fmt(b.total)}). Merci de le remplir, de le signer et de nous le renvoyer. Vous pouvez le remplir directement sur votre téléphone ou l'imprimer.`;
   const name=`Contrat ${kRef(b)} ${b.client}.pdf`.replace(/[^\w .\-éèêàçôîûÉ]/g,''),num=waNum(b.tel);
+  const file0=(()=>{try{return new File([new Uint8Array(1)],name,{type:'application/pdf'});}catch(x){return null;}})(),mobile=matchMedia('(pointer:coarse)').matches&&file0&&navigator.canShare&&navigator.canShare({files:[file0]});
+  if(mobile){try{const bytes=await contratPdf(b);await navigator.share({files:[new File([bytes],name,{type:'application/pdf'})],text:msg,title:'Contrat '+kRef(b)});toast('Contrat partagé en PDF');t.disabled=false;t.textContent=old;return;}catch(x){if(x&&x.name==='AbortError'){t.disabled=false;t.textContent=old;return;}}}
   const w=via==='wa'?window.open('','_blank'):null;
   try{const bytes=await contratPdf(b);if(ASSETS===undefined)ASSETS=await capUse('assets');let link='';
     if(ASSETS&&ASSETS.link){try{const r=await ASSETS.upload(new File([bytes],name,{type:'application/pdf'}),{type:'application/pdf'});link=await ASSETS.link(r.id,45*86400);const prev=b.envoi,nb={...b,envoi:{id:r.id,date:today,via}};delete nb.id;await write('bookings',b.id,nb);try{if(prev)await ASSETS.delete(prev.id);}catch(x){}}catch(x){link='';}}
