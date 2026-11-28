@@ -9,7 +9,7 @@
 <title>Shine espace gérant</title>
 <meta name="description" content="Espace gérant SHINE LOCATION AUTO : réservations, caisse, trésorerie et entretien des véhicules, tout se recalcule en direct.">
 <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:ital,wght@0,600;1,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>*{box-sizing:border-box}body{margin:0}#seed{display:none!important}#gate input{font-size:16px;letter-spacing:0;text-align:left;padding:13px 14px}</style>
+<style>*{box-sizing:border-box}body{margin:0}#seed{display:none!important}#gate #gform input{font-size:16px;letter-spacing:0;text-align:left;padding:12px 14px;margin:0 0 14px}#gate #gform label{display:block;text-align:left;font-size:13.5px;font-weight:600;margin:0 0 6px}</style>
 </head>
 <body>
 <style>
@@ -346,8 +346,10 @@ table.list{font-size:13px}table.list .hide{display:none}.f{grid-template-columns
   <img src="logo.jpg" alt="">
   <h1 class="d">Espace <span class="red">gérant</span></h1>
   <p>SHINE LOCATION AUTO, Port-Gentil</p>
-  <input id="gmail" type="email" placeholder="Adresse e-mail" autocomplete="username" required style="margin-bottom:10px">
-  <input id="gcode" type="password" placeholder="Mot de passe" autocomplete="current-password" required>
+  <label for="gmail">Adresse e-mail</label>
+  <input id="gmail" type="email" autocomplete="username" required>
+  <label for="gcode">Mot de passe</label>
+  <input id="gcode" type="password" autocomplete="current-password" required>
   <button type="submit">Se connecter</button>
   <small id="gmsg">Accès réservé au gérant.</small>
 </form></div>
