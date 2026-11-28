@@ -301,8 +301,8 @@ footer .bot{grid-column:1/-1;border-top:1px solid #2a2a30;padding-top:20px;margi
 .loc{grid-column:1/-1}
 .loch{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
 .loch label{margin:0}
-.loch button{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:#fff;color:#141414;border-radius:999px;padding:8px 14px;font:600 13px Inter,sans-serif;cursor:pointer}
-.loch button svg{width:16px;height:16px;color:#e3061b}
+.loch{flex-wrap:wrap}.loch button{display:inline-flex;align-items:center;gap:7px;border:1px solid #e3061b;background:#e3061b;color:#fff;border-radius:999px;padding:8px 14px;font:600 13px Inter,sans-serif;cursor:pointer}
+.loch button svg{width:16px;height:16px;color:#fff}
 .loch button:disabled{opacity:.6}
 #locMap{height:260px;border:1px solid var(--line)}
 #locTxt{margin:8px 0 0;font-size:13px;color:#5d606a}
@@ -343,7 +343,7 @@ footer .bot{grid-column:1/-1;border-top:1px solid #2a2a30;padding-top:20px;margi
       <div><label for="email">E-mail <span style="font-weight:500;opacity:.7">(facultatif)</span></label><input id="email" type="email" autocomplete="email" inputmode="email" placeholder="vous@exemple.com"></div>
       <div><label for="adresse">Adresse de livraison</label><input id="adresse" placeholder="Quartier, repère" list="quartiers"><datalist id="quartiers"><option value="PG1"><option value="PG2"><option value="Centre-ville"><option value="Grand Village"><option value="Balise"><option value="Château"><option value="Matanda"><option value="Quartier Chic"><option value="Mosquée"><option value="Salsa"><option value="Sogara"><option value="Bac Aviation"><option value="Aéroport"><option value="Nouveau Port"><option value="Ntchengué"><option value="Cap Lopez"></datalist></div>
       <div class="loc" id="loc" hidden>
-        <div class="loch"><label>Point de livraison sur la carte</label><button type="button" id="locMe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>Me localiser</button></div>
+        <div class="loch"><label>Point de livraison sur la carte</label><button type="button" id="locMe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>Utiliser ma position GPS</button></div>
         <div id="locMap"></div>
         <p id="locTxt">Déplacez la carte pour poser le repère là où on doit vous livrer. C'est facultatif, mais ça évite de chercher.</p>
       </div>
@@ -534,9 +534,10 @@ function locInit(){if(LOC.map||!window.SMap)return;const T=$('locTxt'),box=$('lo
   const refresh=()=>{const mapOK=!LOC.nomap;$('locMap').hidden=!mapOK;me.hidden=!geo;box.hidden=!mapOK&&!geo&&!LOC.gps;if(!mapOK&&!LOC.gps){LOC.set=false;T.textContent='Appuyez sur « Me localiser » pour nous envoyer votre position. C\'est facultatif.';}};
   LOC.map=SMap($('locMap'),{pin:true,zoom:14,onMove:(c,end)=>{if(LOC.nomap||!LOC.ready)return;LOC.lat=c.lat;LOC.lng=c.lng;if(end&&!LOC.set){LOC.set=true;say();}}});
   /* la carte ne s'affiche que si son fond se charge vraiment */
-  let n=0;const chk=setInterval(()=>{n++;const ok=$('locMap').querySelector('img.ok');if(ok){clearInterval(chk);LOC.ready=true;LOC.nomap=false;box.hidden=false;LOC.map.redraw();refresh();say();}else if(!LOC.map.available()||n>24){clearInterval(chk);LOC.nomap=true;refresh();}},250);
-  box.hidden=false;box.style.cssText='position:absolute;visibility:hidden;width:600px;pointer-events:none';const show=setInterval(()=>{if(LOC.ready||LOC.nomap){clearInterval(show);box.style.cssText='';}},120);
-  me.addEventListener('click',async()=>{me.disabled=true;try{const p=await SMap.locate();LOC.map.setView(p.lat,p.lng,17);LOC.lat=p.lat;LOC.lng=p.lng;LOC.set=true;LOC.gps=true;if(LOC.nomap)T.innerHTML='<b>Votre position est enregistrée pour la livraison.</b>';else say();}catch(e){geo=false;if(LOC.nomap){box.hidden=true;}else{me.hidden=true;T.textContent='La localisation automatique n\'est pas disponible ici. Déplacez la carte à la main pour poser le repère.';}}me.disabled=false;});}
+  if(geo){box.hidden=false;LOC.ready=true;LOC.nomap=false;say();setTimeout(()=>LOC.map.redraw(),60);}
+  else{let n=0;const chk=setInterval(()=>{n++;const ok=$('locMap').querySelector('img.ok');if(ok){clearInterval(chk);LOC.ready=true;LOC.nomap=false;box.hidden=false;LOC.map.redraw();refresh();say();}else if(n>80){clearInterval(chk);LOC.nomap=true;refresh();}},250);
+  box.hidden=false;box.style.cssText='position:absolute;visibility:hidden;width:600px;pointer-events:none';const show=setInterval(()=>{if(LOC.ready||LOC.nomap){clearInterval(show);box.style.cssText='';}},120);}
+  me.addEventListener('click',async()=>{me.disabled=true;try{const p=await SMap.locate();LOC.map.setView(p.lat,p.lng,17);LOC.lat=p.lat;LOC.lng=p.lng;LOC.set=true;LOC.gps=true;if(LOC.nomap)T.innerHTML='<b>Votre position est enregistrée pour la livraison.</b>';else say();}catch(e){geo=false;if(LOC.nomap){box.hidden=true;}else{me.hidden=true;T.textContent=e&&e.code===1?'Vous avez refusé l\'accès à la position. Autorisez-la dans les réglages du navigateur, ou déplacez la carte à la main.':'Position introuvable pour le moment. Activez la localisation du téléphone et réessayez, ou déplacez la carte à la main.';me.hidden=false;geo=true;}}me.disabled=false;});}
 $('next').addEventListener('click',()=>{$('more').hidden=false;$('next').hidden=true;locInit();$('nom').focus();});
 $('reserver').addEventListener('submit',e=>e.preventDefault());
 let DBP=null;try{DBP=window.claude?.use?.('db')??null;}catch(e){}
